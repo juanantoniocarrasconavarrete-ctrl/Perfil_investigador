@@ -18,7 +18,16 @@ Procesa material pendiente de `/entradas/` y lo integra en la base de conocimien
 | `references/plantilla-nota.md` | Estructura obligatoria de cada nota. |
 | `scripts/pendientes.py` | Clasifica las entradas por contenido. Solo lectura. |
 
-Si `/cerebro/` no existe o no tiene `resumenes/`, `INDEX.md` o `.procesados.json`, créalos vacíos (el registro como `{"procesados": []}`) y repórtalo como advertencia. No es un error.
+## Entorno requerido
+
+Las rutas `/entradas/` y `/cerebro/` son **ubicaciones lógicas**. Antes de ejecutar, resuelve dónde viven realmente:
+
+- **Opción 1 — Equipo local:** la base Obsidian y las entradas están en un equipo del usuario. Solicita la carpeta con `list_computer_folders` y `request_computer_folder`. Sin ese acceso, el skill no puede ejecutarse; informa y detente.
+- **Opción 2 — Dentro del repositorio:** `/entradas/` y `/cerebro/` son subcarpetas del repo (por ejemplo `entradas/` y `cerebro/`). Usa esas rutas al invocar el script y en la tabla de arriba.
+
+Declara la opción elegida en el informe (campo `Entorno:`). Si no hay acceso a ninguna de las dos, detén la ejecución con el estado **Detenido: entorno no disponible**. No crees carpetas en rutas raíz del sistema.
+
+Si `/cerebro/` existe pero le faltan `resumenes/`, `INDEX.md` o `.procesados.json`, créalos vacíos (el registro como `{"procesados": []}`) y repórtalo como advertencia. No es un error.
 
 ## Parámetros
 
@@ -117,6 +126,7 @@ Entrega siempre este informe, aunque no haya pendientes:
 
 ```
 Estado: [Sin pendientes | Completado | Lote completo, quedan pendientes | Detenido: <causa>]
+Entorno: [Opción 1 — equipo local: <carpeta> | Opción 2 — repo: <ruta>]
 Archivos detectados: N
 Archivos procesados: N
 Notas creadas: [[…]], …
