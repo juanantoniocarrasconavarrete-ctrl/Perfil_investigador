@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujo del sistema de informes · TITO · TATA · TINA · TEO</title>
+<style>
+  :root { --ink:#1A1A1A; --muted:#666; --line:#EEE; --accent:#FFB800; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { padding:20px 28px 8px; border-bottom:3px solid var(--accent); }
+  h1 { margin:0; font-size:22px; }
+  header p { margin:6px 0 0; color:var(--muted); font-size:14px; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:20px; padding:16px 28px 28px; }
+  .diagram { border:1px solid var(--line); border-radius:8px; padding:8px; overflow:auto; }
+  svg { width:100%; height:auto; display:block; min-width:640px; }
+  aside h2 { font-size:15px; margin:0 0 8px; border-left:4px solid var(--accent); padding-left:8px; }
+  aside section { margin-bottom:18px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#EEE; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; margin:2px 4px 2px 0; border:1px solid #999; }
+  .note { font-size:12.5px; color:var(--muted); margin:6px 0 0; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flujo del sistema de informes</h1>
+  <p>TITO audita · TATA fundamenta (sólo si hace falta) · TINA edita · TEO dictamina · Bitácora aprende. Versión 3.0.0.</p>
+</header>
+<main>
+  <div class="diagram"><svg id="flow" viewBox="-30 0 1090 1375" role="img" aria-label="Diagrama de flujo del sistema de informes"></svg></div>
+
+  <aside>
+    <section>
+      <h2>Convenciones</h2>
+      <span class="chip" style="background:#dbeafe;border-color:#2563eb">TITO · auditor</span>
+      <span class="chip" style="background:#ede9fe;border-color:#7c3aed">TATA · contenido</span>
+      <span class="chip" style="background:#fef3c7;border-color:#b45309">TINA · edición</span>
+      <span class="chip" style="background:#fee2e2;border-color:#b91c1c">TEO · dictamen</span>
+      <span class="chip" style="background:#dcfce7;border-color:#15803d">Aprobado</span>
+      <span class="chip" style="background:#f1f5f9;border-color:#475569">Autor / final</span>
+      <p class="note">Rombos = decisiones. Flecha continua = ruta normal. Línea discontinua = ruta sin TATA o registro de aprendizaje.</p>
+    </section>
+
+    <section>
+      <h2>Ruta según causa de bloqueo</h2>
+      <table>
+        <tr><th>Causa</th><th>Ruta</th><th>TATA</th></tr>
+        <tr><td>K, E o M (contenido)</td><td>Rescate → autor completa datos → TINA v4 → TEO Reingreso</td><td>Sí</td></tr>
+        <tr><td>Forma sin archivo visual</td><td>Autor entrega docx/pdf → TEO Reingreso</td><td>No</td></tr>
+        <tr><td>Rúbrica contradictoria</td><td>Docente aclara → TEO Reingreso</td><td>No</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Límites</h2>
+      <table>
+        <tr><th>Regla</th><th>Valor</th></tr>
+        <tr><td>Ejecuciones de TEO por caso</td><td>Máx. 3 (Ciclo 1, Ciclo 2, Reingreso)</td></tr>
+        <tr><td>RECHAZADO</td><td>Sólo en Ciclo 1</td></tr>
+        <tr><td>TATA</td><td>1 preventiva + 1 rescate</td></tr>
+        <tr><td>TITO</td><td>1 por versión de v1</td></tr>
+        <tr><td>Umbral</td><td>70 % (base 100) · 4.0 (1.0–7.0)</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Identificadores</h2>
+      <p class="note"><b>B-</b> brecha (TITO) · <b>M-</b> módulo (TATA) · <b>N-</b> hallazgo nuevo (TEO). No se renumeran nunca.</p>
+    </section>
+  </aside>
+</main>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("flow");
+  const COL = {
+    start: ["#f8fafc", "#334155"],
+    TITO:  ["#dbeafe", "#2563eb"],
+    TATA:  ["#ede9fe", "#7c3aed"],
+    TINA:  ["#fef3c7", "#b45309"],
+    TEO:   ["#fee2e2", "#b91c1c"],
+    END:   ["#dcfce7", "#15803d"],
+    AUTOR: ["#f1f5f9", "#475569"],
+    DEC:   ["#ffffff", "#334155"],
+    NOTE:  ["#ffffff", "#64748b"]
+  };
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, str, opts) {
+    const t = el("text", Object.assign({ x: x, y: y, "text-anchor": "middle", "font-family": "Calibri, Arial, sans-serif" }, opts || {}), parent);
+    t.textContent = str;
+    return t;
+  }
+
+  // Marcador de flecha
+  const defs = el("defs", {}, svg);
+  const m = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: "#334155" }, m);
+
+  const nodes = [
+    { id: "start", t: "start", x: 330, y: 45, w: 260, h: 50, title: "Entrada", sub: "borrador v1 + rúbrica" },
+    { id: "tito", t: "TITO", x: 330, y: 135, w: 280, h: 64, title: "TITO · Auditor de brechas", sub: "B-IDs · severidad · puntaje · intocables" },
+    { id: "d1", t: "DEC", x: 330, y: 250, w: 300, h: 90, title: "¿Brechas CRÍTICAS", sub: "tipo K, E o M?" },
+    { id: "tataP", t: "TATA", x: 680, y: 250, w: 240, h: 64, title: "TATA · Preventiva", sub: "Paquete P1 → módulos M-NN" },
+    { id: "tina2", t: "TINA", x: 330, y: 375, w: 280, h: 64, title: "TINA · v2", sub: "cierra todos los B- · bitácora" },
+    { id: "teo1", t: "TEO", x: 330, y: 495, w: 280, h: 64, title: "TEO · Ciclo 1", sub: "dictamen + órdenes por ID" },
+    { id: "d2", t: "DEC", x: 330, y: 620, w: 240, h: 90, title: "Dictamen", sub: "Ciclo 1" },
+    { id: "end1", t: "END", x: 60, y: 620, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
+    { id: "tina3", t: "TINA", x: 330, y: 745, w: 280, h: 64, title: "TINA · v3", sub: "sólo IDs de las órdenes de TEO" },
+    { id: "teo2", t: "TEO", x: 330, y: 865, w: 280, h: 64, title: "TEO · Ciclo 2", sub: "verifica órdenes cumplidas" },
+    { id: "d4", t: "DEC", x: 330, y: 985, w: 240, h: 90, title: "Dictamen", sub: "Ciclo 2" },
+    { id: "end2", t: "END", x: 60, y: 985, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
+    { id: "d3", t: "DEC", x: 680, y: 620, w: 250, h: 90, title: "Causa del", sub: "bloqueo" },
+    { id: "forma", t: "AUTOR", x: 680, y: 500, w: 240, h: 60, title: "Forma o rúbrica", sub: "autor entrega archivo / docente aclara" },
+    { id: "tataR", t: "TATA", x: 680, y: 740, w: 240, h: 64, title: "TATA · Rescate", sub: "Paquete P2 → módulos M-NN" },
+    { id: "autor", t: "AUTOR", x: 680, y: 850, w: 240, h: 64, title: "Autor completa datos", sub: "[COMPLETAR DATO] → P3" },
+    { id: "tina4", t: "TINA", x: 680, y: 935, w: 240, h: 56, title: "TINA · v4", sub: "integra M- · cierra B- pendientes" },
+    { id: "teoR", t: "TEO", x: 680, y: 1050, w: 240, h: 64, title: "TEO · Reingreso", sub: "única repetición · final" },
+    { id: "d5", t: "DEC", x: 680, y: 1170, w: 220, h: 80, title: "Dictamen", sub: "final" },
+    { id: "end3", t: "END", x: 380, y: 1170, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
+    { id: "end4", t: "AUTOR", x: 680, y: 1275, w: 260, h: 56, title: "CASO CERRADO", sub: "en manos del autor" }
+  ];
+
+  const edges = [
+    { pts: [[330, 70], [330, 103]] },
+    { pts: [[330, 167], [330, 205]] },
+    { pts: [[480, 250], [558, 250]], label: "Sí", lx: 508, ly: 242 },
+    { pts: [[330, 295], [330, 343]], label: "No", lx: 344, ly: 322, anchor: "start" },
+    { pts: [[680, 282], [680, 375], [472, 375]] },
+    { pts: [[330, 407], [330, 463]] },
+    { pts: [[330, 527], [330, 575]] },
+    { pts: [[210, 620], [130, 620]], label: "APROBADO", lx: 170, ly: 608 },
+    { pts: [[330, 665], [330, 713]], label: "RECHAZADO (sólo Ciclo 1)", lx: 344, ly: 695, anchor: "start" },
+    { pts: [[330, 777], [330, 833]] },
+    { pts: [[330, 897], [330, 940]] },
+    { pts: [[210, 985], [130, 985]], label: "APROBADO", lx: 170, ly: 973 },
+    { pts: [[450, 620], [555, 620]], label: "BLOQUEADO", lx: 502, ly: 608 },
+    { pts: [[450, 985], [900, 985], [900, 620], [805, 620]], label: "BLOQUEADO (Ciclo 2)", lx: 912, ly: 800, anchor: "start" },
+    { pts: [[680, 665], [680, 708]], label: "K · E · M", lx: 692, ly: 690, anchor: "start" },
+    { pts: [[680, 575], [680, 530]], label: "Forma / rúbrica", lx: 692, ly: 556, anchor: "start" },
+    { pts: [[800, 500], [960, 500], [960, 1050], [820, 1050]], dashed: true, label: "sin TATA", lx: 975, ly: 490, anchor: "start" },
+    { pts: [[680, 772], [680, 818]] },
+    { pts: [[680, 882], [680, 907]] },
+    { pts: [[680, 963], [680, 1018]] },
+    { pts: [[680, 1082], [680, 1130]] },
+    { pts: [[570, 1170], [450, 1170]], label: "APROBADO", lx: 510, ly: 1160 },
+    { pts: [[680, 1210], [680, 1247]], label: "BLOQUEADO", lx: 692, ly: 1234, anchor: "start" }
+  ];
+
+  // Dibujo de aristas primero (quedan debajo de los nodos)
+  const gEdges = el("g", {}, svg);
+  edges.forEach(function (e) {
+    const d = e.pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + "," + p[1]; }).join(" ");
+    el("path", {
+      d: d, fill: "none", stroke: "#334155", "stroke-width": "1.8",
+      "stroke-dasharray": e.dashed ? "6 5" : null,
+      "marker-end": "url(#arr)"
+    }, gEdges);
+    if (e.label) text(gEdges, e.lx, e.ly, e.label, { "font-size": "11.5", "font-weight": "bold", fill: "#334155", "text-anchor": e.anchor || "middle" });
+  });
+
+  const gNodes = el("g", {}, svg);
+  nodes.forEach(function (n) {
+    const c = COL[n.t];
+    if (n.t === "DEC") {
+      el("polygon", {
+        points: [n.x, n.y - n.h / 2, n.x + n.w / 2, n.y, n.x, n.y + n.h / 2, n.x - n.w / 2, n.y].join(" "),
+        fill: c[0], stroke: c[1], "stroke-width": "2"
+      }, gNodes);
+    } else {
+      el("rect", {
+        x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: "10",
+        fill: c[0], stroke: c[1], "stroke-width": "2"
+      }, gNodes);
+    }
+    const hasSub = !!n.sub;
+    text(gNodes, n.x, n.y + (hasSub ? -3 : 5), n.title, { "font-size": "14", "font-weight": "bold", fill: "#1A1A1A" });
+    if (hasSub) text(gNodes, n.x, n.y + 14, n.sub, { "font-size": "11", fill: "#444" });
+  });
+
+  // Nota de bitácora (registro transversal)
+  const note = el("rect", { x: 170, y: 1325, width: 800, height: 40, rx: "8", fill: "#fff", stroke: "#64748b", "stroke-width": "1.5", "stroke-dasharray": "5 4" }, svg);
+  text(svg, 570, 1349, "Bitácora de aprendizaje: todo cierre se registra · retro cada 5 casos · cambios sólo con aprobación del usuario", { "font-size": "12", fill: "#334155" });
+})();
+</script>
+</body>
+</html>
