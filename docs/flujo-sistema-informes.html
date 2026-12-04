@@ -27,7 +27,7 @@
 <body>
 <header>
   <h1>Flujo del sistema de informes</h1>
-  <p>TITO audita · TATA fundamenta (sólo si hace falta) · TINA edita · TEO dictamina · Bitácora aprende. Versión 3.0.0.</p>
+  <p>TITO audita · TATA fundamenta (sólo si hace falta) · TINA edita · TEO dictamina · Bitácora aprende. Versión 4.0.0 · unidad de auditoría por capítulo · nivel pregrado, magíster o doctorado.</p>
 </header>
 <main>
   <div class="diagram"><svg id="flow" viewBox="-30 0 1090 1375" role="img" aria-label="Diagrama de flujo del sistema de informes"></svg></div>
@@ -48,7 +48,8 @@
       <h2>Ruta según causa de bloqueo</h2>
       <table>
         <tr><th>Causa</th><th>Ruta</th><th>TATA</th></tr>
-        <tr><td>K, E o M (contenido)</td><td>Rescate → autor completa datos → TINA v4 → TEO Reingreso</td><td>Sí</td></tr>
+        <tr><td>K, E o M, o bloqueante de contenido (C11–C15, C18)</td><td>Rescate → autor completa datos → TINA v4 → TEO Reingreso</td><td>Sí</td></tr>
+        <tr><td>Ética (C16) o reproducibilidad (C17)</td><td>Autor aporta comité, consentimiento, datos o código → TEO Reingreso</td><td>Sólo si redacta marco</td></tr>
         <tr><td>Forma sin archivo visual</td><td>Autor entrega docx/pdf → TEO Reingreso</td><td>No</td></tr>
         <tr><td>Rúbrica contradictoria</td><td>Docente aclara → TEO Reingreso</td><td>No</td></tr>
       </table>
@@ -107,16 +108,16 @@
   el("path", { d: "M0,0 L10,5 L0,10 z", fill: "#334155" }, m);
 
   const nodes = [
-    { id: "start", t: "start", x: 330, y: 45, w: 260, h: 50, title: "Entrada", sub: "borrador v1 + rúbrica" },
-    { id: "tito", t: "TITO", x: 330, y: 135, w: 280, h: 64, title: "TITO · Auditor de brechas", sub: "B-IDs · severidad · puntaje · intocables" },
+    { id: "start", t: "start", x: 330, y: 45, w: 260, h: 50, title: "Entrada", sub: "capítulos · rúbrica · nivel" },
+    { id: "tito", t: "TITO", x: 330, y: 135, w: 280, h: 64, title: "TITO · Auditor de brechas", sub: "por capítulo + matriz global · B-IDs" },
     { id: "d1", t: "DEC", x: 330, y: 250, w: 300, h: 90, title: "¿Brechas CRÍTICAS", sub: "tipo K, E o M?" },
     { id: "tataP", t: "TATA", x: 680, y: 250, w: 240, h: 64, title: "TATA · Preventiva", sub: "Paquete P1 → módulos M-NN" },
     { id: "tina2", t: "TINA", x: 330, y: 375, w: 280, h: 64, title: "TINA · v2", sub: "cierra todos los B- · bitácora" },
-    { id: "teo1", t: "TEO", x: 330, y: 495, w: 280, h: 64, title: "TEO · Ciclo 1", sub: "dictamen + órdenes por ID" },
+    { id: "teo1", t: "TEO", x: 330, y: 495, w: 280, h: 64, title: "TEO · Ciclo 1", sub: "dictamen · bloqueantes de grado" },
     { id: "d2", t: "DEC", x: 330, y: 620, w: 240, h: 90, title: "Dictamen", sub: "Ciclo 1" },
     { id: "end1", t: "END", x: 60, y: 620, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
     { id: "tina3", t: "TINA", x: 330, y: 745, w: 280, h: 64, title: "TINA · v3", sub: "sólo IDs de las órdenes de TEO" },
-    { id: "teo2", t: "TEO", x: 330, y: 865, w: 280, h: 64, title: "TEO · Ciclo 2", sub: "verifica órdenes cumplidas" },
+    { id: "teo2", t: "TEO", x: 330, y: 865, w: 280, h: 64, title: "TEO · Ciclo 2", sub: "verifica órdenes y bloqueantes" },
     { id: "d4", t: "DEC", x: 330, y: 985, w: 240, h: 90, title: "Dictamen", sub: "Ciclo 2" },
     { id: "end2", t: "END", x: 60, y: 985, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
     { id: "d3", t: "DEC", x: 680, y: 620, w: 250, h: 90, title: "Causa del", sub: "bloqueo" },
@@ -124,7 +125,7 @@
     { id: "tataR", t: "TATA", x: 680, y: 740, w: 240, h: 64, title: "TATA · Rescate", sub: "Paquete P2 → módulos M-NN" },
     { id: "autor", t: "AUTOR", x: 680, y: 850, w: 240, h: 64, title: "Autor completa datos", sub: "[COMPLETAR DATO] → P3" },
     { id: "tina4", t: "TINA", x: 680, y: 935, w: 240, h: 56, title: "TINA · v4", sub: "integra M- · cierra B- pendientes" },
-    { id: "teoR", t: "TEO", x: 680, y: 1050, w: 240, h: 64, title: "TEO · Reingreso", sub: "única repetición · final" },
+    { id: "teoR", t: "TEO", x: 680, y: 1050, w: 240, h: 64, title: "TEO · Reingreso", sub: "única repetición · final · anexo comité" },
     { id: "d5", t: "DEC", x: 680, y: 1170, w: 220, h: 80, title: "Dictamen", sub: "final" },
     { id: "end3", t: "END", x: 380, y: 1170, w: 140, h: 60, title: "APROBADO", sub: "para entrega" },
     { id: "end4", t: "AUTOR", x: 680, y: 1275, w: 260, h: 56, title: "CASO CERRADO", sub: "en manos del autor" }
