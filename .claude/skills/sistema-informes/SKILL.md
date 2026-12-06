@@ -1,12 +1,12 @@
 ---
 name: sistema-informes
 description: Orquesta el perfeccionamiento de informes, tesis de magíster y tesis doctorales por etapas (TUTU ordena la rúbrica en un Excel, TITO audita por capítulo, TATA fundamenta contenido, TINA edita de forma regenerativa, TEO dictamina conformidad y anticipa preguntas de comité) con nivel de exigencia, IDs compartidos, ciclos acotados y aprendizaje continuo. Usar cuando el usuario pida mejorar, auditar, completar, perfeccionar o dictaminar un informe, tesis o capítulo, o cuando un trabajo deba pasar por revisión de brechas y control de calidad antes de depósito o entrega.
-version: 4.1.0
+version: 4.2.0
 ---
 
 # Sistema de perfeccionamiento de informes y tesis
 
-Coordina cinco agentes que comparten un contrato (`references/contrato.md`) y una bitácora de aprendizaje (`references/bitacora.md`).
+Coordina cinco agentes (activables de punta a punta con el conductor `tor`) que comparten un contrato (`references/contrato.md`) y una bitácora de aprendizaje (`references/bitacora.md`).
 
 Etiqueta de coordinación: `[BACKSTAGE]`. El texto entregable lo produce TINA con etiqueta `[ESTUDIANTIL]`.
 
@@ -44,6 +44,8 @@ Con nivel doctorado, la admisión también verifica que el texto incluya o refer
 | **TATA** | Curador de dominio | P1 o P2 | Módulos `M-`, marco y método, plantillas de cálculo, matriz para TINA | Puntuar, aprobar, redactar el trabajo completo |
 | **TINA** | Editora regenerativa | P1, P3 o órdenes de TEO | Capítulos vN, bitácora, declaración de uso de IA | Inventar datos o referencias, tocar intocables, puntuar |
 | **TEO** | Gatekeeper de QA | P4 | Dictamen, estados, órdenes, preguntas anticipadas de comité | Redactar o corregir |
+
+**TOR** (`tor`) no es un sexto agente de revisión: es el conductor que activa a los cinco en este orden, verifica las puertas de cada etapa y pausa donde decide el autor. Esta skill conserva las reglas; TOR las ejecuta.
 
 Compatibilidad con el ecosistema:
 

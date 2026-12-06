@@ -72,6 +72,7 @@ Se alimenta cuando una categoría aparece en tres o más casos distintos. Al lle
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 4.2.0 | 2026-12-06 | Nuevo conductor TOR: punto de entrada único que activa TUTU, TITO, TATA, TINA y TEO con puertas por etapa, pausas obligatorias y tablero de ejecución. Sin cambios al contrato. |
 | 4.1.0 | 2026-12-06 | Nuevo agente TUTU (analista de rúbricas): Excel con criterios `R-`, descriptores, validaciones y prompts de búsqueda. Paquete P0-R y hoja de rúbrica como fuente única de criterios para TITO y TEO. TATA usa los prompts como punto de partida. TINA sin cambios. |
 | 4.0.0 | 2026-12-04 | Nivel de exigencia (pregrado, magíster, doctorado) como admisión obligatoria. Unidad de auditoría por capítulo y matriz global de coherencia. Categorías C11–C20 para grado. Bloqueantes de grado con regla de no compensación. Verificación de referencias con búsqueda en sesión. Declaraciones obligatorias (IA, ética, datos, coautoría). Anexo de preguntas de comité. Rutas de bloqueo separadas en contenido, proceso y forma. |
 | 3.0.0 | 2026-12-04 | Creación de TITO y TINA. Contrato único. Marcador de dato unificado. Ciclo de TEO acotado a tres ejecuciones con Reingreso. TATA en ruta única preventiva o de rescate. Bitácora de aprendizaje. |
