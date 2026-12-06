@@ -1,12 +1,12 @@
 ---
 name: sistema-informes
-description: Orquesta el perfeccionamiento de informes, tesis de magíster y tesis doctorales por etapas (TITO audita por capítulo, TATA fundamenta contenido, TINA edita de forma regenerativa, TEO dictamina conformidad y anticipa preguntas de comité) con nivel de exigencia, IDs compartidos, ciclos acotados y aprendizaje continuo. Usar cuando el usuario pida mejorar, auditar, completar, perfeccionar o dictaminar un informe, tesis o capítulo, o cuando un trabajo deba pasar por revisión de brechas y control de calidad antes de depósito o entrega.
-version: 4.0.0
+description: Orquesta el perfeccionamiento de informes, tesis de magíster y tesis doctorales por etapas (TUTU ordena la rúbrica en un Excel, TITO audita por capítulo, TATA fundamenta contenido, TINA edita de forma regenerativa, TEO dictamina conformidad y anticipa preguntas de comité) con nivel de exigencia, IDs compartidos, ciclos acotados y aprendizaje continuo. Usar cuando el usuario pida mejorar, auditar, completar, perfeccionar o dictaminar un informe, tesis o capítulo, o cuando un trabajo deba pasar por revisión de brechas y control de calidad antes de depósito o entrega.
+version: 4.1.0
 ---
 
 # Sistema de perfeccionamiento de informes y tesis
 
-Coordina cuatro agentes que comparten un contrato (`references/contrato.md`) y una bitácora de aprendizaje (`references/bitacora.md`).
+Coordina cinco agentes que comparten un contrato (`references/contrato.md`) y una bitácora de aprendizaje (`references/bitacora.md`).
 
 Etiqueta de coordinación: `[BACKSTAGE]`. El texto entregable lo produce TINA con etiqueta `[ESTUDIANTIL]`.
 
@@ -30,6 +30,7 @@ El orquestador confirma y registra en P0:
 | Paradigma declarado (ontología, epistemología, enfoque) | Sí para magíster y doctorado | TITO lo infiere y lo marca como supuesto; TEO lo exige como C13 |
 | Disciplina y programa | Sí | Inferir y declarar |
 | Estructura por capítulos | Sí para magíster y doctorado | Pedir la estructura o aceptar el documento completo, con unidad de auditoría declarada |
+| Hoja de rúbrica (Excel de TUTU) | Recomendable | Si hay rúbrica, ejecutar TUTU primero (§5). Si no se ejecuta, TITO usa la rúbrica en texto libre. |
 | Catálogo de brechas recurrentes | Opcional | Omitir |
 
 Con nivel doctorado, la admisión también verifica que el texto incluya o referencie: pregunta de investigación, objetivos, marco teórico, método, consideraciones éticas, datos o código, y limitaciones. Su ausencia se registra antes de empezar.
@@ -38,7 +39,8 @@ Con nivel doctorado, la admisión también verifica que el texto incluya o refer
 
 | Agente | Función | Entrada | Salida | Prohibido |
 |---|---|---|---|---|
-| **TITO** | Auditor de brechas | P0 + capítulos + rúbrica | Reporte `B-` por capítulo, matriz global de coherencia, puntaje, intocables | Editar el texto |
+| **TUTU** | Analista de rúbricas | Rúbricas, pautas o reglamentos | Excel con IDs `R-`, descriptores, validaciones y prompts de búsqueda | Evaluar el trabajo, inventar criterios o pesos |
+| **TITO** | Auditor de brechas | P0 (con P0-R si existe) + capítulos | Reporte `B-` por capítulo, matriz global de coherencia, puntaje, intocables | Editar el texto |
 | **TATA** | Curador de dominio | P1 o P2 | Módulos `M-`, marco y método, plantillas de cálculo, matriz para TINA | Puntuar, aprobar, redactar el trabajo completo |
 | **TINA** | Editora regenerativa | P1, P3 o órdenes de TEO | Capítulos vN, bitácora, declaración de uso de IA | Inventar datos o referencias, tocar intocables, puntuar |
 | **TEO** | Gatekeeper de QA | P4 | Dictamen, estados, órdenes, preguntas anticipadas de comité | Redactar o corregir |
@@ -52,6 +54,7 @@ Compatibilidad con el ecosistema:
 | `estilo-redaccion` | Pulido final, sin tocar intocables ni cifras. |
 | `documentos-tecnicos` | Referencia de método para informes técnicos. TATA la consulta para plantillas de cálculo. |
 | `investigador-pro`, `investigador-serio`, `deep-research` | Búsqueda de fuentes. TATA las usa para verificar referencias y construir el estado del arte. |
+| `xlsx` | Apoyo de TUTU para abrir y revisar el Excel generado. |
 | `evaluador-academico-metodologico-pro` | Auditoría metodológica externa de apoyo. TATA y TEO la pueden consultar; no reemplaza el dictamen. |
 | `docx`, `pdf` | Empaquetado. Sólo después del dictamen APROBADO. |
 
@@ -70,10 +73,12 @@ Cada eslabón debe apuntar al siguiente. Un eslabón roto es brecha `C1` o `C7` 
 
 ## 5. Flujos
 
+**Paso 0 (cuando hay rúbrica):** TUTU lee la rúbrica, la pauta o el reglamento y entrega un Excel con los criterios solicitados, sus pesos, los descriptores por nivel, las validaciones y un prompt de búsqueda por criterio. Ese Excel (P0-R) es la fuente única de criterios para TITO y TEO. TUTU no lee el trabajo.
+
 **Preventivo:**
 
 ```
-P0 → TITO (por capítulo + matriz global) → [TATA si hay brechas CRÍTICAS K, E o M] → TINA v2 → TEO Ciclo 1
+Rúbrica → TUTU (Excel) → P0 → TITO (por capítulo + matriz global) → [TATA si hay brechas CRÍTICAS K, E o M] → TINA v2 → TEO Ciclo 1
 ```
 
 **Resultado del Ciclo 1:**
@@ -113,7 +118,7 @@ Tras un `APROBADO`, TEO entrega el anexo "Preguntas anticipadas del comité". Es
 
 ## 7. Reglas de coordinación
 
-1. **Antes de TITO:** P0 completo. Sin nivel, no se inicia.
+1. **Antes de TITO:** P0 completo. Sin nivel, no se inicia. Si hay rúbrica, ejecutar TUTU y resolver con el docente o programa las validaciones `Contradicción` abiertas antes de puntuar.
 2. **Antes de TATA:** P1 o P2 completos.
 3. **Antes de TINA:** los `B-` referenciados en la matriz de entrega existen.
 4. **Antes de TEO:** P4 incluye bitácora, Filtro Yoko y declaración de uso de IA cuando el nivel lo exige.
@@ -134,6 +139,7 @@ Principio: el sistema aprende de sus propios errores, pero no se reescribe solo.
 ## 9. Checklist de cierre
 
 - [ ] Nivel, reglamento y paradigma registrados en P0.
+- [ ] Hoja de rúbrica generada por TUTU, con validaciones abiertas resueltas o declaradas.
 - [ ] Ciclo y ruta registrados (preventiva o rescate; Ciclo 1, Ciclo 2 o Reingreso).
 - [ ] Dictamen con estado y, si es `BLOQUEADO`, causa y ruta.
 - [ ] Matriz global de coherencia con estado de cada eslabón.

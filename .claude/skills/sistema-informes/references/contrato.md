@@ -1,12 +1,12 @@
 ---
 name: contrato-sistema-informes
-description: Contrato compartido entre TITO, TATA, TINA y TEO. Define nivel de exigencia (pregrado, magíster, doctorado), unidad de auditoría por capítulo, IDs, severidades, categorías C1-C20, bloqueantes de grado, umbrales, marcadores, paquetes de traspaso, ciclos y declaraciones obligatorias. Fuente única: si una skill contradice este archivo, prevalece este archivo.
-version: 4.0.0
+description: Contrato compartido entre TITO, TATA, TINA y TEO. Define nivel de exigencia (pregrado, magíster, doctorado), unidad de auditoría por capítulo, IDs (incluidos los `R-` de la hoja de rúbrica), severidades, categorías C1-C20, bloqueantes de grado, umbrales, marcadores, paquetes de traspaso, ciclos y declaraciones obligatorias. Fuente única: si una skill contradice este archivo, prevalece este archivo.
+version: 4.1.0
 ---
 
 # Contrato compartido del sistema de informes
 
-Versión 4.0.0. Cualquier cambio exige actualizar las cuatro skills y registrarlo en `bitacora.md` (Historial de versiones).
+Versión 4.1.0. Cualquier cambio exige actualizar las cuatro skills y registrarlo en `bitacora.md` (Historial de versiones).
 
 ## 0. Nivel de exigencia (parámetro obligatorio de admisión)
 
@@ -27,6 +27,7 @@ Los umbrales marcados como supuesto deben reemplazarse por los del reglamento de
 
 | Prefijo | Quién lo asigna | Formato | Regla |
 |---|---|---|---|
+| `R-NN` | TUTU | `R-01`… (subcriterios `R-03.1`) en orden de aparición en la rúbrica | Criterio de la rúbrica. Es la fuente única de criterios y pesos para TITO y TEO. |
 | `B-NN` | TITO | `B-01`… global, en orden de aparición en el documento | Brecha. Incluye columna de capítulo. Se conserva en todo el flujo. |
 | `M-NN` | TATA | `M-01`… un módulo por criterio o por capítulo | Lista los `B-` que cierra. |
 | `N-NN` | TEO | `N-01`… hallazgos no listados por TITO | Críticos bloquean igual que los `B-`. |
@@ -133,7 +134,8 @@ Un marcador abierto impide la aprobación.
 
 | Paquete | De → a | Contenido mínimo |
 |---|---|---|
-| **P0** | Orquestador → TITO | Nivel de exigencia, reglamento o pauta del programa, paradigma declarado, disciplina, catálogo de brechas recurrentes |
+| **P0-R** | TUTU → orquestador | Excel de rúbrica (hojas Resumen, Criterios, Descriptores, Búsqueda, Validaciones) y el JSON de origen |
+| **P0** | Orquestador → TITO | Nivel de exigencia, reglamento o pauta del programa, paradigma declarado, disciplina, catálogo de brechas recurrentes y, si existe, P0-R |
 | **P1** | TITO → TATA | Reporte de brechas (B-IDs con todos sus campos, capítulo incluido), matriz global de coherencia, v1, rúbrica, intocables |
 | **P2** | TEO → TATA | Dictamen BLOQUEADO con causa, versión vigente de TINA, rúbrica, reporte TITO, v1 |
 | **P3** | TATA → TINA | Módulos `M-NN`, matriz de entrega por capítulo, marcadores que el autor debe completar |
@@ -185,5 +187,25 @@ Ninguna declaración puede inventarla TINA. Si falta, se marca como `[COMPLETAR 
 | Agente | Etiqueta |
 |---|---|
 | TITO, TATA, TEO, orquestador | `[BACKSTAGE]` |
+| TUTU (Excel y script) | `[HERRAMIENTA]` |
 | TINA: capítulo o informe entregable | `[ESTUDIANTIL]` |
 | TINA: bitácora y marcadores | `[BACKSTAGE]` |
+
+## 16. Hoja de rúbrica (Excel de TUTU)
+
+Fuente única de criterios cuando existe. Si TUTU no se ejecutó, TITO y TEO usan la rúbrica en texto libre, como antes.
+
+| Hoja | Uso en el sistema |
+|---|---|
+| Resumen | Fuentes, nivel, conteos, estado de validaciones |
+| Criterios | IDs `R-`, ponderaciones y obligatoriedad. TITO audita cada ID; TEO recalcula con los mismos pesos. |
+| Descriptores | Texto literal de cada nivel. TITO lo cita al asignar nivel. |
+| Búsqueda | Prompts de orientación para TATA. No son referencias (§14). |
+| Validaciones | Ambigüedades, contradicciones y faltantes. Las abiertas se resuelven con el docente o el programa antes de puntuar. |
+
+Reglas:
+- Los `R-` no se renumeran. Un criterio nuevo continúa la secuencia.
+- TITO reporta la cobertura de cada `R-` (qué capítulo lo cubre y en qué nivel).
+- TEO verifica que la suma de ponderaciones coincida con el total declarado y que no haya `R-` sin puntuar.
+- Una validación `Contradicción` abierta que cambia el veredicto es causa de `BLOQUEADO` por rúbrica (§12).
+- El Excel no contiene datos personales.
