@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Cómo comenzar un informe</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;background:#f4f6fb;font-family:Helvetica,Arial,sans-serif;color:#1c2333;padding:36px}
+h1{font-size:34px}.sub{color:#5a647d;font-size:16px;margin:6px 0 20px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.s{background:#fff;border-radius:16px;padding:16px 16px 14px;border-top:8px solid var(--c);font-size:14.5px;line-height:1.4;position:relative}
+.s .k{position:absolute;top:-22px;left:14px;background:var(--c);color:#fff;font-weight:800;font-size:20px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #f4f6fb}
+.s h2{font-size:18px;margin:8px 0 6px}
+.s ul{padding-left:18px}.s li{margin:3px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:6px;background:#eef1f8;color:#43506e}
+.me{background:#fff3d6;color:#8a5a00}
+.row2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:18px}
+.card{background:#fff;border-radius:16px;padding:16px 20px;font-size:14.5px;line-height:1.45}
+.card h3{font-size:18px;margin-bottom:8px}
+pre{background:#1c2333;color:#e8ecf7;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e3e6ef;padding:6px;text-align:left;vertical-align:top}
+.arrow{position:absolute;right:-17px;top:50%;font-size:22px;color:#8a93aa;z-index:2}
+</style></head><body>
+<h1>Cómo comenzar un trabajo o informe · Ruta del autor</h1>
+<div class="sub">Qué preparar, qué escribir, qué esperar y cuándo interviene usted. Sistema v4.4.0 — punto de entrada único: <b>/tor</b></div>
+
+<div class="steps">
+<div class="s" style="--c:#475569"><div class="k">1</div><h2>Prepare 3 insumos</h2><ul>
+<li><b>Nivel:</b> pregrado · magíster · doctorado</li>
+<li><b>El trabajo completo</b> (texto, archivo o documento en Drive; no a medias)</li>
+<li><b>La rúbrica o pauta</b> del docente (si existe)</li>
+<li>Formato: Duoc UC + APA 7 (u otro)</li></ul>
+<span class="tag me">USTED</span><span class="arrow">▶</span></div>
+
+<div class="s" style="--c:#7c3aed"><div class="k">2</div><h2>Active el sistema</h2><ul>
+<li>Abra Claude Code en el repositorio, rama del sistema</li>
+<li>Escriba <b>/tor</b> y pegue los insumos (modelo abajo)</li>
+<li>TOR confirma nivel, asigna <b>CASO-AAAA-NNN</b> y propone el modo</li></ul>
+<span class="tag me">USTED</span> <span class="tag">TOR</span><span class="arrow">▶</span></div>
+
+<div class="s" style="--c:#0e7490"><div class="k">3</div><h2>Confirme el modo</h2><ul>
+<li><b>Express:</b> informe de pregrado ≤30 pp.</li>
+<li><b>Completo:</b> pregrado extenso, magíster, doctorado</li>
+<li><b>Diagnóstico:</b> sólo quiere puntaje y brechas</li>
+<li><b>Capítulo:</b> una sección de tesis</li></ul>
+<span class="tag me">USTED responde "ok" o cambia</span><span class="arrow">▶</span></div>
+
+<div class="s" style="--c:#d97706"><div class="k">4</div><h2>Responda las pausas</h2><ul>
+<li>TUTU lee la rúbrica; TITO audita y puntúa</li>
+<li>TOR le envía <b>una sola lista</b> de pendientes: datos, permisos, archivos</li>
+<li>Entregue lo que tenga; lo faltante queda como <b>[COMPLETAR DATO]</b></li>
+<li>TATA, TINA, TITI y TEO trabajan solos</li></ul>
+<span class="tag me">USTED</span> <span class="tag">TUTU · TITO · TATA</span><span class="arrow">▶</span></div>
+
+<div class="s" style="--c:#16a34a"><div class="k">5</div><h2>Reciba y valide</h2><ul>
+<li><b>Aprobado:</b> TOTO entrega el .docx/.pdf, fuentes verificadas y ≥10 preguntas de comité</li>
+<li><b>Rechazado:</b> corrección automática y nueva auditoría (1 vez)</li>
+<li><b>Bloqueado:</b> usted aporta lo que falta y hay un reingreso final</li></ul>
+<span class="tag">TEO · TOTO</span> <span class="tag me">USTED revisa y firma declaraciones</span></div>
+</div>
+
+<div class="row2">
+<div class="card"><h3>Modelo de mensaje para iniciar</h3>
+<pre>/tor
+Nivel: pregrado
+Trabajo: [pegar texto, ruta del archivo o "léelo de Drive: nombre"]
+Rúbrica: [pegar pauta, ruta, o "no hay"]
+Formato de entrega: Duoc UC + APA 7
+Observaciones: [plazo, restricciones, qué temo que falle]</pre>
+<p style="margin-top:10px"><b>Para retomar:</b> <code>/tor Reanudar CASO-2026-001</code><br>
+<b>Sólo puntaje y brechas:</b> <code>/tor Modo diagnóstico</code></p></div>
+
+<div class="card"><h3>Antes de enviar · lista de comprobación</h3>
+<table>
+<tr><td>☐</td><td>El texto está <b>completo</b> (no se corta en un capítulo)</td></tr>
+<tr><td>☐</td><td>Tengo la rúbrica o sé que no existe</td></tr>
+<tr><td>☐</td><td>Sé mi nivel y el formato que exige el programa</td></tr>
+<tr><td>☐</td><td>Tengo a mano datos empíricos, permisos éticos y archivos que el trabajo menciona</td></tr>
+<tr><td>☐</td><td>No incluí RUT, correos ni datos de terceros que no deban circular</td></tr>
+<tr><td>☐</td><td>Sé que las citas sin DOI/URL verificable se marcan y no se aprueban</td></tr>
+</table>
+<p style="margin-top:10px;color:#5a647d">Plazos: Express pasa por 6 etapas; Completo por 8. Cada pausa con usted puede detener el avance hasta que responda.</p></div>
+</div>
+</body></html>
