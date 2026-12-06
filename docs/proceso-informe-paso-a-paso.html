@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Del borrador al informe terminado · paso a paso</title>
+<style>
+  :root { --ink:#1A1A1A; --muted:#5b5b5b; --line:#d9d9d9; --accent:#FFB800; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; font-family: Calibri, Arial, sans-serif; color:var(--ink); }
+  .wrap { width:1100px; padding:36px 44px 40px; }
+  header { border-bottom:4px solid var(--accent); padding-bottom:14px; margin-bottom:26px; }
+  h1 { margin:0; font-size:30px; }
+  header p { margin:8px 0 0; font-size:16px; color:var(--muted); }
+  .step { display:grid; grid-template-columns:64px 1fr; gap:18px; position:relative; }
+  .rail { position:relative; display:flex; justify-content:center; }
+  .rail::after { content:""; position:absolute; top:52px; bottom:-26px; width:3px; background:var(--line); }
+  .step.last .rail::after { display:none; }
+  .num { width:52px; height:52px; border-radius:50%; background:var(--ink); color:#fff; font-weight:bold; font-size:22px; display:flex; align-items:center; justify-content:center; border:3px solid var(--accent); z-index:1; }
+  .card { border:2px solid var(--c); background:var(--bg); border-radius:12px; padding:14px 18px 14px; margin-bottom:26px; }
+  .card h2 { margin:0 0 4px; font-size:21px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:13px; font-weight:bold; color:#fff; background:var(--c); padding:2px 10px; border-radius:12px; }
+  .opt { font-size:12.5px; font-weight:bold; color:var(--muted); border:1px dashed var(--muted); padding:1px 8px; border-radius:10px; }
+  .what { font-size:15.5px; margin:2px 0 10px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14.5px; }
+  .box b { display:block; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .you b { color:#8a5a00; }
+  .out b { color:#166534; }
+  .branches { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+  .br { background:#fff; border-radius:8px; padding:8px 12px; font-size:14px; border:2px solid; }
+  .br b { display:block; font-size:14.5px; margin-bottom:2px; }
+  .ok { border-color:#15803d; } .adj { border-color:#b45309; } .pen { border-color:#475569; }
+  .final { --c:#15803d; --bg:#dcfce7; }
+  .final h2 { font-size:24px; }
+  footer { margin-top:6px; display:flex; gap:10px; flex-wrap:wrap; }
+  .chip { font-size:13.5px; border:1px solid #999; border-radius:14px; padding:3px 12px; background:#f6f6f6; }
+  .small { margin-top:12px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+  <header>
+    <h1>Del borrador al informe terminado</h1>
+    <p>Un proceso paso a paso para llegar a un informe, tesis o trabajo listo para entregar. En cada paso verás qué haces tú y qué recibes.</p>
+  </header>
+
+  <div class="step">
+    <div class="rail"><div class="num">0</div></div>
+    <div class="card" style="--c:#475569;--bg:#f1f5f9">
+      <h2>Reúne tu material <span class="tag">Tú</span></h2>
+      <div class="what">Antes de empezar, ten a mano lo que se necesita para revisar bien.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Juntas tu borrador (o capítulos), la rúbrica o pauta, y defines el nivel: pregrado, magíster o doctorado.</div>
+        <div class="box out"><b>Qué obtienes</b>El paquete de partida, completo y sin datos personales.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">1</div></div>
+    <div class="card" style="--c:#0f766e;--bg:#ccfbf1">
+      <h2>Ordenar la rúbrica <span class="tag">Tutu</span></h2>
+      <div class="what">Lee la rúbrica y arma una tabla clara con todo lo que se pide. No lee tu trabajo.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Resuelves las dudas que marque, por ejemplo criterios ambiguos o pesos que no suman.</div>
+        <div class="box out"><b>Qué obtienes</b>Un Excel con criterios, pesos, niveles y una idea de búsqueda para sustentar cada uno.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">2</div></div>
+    <div class="card" style="--c:#2563eb;--bg:#dbeafe">
+      <h2>Revisión inicial <span class="tag">Tito</span></h2>
+      <div class="what">Revisa cada capítulo contra la rúbrica y comprueba que el trabajo se sostenga como un todo.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Nada por ahora. Esperas el informe de revisión.</div>
+        <div class="box out"><b>Qué obtienes</b>La lista de puntos a corregir por capítulo, el puntaje inicial y las partes que no se deben tocar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">3</div></div>
+    <div class="card" style="--c:#7c3aed;--bg:#ede9fe">
+      <h2>Apoyo de contenido <span class="tag">Tata</span> <span class="opt">solo si hay problemas de fondo</span></h2>
+      <div class="what">Cuando faltan ideas, método o sustento, propone cómo fundamentarlo, con fuentes verificadas.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Completas los datos que solo tú tienes (resultados, instrumentos, permisos).</div>
+        <div class="box out"><b>Qué obtienes</b>Módulos de contenido listos para integrar al texto.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">4</div></div>
+    <div class="card" style="--c:#b45309;--bg:#fef3c7">
+      <h2>Versión mejorada <span class="tag">Tina</span></h2>
+      <div class="what">Reescribe y ordena usando tu propio material. No inventa datos ni citas.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Lees la versión y confirmas que sigue siendo tu trabajo y tu voz.</div>
+        <div class="box out"><b>Qué obtienes</b>El texto mejorado y un registro de cada cambio realizado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">5</div></div>
+    <div class="card" style="--c:#b91c1c;--bg:#fee2e2">
+      <h2>Revisión de calidad <span class="tag">Teo</span></h2>
+      <div class="what">Comprueba que todo quedó resuelto, que no se perdió nada y que cada dato tiene respaldo. Da el veredicto.</div>
+      <div class="branches">
+        <div class="br ok"><b>Listo</b>Pasa directo a la entrega (paso 7).</div>
+        <div class="br adj"><b>Hay que ajustar</b>Se corrigen solo los puntos señalados (paso 6).</div>
+        <div class="br pen"><b>Falta algo tuyo</b>Un dato, un permiso o el archivo final. Tú lo aportas (paso 6).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="rail"><div class="num">6</div></div>
+    <div class="card" style="--c:#b45309;--bg:#fff7e6">
+      <h2>Ajustes y última revisión <span class="tag">Tina + Teo</span> <span class="opt">solo si hace falta</span></h2>
+      <div class="what">Se corrige únicamente lo que se señaló y se revisa otra vez. Si falta algo tuyo, lo completas y hay una última revisión definitiva.</div>
+      <div class="cols">
+        <div class="box you"><b>Qué haces tú</b>Aportas lo pendiente: datos, aprobación del comité de ética, archivo o aclaración de la pauta.</div>
+        <div class="box out"><b>Qué obtienes</b>El visto bueno o una lista precisa de lo que aún queda por resolver.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step last">
+    <div class="rail"><div class="num">7</div></div>
+    <div class="card final">
+      <h2>Informe o trabajo listo para entregar <span class="tag">Entrega</span></h2>
+      <div class="what">Con el visto bueno de la revisión de calidad, cierras el proceso.</div>
+      <div class="cols">
+        <div class="box out"><b>Qué obtienes</b>El informe o trabajo final en Word o PDF, y la lista de preguntas probables del comité para preparar la defensa.</div>
+        <div class="box out"><b>Además</b>Un registro del caso para que el proceso mejore con cada trabajo.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="chip">Máximo 3 revisiones de calidad por trabajo</span>
+    <span class="chip">Nada se inventa: lo que falta se marca y lo aportas tú</span>
+    <span class="chip">Cada cita se verifica antes de entrar al texto</span>
+  </footer>
+  <div class="small">Los puntajes mínimos de aprobación dependen del reglamento de tu programa. Si no los indicas, se usan valores de referencia que debes confirmar.</div>
+</div>
+</body>
+</html>
