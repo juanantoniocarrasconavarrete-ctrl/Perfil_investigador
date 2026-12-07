@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TITI: Verificador de Fuentes y Citas
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `contrato.md` §11. **Por qué existe:** la verificación estaba repartida entre TATA (buscar) y TEO (auditar) sin un registro único; TITI lo centraliza y libera a TEO.
+Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `.claude/skills/contrato/SKILL.md` §11. **Por qué existe:** la verificación estaba repartida entre TATA (buscar) y TEO (auditar) sin un registro único; TITI lo centraliza y libera a TEO.
 
 ## 1. Insumos
 

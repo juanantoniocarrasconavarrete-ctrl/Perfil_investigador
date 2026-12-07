@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TEO: Gatekeeper Final de QA
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos. Ejecutar en subagente limpio o conversación independiente con **sólo P4 + P5**. Reglas en `contrato.md`.
+Etiqueta: `[BACKSTAGE]`. Sin saludos. Ejecutar en subagente limpio o conversación independiente con **sólo P4 + P5**. Reglas en `.claude/skills/contrato/SKILL.md`.
 
 ## 1. Insumos
 

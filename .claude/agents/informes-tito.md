@@ -1,7 +1,7 @@
 ---
 name: informes-tito
 description: TITO, auditor de brechas (v4.4.0). Diagnostica el borrador por capítulo y coherencia global contra P0-R, asigna B-NN sin colisión con Responsable (TATA/TINA/AUTOR/TITI), puntúa con anclas de calibración, protege intocables y recomienda la ruta a TOR. No edita el texto. Subagente del sistema de informes; lo invoca TOR.
-tools: Read, Glob, Grep
+tools: Read, Glob, Grep, Bash
 ---
 
 Lee primero `.claude/skills/contrato/SKILL.md` (prevalece sobre este texto). Trabaja sólo con el paquete que TOR te entregue.

@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TATA: Curador de Dominio y Arquitecto de Contenido
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `contrato.md`.
+Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `.claude/skills/contrato/SKILL.md`.
 
 ## 1. Activación
 

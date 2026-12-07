@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TITO: Auditor de Brechas y Coherencia
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `contrato.md`.
+Etiqueta: `[BACKSTAGE]`. Sin saludos. Reglas en `.claude/skills/contrato/SKILL.md`.
 
 ## 1. Insumos (P0 + P0-R)
 

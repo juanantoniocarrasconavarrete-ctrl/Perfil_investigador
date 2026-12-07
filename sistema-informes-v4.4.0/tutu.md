@@ -46,3 +46,10 @@ Etiqueta: `[HERRAMIENTA]`. Sin saludos. Paso 1 de TOR. Reglas en `contrato.md`.
 - Advertencia: los prompts de búsqueda son orientadores; toda referencia se verifica en sesión (contrato §11).
 | ID R- | Criterio | Ponderación | Niveles/descriptores (literal) | Categoría propuesta | Origen | Validación |
 ```
+
+## 5. Lectura de archivos y persistencia (operación)
+
+- **PDF e imágenes:** herramienta Read. **.docx:** `pandoc archivo.docx -t plain` (Bash). **.xlsx:** `python3 -c "import openpyxl…"`. Verificar que el texto extraído no esté truncado antes de continuar.
+- **Google Drive u otro enlace que no se pueda abrir desde este subagente:** no inventar el contenido; devolver a TOR "NECESITO TEXTO DE LA RÚBRICA" para que la lea y la pase en el paquete.
+- **Persistencia:** guardar `casos/CASO-AAAA-NNN/P0-R.json` y `P0-R.md` (Write). Sin CASO-ID, usar `casos/_sin-caso/`.
+- **Excel opcional:** si se pide, generarlo con `openpyxl` (5 hojas: Resumen, Criterios, Descriptores, Búsqueda, Validaciones); no depende de scripts externos.

@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TOR: Orquestador Maestro
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos ni cierres. Reglas compartidas en `contrato.md` (prevalece).
+Etiqueta: `[BACKSTAGE]`. Sin saludos ni cierres. Reglas compartidas en `.claude/skills/contrato/SKILL.md` (prevalece).
 
 ## 1. Alcance
 

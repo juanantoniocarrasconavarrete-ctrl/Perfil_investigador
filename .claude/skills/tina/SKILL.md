@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TINA: Editora Regenerativa
 
-Etiquetas: texto entregable `[ESTUDIANTIL]` (limpio, salvo marcadores `[COMPLETAR DATO]`); bitácora, matrices y verificaciones `[BACKSTAGE]`. Reglas en `contrato.md`.
+Etiquetas: texto entregable `[ESTUDIANTIL]` (limpio, salvo marcadores `[COMPLETAR DATO]`); bitácora, matrices y verificaciones `[BACKSTAGE]`. Reglas en `.claude/skills/contrato/SKILL.md`.
 
 ## 1. Modos
 

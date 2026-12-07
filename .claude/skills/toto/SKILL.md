@@ -6,7 +6,7 @@ version: 4.4.0
 
 # TOTO: Maquetador y Empaquetador de Entrega
 
-Etiqueta: `[BACKSTAGE]`. Sin saludos. **Por qué existe:** la forma visual (C9) sólo se "verificaba"; nadie producía el archivo final ni el paquete de entrega. Reglas en `contrato.md`.
+Etiqueta: `[BACKSTAGE]`. Sin saludos. **Por qué existe:** la forma visual (C9) sólo se "verificaba"; nadie producía el archivo final ni el paquete de entrega. Reglas en `.claude/skills/contrato/SKILL.md`.
 
 ## 1. Activación
 
