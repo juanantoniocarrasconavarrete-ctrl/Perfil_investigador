@@ -1,0 +1,29 @@
+{
+  "paquete": "P0-R",
+  "caso_id": "CASO-2026-PRUEBA",
+  "nivel": "pregrado",
+  "modo": "Express",
+  "fuentes_leidas": ["rubrica.md (Rúbrica Informe de Gestión (prueba))"],
+  "escala": {"tipo": "chilena 1.0-7.0", "exigencia": 0.60, "nota_aprobacion": 4.0, "estatus": "Declarado"},
+  "niveles_escala_analitica": {"Inicial": 0.25, "Básico": 0.50, "Competente": 0.75, "Avanzado": 1.00, "estatus": "Supuesto (contrato §5; la rúbrica no declara % por nivel)"},
+  "total_criterios": 5,
+  "suma_ponderaciones": {"suma": 100, "total_declarado": 100, "unidad": "%"},
+  "criterios": [
+    {"id": "R-01", "criterio": "Introducción y objetivos", "ponderacion": 20, "niveles": {"Inicial": "Sin objetivo", "Básico": "Objetivo vago", "Competente": "Objetivo claro", "Avanzado": "Objetivo claro, medible y alineado al problema"}, "categoria_propuesta": "C1", "origen": "rubrica.md, fila 1", "validacion": "OK"},
+    {"id": "R-02", "criterio": "Marco teórico y fuentes", "ponderacion": 30, "niveles": {"Inicial": "Sin fuentes", "Básico": "Fuentes sin relación", "Competente": "Fuentes pertinentes", "Avanzado": "Síntesis crítica con fuentes verificables"}, "categoria_propuesta": "C12 (secundaria C3)", "origen": "rubrica.md, fila 2", "validacion": "OK; requiere búsqueda con verificación (S-NN)"},
+    {"id": "R-03", "criterio": "Análisis y conclusiones", "ponderacion": 30, "niveles": {"Inicial": "Sin conclusiones", "Básico": "Conclusiones genéricas", "Competente": "Conclusiones con datos", "Avanzado": "Responden a cada objetivo con evidencia"}, "categoria_propuesta": "C1 (secundaria C2)", "origen": "rubrica.md, fila 3", "validacion": "OK"},
+    {"id": "R-04", "criterio": "Formato y citas APA 7", "ponderacion": 10, "niveles": {"Inicial": "Sin formato", "Básico": "Errores graves", "Competente": "Errores menores", "Avanzado": "Sin errores"}, "categoria_propuesta": "C8 (secundaria C9)", "origen": "rubrica.md, fila 4", "validacion": "OK"},
+    {"id": "R-05", "criterio": "Redacción", "ponderacion": 10, "niveles": {"Inicial": "Ininteligible", "Básico": "Confusa", "Competente": "Clara", "Avanzado": "Precisa y sin errores"}, "categoria_propuesta": "C20", "origen": "rubrica.md, fila 5", "validacion": "OK"}
+  ],
+  "prompts_busqueda": [
+    {"id": "R-02", "objetivo": "Fuentes pertinentes sobre el tema del informe de gestión", "tipo_evidencia": "Artículos, normas, literatura de gestión", "bases": ["Scopus", "WoS", "SciELO", "Scholar", "BCN"], "ventana": "Provisional (no definida en rúbrica)", "salida": "Lista con DOI/URL verificada", "restriccion": "No inventes referencias", "estatus": "Provisional"}
+  ],
+  "validaciones_bloqueantes": [],
+  "validaciones_no_bloqueantes": [
+    "Umbral 60 % declarado en rúbrica (coincide con contrato pregrado escala 1.0-7.0).",
+    "Porcentajes por nivel no declarados: se aplica escala por defecto 25/50/75/100 (Supuesto).",
+    "Sin solapamientos ni contradicciones; todos los criterios tienen 4 descriptores."
+  ],
+  "instrucciones_embebidas": [],
+  "excel": "No generado (modo Express)"
+}
