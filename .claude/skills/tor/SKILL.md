@@ -116,3 +116,5 @@ Próximo paso: (acción exacta, una línea)
 - **Estado:** TOR guarda tablero y Snapshot en `casos/CASO-AAAA-NNN/tablero.md` y cada paquete como `P#.md`; para reanudar lee ese tablero.
 - **Contrato y bitácora:** `.claude/skills/contrato/SKILL.md` y `.claude/skills/bitacora/SKILL.md`; al cerrar el caso TOR añade la entrada en la bitácora.
 - **Sin subagentes disponibles:** ejecutar secuencial en un hilo declarando cada cambio de rol (ver §5).
+- **Pre-extracción por TOR (recomendado):** TOR convierte los archivos del autor a texto antes de llamar a un subagente (`pandoc x.docx -t plain`, Read para PDF/imagen, herramientas de Drive para enlaces) y pasa el texto en el paquete. Así ningún subagente depende de herramientas que no tenga.
+- **Recarga:** los subagentes de `.claude/agents/` se cargan al iniciar la sesión; tras editar un agente hay que abrir una sesión nueva para que tome las herramientas actualizadas.

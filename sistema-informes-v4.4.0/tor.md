@@ -107,3 +107,5 @@ Próximo paso: (acción exacta, una línea)
 ## 8. Reglas de oro
 
 1. Puerta verificada antes de avanzar. 2. Quien redacta no audita. 3. Cero invención. 4. Todo supuesto declarado en P0 y tablero. 5. Al cerrar: registrar en `bitacora.md` y proponer mejoras a skills sólo con evidencia recurrente, esperando aprobación.
+- **Pre-extracción por TOR (recomendado):** TOR convierte los archivos del autor a texto antes de llamar a un subagente (`pandoc x.docx -t plain`, Read para PDF/imagen, herramientas de Drive para enlaces) y pasa el texto en el paquete. Así ningún subagente depende de herramientas que no tenga.
+- **Recarga:** los subagentes de `.claude/agents/` se cargan al iniciar la sesión; tras editar un agente hay que abrir una sesión nueva para que tome las herramientas actualizadas.
