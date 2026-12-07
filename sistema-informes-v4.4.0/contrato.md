@@ -1,7 +1,7 @@
 ---
 name: contrato
-description: Contrato compartido del sistema de informes y tesis (v4.4.0) entre TOR, TUTU, TITO, TATA, TINA, TITI, TEO y TOTO. Define niveles, IDs inmutables, severidades, categorías C1-C20, fórmulas de puntaje, paquetes P0-P6, ciclos, enrutamiento y protocolos de conflicto. Fuente única de verdad.
-version: 4.4.0
+description: Contrato compartido del sistema de informes y tesis (v4.4.1) entre TOR, TUTU, TITO, TATA, TINA, TITI, TEO y TOTO. Define niveles, IDs inmutables, severidades, categorías C1-C20, fórmulas de puntaje, paquetes P0-P6, ciclos, enrutamiento y protocolos de conflicto. Fuente única de verdad.
+version: 4.4.1
 ---
 
 # Contrato Compartido del Sistema de Informes y Tesis
@@ -106,24 +106,27 @@ Resuelta (evidencia localizable, criterio completo) · Parcial (queda un requisi
 | Paquete | De → A | Contenido mínimo |
 |---|---|---|
 | P0-R | TUTU → TOR | JSON de rúbrica + tabla MD (Excel opcional) |
-| P0 | TOR → TITO | Caso, nivel, modo, reglamento, paradigma, disciplina, P0-R, catálogo de bitácora, **huella del texto** (nº de palabras y capítulos detectados) |
+| P0 | TOR → TITO | Caso, nivel, modo, reglamento, paradigma, disciplina, P0-R, catálogo de bitácora, **huella del texto** (`python3 tools/gate_check.py huella`: palabras, capítulos, última línea) |
 | P1 | TITO → TOR/TATA/TINA | Brechas B-NN con Responsable, matriz global, puntaje inicial, intocables, **recomendación de ruta**, v1, rúbrica |
 | P2 | TEO → TOR → TATA | Dictamen BLOQUEADO con causa, vN, reporte TITO, v1, rúbrica |
 | P3 | TATA → TOR/TINA | Semáforo de datos, módulos M-NN, fuentes, matriz de entrega, marcadores |
 | P4 | TINA → TOR → TITI/TEO | vN [ESTUDIANTIL], bitácora de trazabilidad, matriz, Filtro Yoko, declaración IA, v1, P1, rúbrica, órdenes previas |
-| P5 | TITI → TOR → TEO | Registro de fuentes S-NN, lista de citas huérfanas, cifras/normas no trazables |
-| P6 | TOR → TOTO | Texto aprobado + dictamen + formato exigido (sólo tras APROBADO) |
+| P5 | TITI → TOR → TEO | Registro de fuentes S-NN con estado, citas huérfanas, cifras/normas no trazables, órdenes de cita para TINA |
+| P6 | TOR → TOTO | Texto aprobado, dictamen de TEO, P5, anexo de preguntas de comité, declaraciones confirmadas por el autor, formato exigido (pauta o ruta) (sólo tras APROBADO) |
 
 ## 10. Ciclos, límites y enrutamiento
 
 - Máx. **3 ejecuciones de TEO**: Ciclo 1 (sobre v2) → Ciclo 2 (sobre v3) → Reingreso (terminal). **Express también puede usar Ciclo 2.**
 - TATA: máx. 1 preventiva + 1 de rescate. TITO: 1 por versión v1. TITI: 1 por cada versión que llega a TEO.
+- **Precondición de TEO:** TOR ejecuta `tools/gate_check.py puerta-teo` sobre vN. Con marcadores abiertos del autor o citas huérfanas, **no** se ejecuta TEO (consumiría un ciclo con BLOQUEADO seguro): el caso queda `EN ESPERA DE AUTOR` con su lista de pendientes.
+- **TINA v2.1 (ajuste de citas):** tras TITI, TINA aplica sólo las órdenes de cita de P5 (no cuenta como ciclo ni como v3); TITI revisa sólo lo cambiado.
 - RECHAZADO sólo en Ciclo 1 y cuando TINA puede resolver con insumos disponibles. BLOQUEADO prevalece sobre RECHAZADO.
 - `CAUSA_BLOQUEO` ∈ {contenido, etica, reproducibilidad, forma, rubrica, **ciclos_agotados**}. `ciclos_agotados`: TOR cierra el caso entregando pendientes al autor.
 
 ## 11. Declaraciones y referencias
 
 - Declaraciones según nivel: uso de IA (herramienta, sección, verificación humana), ética, datos/código (doctorado), coautoría. TINA redacta borrador con marcadores.
+- Estados de fuente (TITI): **Verificada** (DOI/PDF abierto y coincide) · **Verificada-listado** (≥2 catálogos o editoriales independientes concuerdan en autores, año, título y medio; el DOI no pudo abrirse) · **Parcial** · **No verificable** · **Fantasma**. *Verificada-listado* es trazable en pregrado/Express; en magíster y doctorado cuenta como Parcial hasta abrir DOI/PDF.
 - Toda referencia lleva **DOI o URL verificada en la sesión** y un ID S-NN de TITI. Lo no verificable es `[VERIFICAR REFERENCIA]` y cuenta como no trazable. Prohibido reconstruir citas de memoria.
 
 ## 12. Etiquetas de salida
@@ -139,3 +142,6 @@ TOR, TITO, TATA, TITI, TEO, TOTO → `[BACKSTAGE]` · TUTU → `[HERRAMIENTA]` �
 5. **Privacidad:** sin nombres, RUT ni correos en bitácora ni paquetes; sólo CASO-AAAA-NNN.
 6. **Idioma y registro:** español académico chileno; términos técnicos en inglés sólo con justificación (C20).
 7. **Skills del ecosistema:** `formato-de-informes-duoc` (forma Duoc), `investigador-pro` o `investigador-serio` (búsqueda y sustento), `analisis-critico` (estrés crítico), `corfo-agente-gestion-proyectos` (proyectos CORFO), `revisor-de-pruebas` (calificación con nota, fuera de este sistema), `docx` / `pdf` (empaquetado). Si una skill no está disponible, el agente lo declara y continúa con búsqueda web verificada.
+8. **Lectura de archivos:** PDF/imagen con Read; .docx con `pandoc x.docx -t plain`; .xlsx con openpyxl; Drive lo lee TOR. Ningún subagente inventa lo que no pudo abrir: devuelve "NECESITO TEXTO".
+9. **Pauta de respaldo de forma** (si no hay pauta institucional accesible; se declara): portada (título, código de caso, fecha), Times New Roman 12, interlineado 1,5, márgenes 2,5 cm, numeración de páginas, encabezados jerárquicos, tablas/figuras con título y fuente, referencias APA 7 con sangría francesa, índice si supera 10 páginas.
+10. **Paráfrasis no contrastada:** ninguna paráfrasis de una fuente que no se pudo abrir se entrega como redacción definitiva; se entrega la afirmación mínima respaldada por metadatos y se marca `[VERIFICAR REFERENCIA]`.

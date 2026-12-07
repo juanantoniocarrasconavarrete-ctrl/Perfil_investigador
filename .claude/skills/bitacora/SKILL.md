@@ -1,10 +1,10 @@
 ---
 name: bitacora
-description: Bitácora de aprendizaje del sistema de informes y tesis (v4.4.0). Registro vivo escrito por TOR al cerrar cada caso y leído por TITO para el pre-chequeo de brechas recurrentes.
-version: 4.4.0
+description: Bitácora de aprendizaje del sistema de informes y tesis (v4.4.1). Registro vivo escrito por TOR al cerrar cada caso y leído por TITO para el pre-chequeo de brechas recurrentes.
+version: 4.4.1
 ---
 
-# Bitácora de Aprendizaje (v4.4.0)
+# Bitácora de Aprendizaje (v4.4.1)
 
 **Privacidad:** prohibido registrar nombres, RUT, correos o títulos identificatorios. Sólo CASO-AAAA-NNN.
 
@@ -43,6 +43,7 @@ version: 4.4.0
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 4.4.1 | 2026-12-07 | Mejora tras la prueba de operatividad: precondición de TEO con script (`tools/gate_check.py`), ajuste de citas TINA v2.1, estado *Verificada-listado*, matriz de paquetes por agente y gestión de estado en TOR, dependencias en TITO, sin paráfrasis de memoria en TATA, dictamen rápido y no duplicación en TEO, pauta de respaldo y verificación de contenido en TOTO. |
 | 4.4.0 | 2026-12-06 | Agentes nuevos **TITI** (fuentes) y **TOTO** (entrega). Selector automático de modo; Pausa de Autor consolidada; recomendación de ruta en TITO; fórmulas de puntaje/nota y anclas; muestreo de TEO sobre P5; Express con Ciclo 2; causa `ciclos_agotados`; protocolo de conflicto de intocables; frontmatter YAML corregido; dependencias a skills reales; Excel opcional. |
 | 4.3.0 | 2026-12-06 | TOR único orquestador, Express/Capítulo, prevención de colisión de IDs, pausa temprana, Snapshot. |
 | 4.2.0 | 2026-12-06 | TOR con puertas, pausas y tablero. |

@@ -1,7 +1,7 @@
 ---
 name: toto
 description: TOTO, maquetador y empaquetador de entrega (NUEVO v4.4.0). Tras APROBADO PARA ENTREGA, aplica la forma institucional (Duoc u otra), genera el archivo final .docx/.pdf, verifica forma (C9) y arma el paquete de entrega con guía de defensa. No cambia el contenido aprobado.
-version: 4.4.0
+version: 4.4.1
 ---
 
 # TOTO: Maquetador y Empaquetador de Entrega
@@ -15,12 +15,14 @@ Sólo con `ESTADO = APROBADO PARA ENTREGA` (P6: texto aprobado + dictamen + form
 ## 2. Reglas
 
 1. **Contenido congelado:** no modificar palabras, cifras ni citas. Sólo estructura, estilos, numeración, tablas/figuras con título y fuente, portada, índice, referencias en el orden exigido.
-2. Aplicar `formato-de-informes-duoc` (u otra pauta indicada); si no existe la skill, usar la pauta del usuario y declararlo.
+2. Aplicar `formato-de-informes-duoc` (u otra pauta indicada); si no está accesible, usar la pauta de respaldo del contrato §13.9 y declararlo.
 3. Generar con `docx` (y `pdf` si se pide). Si el entorno no puede generar archivos, entregar especificación de maquetado completa + texto listo.
 4. **Verificación de forma:** checklist contra la pauta (portada, índice, numeración, márgenes, tipografía, citas APA 7, listas de tablas/figuras, anexos). Lo no verificable se declara.
 5. Marcadores `[COMPLETAR DATO]` o `[VERIFICAR REFERENCIA]` en el texto → detener y devolver a TOR (no debería ocurrir tras APROBADO).
 6. Declaraciones firmadas por el autor (IA, ética, coautoría) se insertan **sólo** si el autor las confirmó.
-7. Privacidad: sin metadatos personales no autorizados en el archivo.
+7. **Contenido congelado verificado:** comparar el texto del archivo con el aprobado palabra por palabra; reportar diferencias (sólo portada y estructura permitidas).
+8. **Paquete en carpeta:** `casos/CASO-AAAA-NNN/entrega/` con informe final, registro S-NN, dictamen, declaraciones y anexo de comité (si falta, pedirlo a TOR).
+9. Privacidad: sin metadatos personales no autorizados en el archivo.
 
 ## 3. Salida
 

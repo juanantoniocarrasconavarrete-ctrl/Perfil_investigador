@@ -18,3 +18,9 @@ Caso sintético con fallas puestas a propósito (cifra sin fuente, cita huérfan
 2. Copiar la pauta Duoc real al repositorio (o referenciarla) para TOTO.
 3. TOR debe incluir la huella del texto (palabras y capítulos) en P0.
 4. Decisión de diseño: una referencia real cuyo DOI no se puede abrir hoy cuenta como C3 crítica (N-01). Revisar si en pregrado basta con ≥2 listados concordantes.
+
+## Ronda 2 (v4.4.1) — verificación de mejoras
+- `tools/gate_check.py puerta-teo`: detecta 1 marcador abierto → `ejecutar_teo: false` (no se consume ciclo de TEO). OK.
+- `tools/gate_check.py pesos P0-R.json`: suma 100 → ok. OK.
+- `tools/sync_agentes.py`: regenera `.claude/skills` y `.claude/agents` desde la fuente única; TITI ahora con Write. OK.
+- Pendiente: re-ejecutar agentes en sesión nueva (las definiciones se recargan al iniciar) y prueba end-to-end de TOR.
