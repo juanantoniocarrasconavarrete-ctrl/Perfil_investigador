@@ -20,10 +20,12 @@ Hay aspectos que debes mejorar en los puntos {A}. Revisemos cada uno:
 **Punto {N1} — {nombre exacto del criterio}**
 1. **Lo observado.** {error o brecha identificados, con cita literal «…» o «no se observa en el texto entregado»}.
 2. **Cómo debió hacerse.** {lo esperado según el descriptor de la rúbrica o la pauta, en pasos o términos concretos}.
+3. **Respuesta tentativa.** A modo orientativo, una forma de resolverlo podría ser: {esqueleto breve de la respuesta, ver reglas abajo}.
 
 **Punto {N2} — {nombre exacto del criterio}**
 1. **Lo observado.** {…}
 2. **Cómo debió hacerse.** {…}
+3. **Respuesta tentativa.** A modo orientativo, una forma de resolverlo podría ser: {…}
 
 (un bloque por cada punto de {A}, en orden de rúbrica)
 
@@ -33,6 +35,18 @@ Incorpora estas mejoras en tus próximas evaluaciones. Mejorar paso a paso es un
 
 ¡Sigue así!
 ```
+
+### Respuesta tentativa: reglas
+
+Es una orientación para aprender, no la solución oficial ni la única válida. Su función es que el estudiante vea la forma de una respuesta que cumple el descriptor.
+
+- **Fuentes permitidas:** el descriptor del nivel Competente o Avanzado del criterio, el contexto evaluativo entregado (enunciado, caso, instrucciones, tipo de evaluación) y la pauta si existe. Nada más.
+- **Estructura, no contenido inventado:** da el esqueleto (qué elementos, en qué orden, qué conectar con qué). Los datos que el estudiante debe aportar van entre corchetes: `[tu costo fijo mensual]`. Los corchetes se usan en vez de «», que quedan reservadas a las citas literales del trabajo.
+- **Cifras:** solo las que constan en el trabajo del estudiante, la rúbrica, el contexto o la pauta. No inventes ejemplos numéricos. No hagas cálculos nuevos; si hace falta uno, indícalo como paso: «[calcula las unidades de equilibrio]».
+- **Usa lo del estudiante cuando exista:** reordena o conecta lo que él ya escribió, citándolo, en lugar de reemplazarlo por contenido tuyo.
+- **Tono tentativo:** «podría», «una opción es», «a modo orientativo». Cierra aceptando otras vías: «Otra forma también es válida si cumple el descriptor».
+- **Sin contexto evaluativo entregado:** limítate al descriptor de la rúbrica y anótalo en `[BACKSTAGE]` como **[BRECHA]** (contexto no entregado). No lo supongas.
+- **Extensión:** 2 a 4 oraciones o hasta 4 pasos cortos por punto.
 
 ### De dónde sale cada parte (regla anti-alucinación)
 
@@ -53,7 +67,7 @@ Incorpora estas mejoras en tus próximas evaluaciones. Mejorar paso a paso es un
 
 Además de lo que aparece en el mensaje, la trazabilidad completa va aparte. Tabla:
 
-| Punto | Criterio (rúbrica) | Nivel | Evidencia del trabajo (cita literal o «no se observa») | Fuente de «Cómo debió hacerse» (descriptor / pauta) | Estatus |
+| Punto | Criterio (rúbrica) | Nivel | Evidencia del trabajo (cita literal o «no se observa») | Fuente de «Cómo debió hacerse» y de la respuesta tentativa (descriptor / contexto / pauta) | Estatus |
 |---|---|---|---|---|---|
 
 Esa tabla es lo que hace trazable el mensaje. Si un punto no tiene evidencia, no entra a {A} sin avisar al docente.
@@ -75,7 +89,8 @@ Estimada/o estudiante:
 1. **Lo que ya funciona.** <Una observación verdadera, con cita literal: «frase del estudiante».>
 2. **Dónde estás hoy.** <El error o la brecha: la rúbrica pide X; en tu trabajo aparece Y. Si no hay evidencia: «no se observa en el texto entregado».>
 3. **Cómo debió hacerse.** <Lo esperado según el descriptor del nivel siguiente o la pauta del docente, en pasos concretos.>
-4. **Próximo paso.** <Una acción observable, acotada y alcanzable para la próxima entrega.>
+4. **Respuesta tentativa.** <A modo orientativo, una forma de resolverlo podría ser: esqueleto breve, con datos del estudiante entre [corchetes]. Mismas reglas que en el formato A.>
+5. **Próximo paso.** <Una acción observable, acotada y alcanzable para la próxima entrega.>
 
 ## Para tu próximo trabajo
 <Una sola prioridad y una pregunta o invitación breve.>

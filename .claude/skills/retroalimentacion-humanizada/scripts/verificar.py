@@ -4,7 +4,8 @@
 Comprueba estructura y trazabilidad, no pedagogía:
   ERROR  criterio inexistente/omitido/repetido, número de punto que no corresponde
          al criterio de la rúbrica, nivel ajeno a la rúbrica, punto sin 'Lo observado'
-         o sin 'Cómo debió hacerse', cita «…» que no aparece literal en el trabajo,
+         o sin 'Cómo debió hacerse' o sin 'Respuesta tentativa', cifra de la respuesta tentativa
+         que no consta en el trabajo/rúbrica/contexto/pauta, cita «…» que no aparece literal en el trabajo,
          marcadores sin completar.
   AVISO  'Cómo debió hacerse' con poca relación con el descriptor/pauta (posible
          contenido inventado), lenguaje a evitar, absolutos sobre la persona,
@@ -19,6 +20,7 @@ Uso:
   verificar.py --rubrica r.json --trabajo t.txt --puntos 2,4 --feedback f.md
   verificar.py --formato detallado --rubrica r.json --trabajo t.txt --feedback f.md
   --pauta p.txt      solución modelo / pauta del docente (fuente válida de 'cómo debió hacerse')
+  --contexto c.txt   enunciado, caso o instrucciones de la evaluación (fuente válida de la respuesta tentativa)
   --permitir "debes" (repetible) quita ese término de los avisos, según el perfil del docente.
   Varios feedbacks: repetir --feedback (se avisa si comparten la primera oración).
 
@@ -67,16 +69,38 @@ def fuente_mejora(criterio, pauta):
     return pool | palabras_clave(pauta)
 
 
-def aviso_fuente(nombre, texto_mejora, criterio, pauta):
+def aviso_fuente(nombre, texto_mejora, criterio, pauta, umbral=0.2):
     """AVISO si 'cómo debió hacerse' casi no comparte vocabulario con descriptor/pauta."""
     toks = palabras_clave(texto_mejora)
     if len(toks) < 4:
         return None
     ratio = len(toks & fuente_mejora(criterio, pauta)) / len(toks)
-    if ratio < 0.2:
+    if ratio < umbral:
         return (f"[{nombre}] 'Cómo debió hacerse' comparte poco vocabulario con el descriptor"
                 f"/pauta ({ratio:.0%}). Confirma que no agregaste contenido ajeno a la rúbrica.")
     return None
+
+
+def revisar_tentativa(nombre, cuerpo, criterio, fuente, trabajo, rubrica):
+    """La respuesta tentativa debe existir y no traer cifras ni vocabulario ajenos a las fuentes."""
+    errs, avs = [], []
+    i = cuerpo.lower().find("respuesta tentativa")
+    if i < 0:
+        return [f"[{nombre}] falta '**Respuesta tentativa.**' (orientación según rúbrica y contexto)."], avs
+    texto = cuerpo[i:]
+    j = texto.lower().find("próximo paso")
+    if j > 0:
+        texto = texto[:j]
+    pool = set(re.findall(r"\d+", trabajo + " " + fuente + " " + json.dumps(rubrica, ensure_ascii=False)))
+    for tok in sorted(set(re.findall(r"\d+", texto))):
+        if len(tok) > 1 and tok not in pool:
+            errs.append(f"[{nombre}] cifra '{tok}' en la respuesta tentativa no consta en el trabajo, "
+                        f"la rúbrica, el contexto ni la pauta.")
+    sin_huecos = re.sub(r"\[[^\]]*\]", " ", texto)  # los [datos del estudiante] no cuentan
+    av = aviso_fuente(nombre, sin_huecos, criterio, fuente, umbral=0.1)
+    if av:
+        avs.append(av.replace("'Cómo debió hacerse'", "'Respuesta tentativa'"))
+    return errs, avs
 
 
 def citas_literales(texto, trabajo_n, etiqueta):
@@ -154,9 +178,13 @@ def verificar_breve(rubrica, trabajo, texto, puntos, pauta, permitir):
             errores.append(f"[Punto {p}] falta '**Cómo debió hacerse.**' (lo esperado según la rúbrica).")
         else:
             mejora = cuerpo.split("Cómo debió hacerse", 1)[1] if "Cómo debió hacerse" in cuerpo else cuerpo
+            mejora = mejora.split("Respuesta tentativa")[0]
             av = aviso_fuente(f"Punto {p}", mejora, criterio, pauta)
             if av:
                 avisos.append(av)
+        e2, a2 = revisar_tentativa(f"Punto {p}", cuerpo, criterio, pauta, trabajo, rubrica)
+        errores += e2
+        avisos += a2
 
     citados = set()
     for m in re.finditer(r"puntos?\s+(?:N[°º]\s*)?(\d+(?:\s*(?:,|y|e|-)\s*\d+)*)", texto, re.IGNORECASE):
@@ -169,7 +197,7 @@ def verificar_breve(rubrica, trabajo, texto, puntos, pauta, permitir):
     errores += citas_literales(texto, norm(trabajo), "")
     avisos += avisos_lenguaje(texto, permitir)
     palabras = len(re.findall(r"\w+", texto, flags=re.UNICODE))
-    tope = 90 + 70 * max(len(esperados), 1)
+    tope = 90 + 110 * max(len(esperados), 1)
     if palabras > tope:
         avisos.append(f"Extensión {palabras} palabras (formato breve con {len(esperados)} punto(s): "
                       f"máx. recomendado {tope}).")
@@ -220,9 +248,13 @@ def verificar_detallado(rubrica, trabajo, texto, max_pal, pauta, permitir):
             errores.append(f"[{nom}] falta '**Cómo debió hacerse.**' (lo esperado según la rúbrica).")
         else:
             mejora = cuerpo[cn.index(COMO_DEBIO):] if COMO_DEBIO in cuerpo.lower() else cuerpo
+            mejora = re.split(r"respuesta tentativa", mejora, flags=re.IGNORECASE)[0]
             av = aviso_fuente(nom, mejora, crit_rubrica[clave], pauta)
             if av:
                 avisos.append(av)
+        e2, a2 = revisar_tentativa(nom, cuerpo, crit_rubrica[clave], pauta, trabajo, rubrica)
+        errores += e2
+        avisos += a2
         if "próximo paso" not in cn and "proximo paso" not in cn:
             avisos.append(f"[{nom}] no tiene 'Próximo paso'.")
         errores += citas_literales(cuerpo, trabajo_n, f"[{nom}] ")
@@ -260,6 +292,7 @@ def main():
     ap.add_argument("--formato", choices=["breve", "detallado"], default="breve")
     ap.add_argument("--puntos", default="", help="puntos a mejorar, p. ej. 2,4 (formato breve)")
     ap.add_argument("--pauta")
+    ap.add_argument("--contexto", help="enunciado, caso o instrucciones de la evaluación (fuente válida)")
     ap.add_argument("--permitir", action="append", default=[])
     ap.add_argument("--max-palabras", type=int, default=350, help="solo formato detallado")
     a = ap.parse_args()
@@ -268,6 +301,8 @@ def main():
         rubrica = json.loads(leer(a.rubrica))
         trabajo = leer(a.trabajo)
         pauta = leer(a.pauta) if a.pauta else ""
+        if a.contexto:
+            pauta = pauta + "\n" + leer(a.contexto)
         assert rubrica.get("criterios") and rubrica.get("niveles")
         puntos = [int(x) for x in re.findall(r"\d+", a.puntos)]
     except (OSError, ValueError, AssertionError) as e:

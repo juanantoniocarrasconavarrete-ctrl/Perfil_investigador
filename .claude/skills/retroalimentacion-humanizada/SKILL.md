@@ -5,13 +5,14 @@ description: Redacta retroalimentación pedagógica humanizada, suave y siempre 
 
 # Retroalimentación humanizada (R-H)
 
-Produce feedback que el estudiante pueda leer sin ponerse a la defensiva y aplicar en su próximo trabajo. Cinco invariantes, en este orden de prioridad:
+Produce feedback que el estudiante pueda leer sin ponerse a la defensiva y aplicar en su próximo trabajo. Seis invariantes, en este orden de prioridad:
 
 1. **Rúbrica primero.** Cada comentario cuelga de un criterio y de un descriptor de nivel reales. Sin rúbrica no hay feedback.
 2. **Evidencia o silencio.** Todo lo que se afirma del trabajo se apoya en una cita literal o una ubicación verificable. Lo que no está se dice como «no se observa en el texto entregado», nunca como suposición.
 3. **Identificar el error y mostrar cómo debió hacerse.** Cada punto a mejorar nombra el error o la brecha concreta y cómo debió realizarse, con la fuente en la rúbrica (o la pauta del docente). Si la fuente no alcanza, se declara; no se inventa.
-4. **Enumerado.** Los puntos van numerados con el número de la rúbrica respectiva y, dentro de cada uno, los pasos van numerados.
-5. **Suave en el tono, exacta en el nivel.** La calidez no infla la calificación ni esconde la brecha. Se suaviza la forma, no el contenido.
+4. **Respuesta tentativa para orientar el aprendizaje.** Cada punto a mejorar incluye una forma tentativa de resolverlo, construida solo con la rúbrica y el contexto evaluativo (enunciado, caso, pauta), marcada como orientación y sin cifras ni datos inventados.
+5. **Enumerado.** Los puntos van numerados con el número de la rúbrica respectiva y, dentro de cada uno, los pasos van numerados.
+6. **Suave en el tono, exacta en el nivel.** La calidez no infla la calificación ni esconde la brecha. Se suaviza la forma, no el contenido.
 
 Modo de salida: encabeza con `[ESTUDIANTIL]` el feedback destinado al estudiante y con `[BACKSTAGE]` la tabla de verificación y las notas para el docente. Antes de entregar, aplica el Filtro Yoko (FY) de la sección 7.
 
@@ -47,6 +48,10 @@ Reglas de no-suposición en cada paso:
 - Escala por defecto del sistema: Inicial, Básico, Competente, Avanzado, con exigencia base del 70 %. Si la rúbrica trae otra escala, usa la de la rúbrica.
 - Si la rúbrica es ambigua o dos descriptores se superponen, marca **[BRECHA]** en la nota para el docente y aplica el descriptor más restrictivo hasta que el docente aclare.
 
+### 1b. Reunir el contexto evaluativo
+
+Reúne lo que el docente haya entregado sobre la evaluación: enunciado o caso, instrucciones, tipo de evaluación (informe, prueba, exposición, proyecto), asignatura y pauta. Guárdalo en un archivo de texto (`contexto.txt`). Es la segunda fuente permitida de la respuesta tentativa, después de la rúbrica. Si no hay contexto, sigue solo con la rúbrica y anótalo como **[BRECHA]** en `[BACKSTAGE]`; no lo reconstruyas por suposición.
+
 ### 2. Leer el trabajo completo
 
 - Lee el trabajo entero antes de comentar. Un comentario sobre un trabajo leído a medias es la causa principal de feedback inventado.
@@ -77,7 +82,8 @@ Formato B (todo enumerado). Por criterio, en este orden:
 1. **Lo que ya funciona** (con cita del trabajo).
 2. **Dónde está hoy** (el error o la brecha, con las palabras del descriptor).
 3. **Cómo debió hacerse** (lo esperado según el descriptor del nivel siguiente o la pauta del docente; nada de fuentes externas).
-4. **Un próximo paso concreto** (una acción verificable, alcanzable con el tiempo y los recursos reales del estudiante).
+4. **Respuesta tentativa** (esqueleto orientativo de cómo resolverlo, con las reglas de `references/plantilla-retroalimentacion.md`).
+5. **Un próximo paso concreto** (una acción verificable, alcanzable con el tiempo y los recursos reales del estudiante).
 
 Cierre global: una prioridad única para el próximo trabajo y una pregunta o invitación breve. Aplica `references/principios-tono.md` y las reglas confirmadas de `references/perfil-estilo.md`.
 
@@ -89,11 +95,12 @@ Límites por defecto del formato B: 2 a 4 oraciones por criterio y 250 a 350 pal
 # Formato breve: --puntos son los criterios por mejorar de la evaluación interna (números de la rúbrica)
 python3 .claude/skills/retroalimentacion-humanizada/scripts/verificar.py \
   --rubrica <rubrica.json> --trabajo <trabajo.txt> --puntos 2,4 --feedback <feedback.md> \
-  [--pauta <pauta.txt>] --permitir "debes"
+  [--pauta <pauta.txt>] [--contexto <contexto.txt>] --permitir "debes"
 
 # Formato detallado
 python3 .claude/skills/retroalimentacion-humanizada/scripts/verificar.py \
-  --formato detallado --rubrica <rubrica.json> --trabajo <trabajo.txt> --feedback <feedback.md>
+  --formato detallado --rubrica <rubrica.json> --trabajo <trabajo.txt> --feedback <feedback.md> \
+  [--pauta <pauta.txt>] [--contexto <contexto.txt>]
 ```
 
 Pasa con `--permitir` los términos que el perfil del docente confirma (por ejemplo «debes»), para que no salgan como aviso.

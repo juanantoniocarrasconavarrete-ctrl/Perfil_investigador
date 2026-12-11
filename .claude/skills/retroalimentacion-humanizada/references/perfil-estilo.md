@@ -40,6 +40,7 @@ Estas provienen de las instrucciones permanentes del docente, no de inferencia. 
 - Marco normativo y de dominio: chileno (por ejemplo, Ley 20.949 en manejo manual de cargas) cuando la rúbrica o el trabajo lo mencionan. No se agrega normativa que el trabajo no trate.
 - Etiquetado de estatus en la nota para el docente: [HECHO], [INTERPRETACIÓN], [HIPÓTESIS], [BRECHA].
 - El feedback identifica los errores, señala los espacios de mejora y muestra cómo debió hacerse, siempre con fuente en la rúbrica o la pauta (indicación del docente, 2026-12-11).
+- Cada punto a mejorar incluye una respuesta tentativa que oriente el aprendizaje según la rúbrica y el contexto evaluativo (indicación del docente, 2026-12-11).
 - El feedback va en forma enumerada: puntos numerados según la rúbrica y pasos numerados dentro de cada punto (indicación del docente, 2026-12-11).
 - Una crítica siempre va acompañada de una alternativa viable (brecha → propuesta → viabilidad).
 
