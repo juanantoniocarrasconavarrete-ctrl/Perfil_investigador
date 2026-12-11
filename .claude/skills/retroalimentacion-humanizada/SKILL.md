@@ -28,11 +28,11 @@ Modo de salida: encabeza con `[ESTUDIANTIL]` el feedback destinado al estudiante
 
 ## Modo paso a paso (por defecto)
 
-La retroalimentación se entrega **un criterio a la vez**, en el orden de la rúbrica. Así el docente valida cada juicio antes de que se construya el siguiente y nada se arrastra por suposición.
+La retroalimentación se entrega **un criterio a la vez**, en el orden de la rúbrica. Así el docente puede validar cada juicio y nada se arrastra por suposición. El avance no se bloquea esperando respuesta: el docente interviene si quiere ajustar.
 
 1. **Paso 0 — Identificar la rúbrica respectiva.** Toma el título, la asignatura y la versión de la rúbrica entregada y anótalos en `[BACKSTAGE]`. Nunca reutilices la rúbrica de otra actividad, otro curso ni una «estándar». Si el trabajo menciona una actividad distinta de la rúbrica entregada, anota la discrepancia como **[BRECHA]** en `[BACKSTAGE]` y continúa con la rúbrica entregada.
 2. **Paso 1..N — un criterio por turno.** Para cada criterio muestra: descriptores del nivel en juego, evidencia citada, nivel propuesto y el bloque de feedback redactado. Avanza al siguiente criterio salvo que el docente pida ajustar.
-3. **Paso final — síntesis.** Solo cuando todos los criterios están confirmados: apertura, cierre con prioridad única, verificación con `verificar.py` y entrega.
+3. **Paso final — síntesis.** Cuando todos los criterios están redactados: apertura, cierre con prioridad única, verificación con `verificar.py` y entrega.
 
 Reglas de no-suposición en cada paso:
 - Si falta un dato para decidir el nivel (parte del trabajo no entregada, descriptor ambiguo, evidencia dudosa), **no asumas ni rellenes**: aplica el descriptor más restrictivo, redacta «no se observa…» y deja la duda como **[BRECHA]** en `[BACKSTAGE]`. No detengas la entrega para preguntar.
@@ -74,7 +74,7 @@ Para cada criterio de la rúbrica:
 
 Elige el formato según `references/plantilla-retroalimentacion.md`:
 
-- **Formato A, breve y enumerado (predeterminado):** replica el estilo del docente. Un bloque numerado por cada punto de la rúbrica a mejorar, con *Lo observado* (el error) y *Cómo debió hacerse* (según rúbrica o pauta). La trazabilidad completa va en la tabla de `[BACKSTAGE]`.
+- **Formato A, breve y enumerado (predeterminado):** replica el estilo del docente. Un bloque numerado por cada punto de la rúbrica a mejorar, con *Lo observado* (el error), *Cómo debió hacerse* (según rúbrica o pauta) y *Respuesta tentativa* (orientación). La trazabilidad completa va en la tabla de `[BACKSTAGE]`.
 - **Formato B, detallado:** solo si el docente lo pide. Lo que sigue en este paso describe ese formato.
 
 Formato B (todo enumerado). Por criterio, en este orden:
@@ -87,7 +87,7 @@ Formato B (todo enumerado). Por criterio, en este orden:
 
 Cierre global: una prioridad única para el próximo trabajo y una pregunta o invitación breve. Aplica `references/principios-tono.md` y las reglas confirmadas de `references/perfil-estilo.md`.
 
-Límites por defecto del formato B: 2 a 4 oraciones por criterio y 250 a 350 palabras. El formato A ronda las 70 a 120 palabras. Cualquier otra extensión que el docente pida se registra en el perfil de estilo.
+Límites por defecto del formato B: 2 a 4 oraciones por criterio y 250 a 350 palabras. El formato A usa unas 70 palabras de marco más 70 a 110 por punto a mejorar. Cualquier otra extensión que el docente pida se registra en el perfil de estilo.
 
 ### 5. Verificar
 
