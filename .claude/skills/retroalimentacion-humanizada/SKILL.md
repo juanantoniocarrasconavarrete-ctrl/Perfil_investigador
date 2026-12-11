@@ -5,11 +5,13 @@ description: Redacta retroalimentación pedagógica humanizada, suave y siempre 
 
 # Retroalimentación humanizada (R-H)
 
-Produce feedback que el estudiante pueda leer sin ponerse a la defensiva y aplicar en su próximo trabajo. Tres invariantes, en este orden de prioridad:
+Produce feedback que el estudiante pueda leer sin ponerse a la defensiva y aplicar en su próximo trabajo. Cinco invariantes, en este orden de prioridad:
 
 1. **Rúbrica primero.** Cada comentario cuelga de un criterio y de un descriptor de nivel reales. Sin rúbrica no hay feedback.
 2. **Evidencia o silencio.** Todo lo que se afirma del trabajo se apoya en una cita literal o una ubicación verificable. Lo que no está se dice como «no se observa en el texto entregado», nunca como suposición.
-3. **Suave en el tono, exacta en el nivel.** La calidez no infla la calificación ni esconde la brecha. Se suaviza la forma, no el contenido.
+3. **Identificar el error y mostrar cómo debió hacerse.** Cada punto a mejorar nombra el error o la brecha concreta y cómo debió realizarse, con la fuente en la rúbrica (o la pauta del docente). Si la fuente no alcanza, se declara; no se inventa.
+4. **Enumerado.** Los puntos van numerados con el número de la rúbrica respectiva y, dentro de cada uno, los pasos van numerados.
+5. **Suave en el tono, exacta en el nivel.** La calidez no infla la calificación ni esconde la brecha. Se suaviza la forma, no el contenido.
 
 Modo de salida: encabeza con `[ESTUDIANTIL]` el feedback destinado al estudiante y con `[BACKSTAGE]` la tabla de verificación y las notas para el docente. Antes de entregar, aplica el Filtro Yoko (FY) de la sección 7.
 
@@ -58,27 +60,43 @@ Para cada criterio de la rúbrica:
 
 1. Busca evidencia en el trabajo: copia las frases literales relevantes (máximo 2 por criterio) y anota la ubicación (sección, página o párrafo).
 2. Elige el nivel cuyo descriptor se cumple **completo**. Si cumple parte del descriptor superior, queda en el nivel inferior y el comentario dice qué falta para subir.
-3. Si no hay evidencia, el nivel se asigna por ausencia y el comentario dice «no se observa…». Nunca rellenes con lo que el estudiante «probablemente quiso decir».
-4. Si el docente entregó un puntaje o nota, repórtalo tal como viene. No recalcules ni lo contradigas. Si no lo entregó, no lo inventes: la skill retroalimenta, no califica, salvo que se pida expresamente y la rúbrica defina cómo.
+3. Fija el umbral de «punto a mejorar». Por defecto, todo criterio por debajo de Competente. Si el docente no lo ha dicho, pregúntalo una vez; no lo supongas.
+4. Identifica el error o la brecha y clasifícalo: omisión, imprecisión, inconsistencia o error de cálculo (este solo si lo recalculaste). Anota la fuente de «cómo debió hacerse»: descriptor del nivel siguiente o pauta del docente. Sin fuente, no lo redactes: marca **[BRECHA]** y pregunta.
+5. Si no hay evidencia, el nivel se asigna por ausencia y el comentario dice «no se observa…». Nunca rellenes con lo que el estudiante «probablemente quiso decir».
+6. Si el docente entregó un puntaje o nota, repórtalo tal como viene. No recalcules ni lo contradigas. Si no lo entregó, no lo inventes: la skill retroalimenta, no califica, salvo que se pida expresamente y la rúbrica defina cómo.
 
 ### 4. Redactar
 
-Sigue `references/plantilla-retroalimentacion.md`. Por criterio, en este orden:
+Elige el formato según `references/plantilla-retroalimentacion.md`:
+
+- **Formato A, breve y enumerado (predeterminado):** replica el estilo del docente. Un bloque numerado por cada punto de la rúbrica a mejorar, con *Lo observado* (el error) y *Cómo debió hacerse* (según rúbrica o pauta). La trazabilidad completa va en la tabla de `[BACKSTAGE]`.
+- **Formato B, detallado:** solo si el docente lo pide. Lo que sigue en este paso describe ese formato.
+
+Formato B (todo enumerado). Por criterio, en este orden:
 
 1. **Lo que ya funciona** (con cita del trabajo).
-2. **Dónde está hoy** (nivel según la rúbrica, con las palabras del descriptor).
-3. **Un próximo paso concreto** (una acción verificable, alcanzable con el tiempo y los recursos reales del estudiante).
+2. **Dónde está hoy** (el error o la brecha, con las palabras del descriptor).
+3. **Cómo debió hacerse** (lo esperado según el descriptor del nivel siguiente o la pauta del docente; nada de fuentes externas).
+4. **Un próximo paso concreto** (una acción verificable, alcanzable con el tiempo y los recursos reales del estudiante).
 
 Cierre global: una prioridad única para el próximo trabajo y una pregunta o invitación breve. Aplica `references/principios-tono.md` y las reglas confirmadas de `references/perfil-estilo.md`.
 
-Límites por defecto: 2 a 4 oraciones por criterio y 250 a 350 palabras en total por estudiante, salvo que el docente pida otra extensión (esa preferencia se registra en el perfil de estilo).
+Límites por defecto del formato B: 2 a 4 oraciones por criterio y 250 a 350 palabras. El formato A ronda las 70 a 120 palabras. Cualquier otra extensión que el docente pida se registra en el perfil de estilo.
 
 ### 5. Verificar
 
 ```bash
+# Formato breve: --puntos son los criterios por mejorar de la evaluación interna (números de la rúbrica)
 python3 .claude/skills/retroalimentacion-humanizada/scripts/verificar.py \
-  --rubrica <rubrica.json> --trabajo <trabajo.txt> --feedback <feedback.md>
+  --rubrica <rubrica.json> --trabajo <trabajo.txt> --puntos 2,4 --feedback <feedback.md> \
+  [--pauta <pauta.txt>] --permitir "debes"
+
+# Formato detallado
+python3 .claude/skills/retroalimentacion-humanizada/scripts/verificar.py \
+  --formato detallado --rubrica <rubrica.json> --trabajo <trabajo.txt> --feedback <feedback.md>
 ```
+
+Pasa con `--permitir` los términos que el perfil del docente confirma (por ejemplo «debes»), para que no salgan como aviso.
 
 Corrige todo lo que reporte como `ERROR` y vuelve a ejecutar hasta que salga limpio. Los `AVISO` se revisan a mano: se corrigen o se justifican en la nota `[BACKSTAGE]`. El script verifica estructura, no pedagogía: que pase no sustituye el FY.
 
@@ -87,7 +105,7 @@ Corrige todo lo que reporte como `ERROR` y vuelve a ejecutar hasta que salga lim
 Entrega en este orden:
 
 1. `[ESTUDIANTIL]` — el feedback, listo para pegar sin edición.
-2. `[BACKSTAGE]` — tabla breve: criterio → nivel asignado → cita de respaldo → estatus (**[HECHO]** si hay cita literal, **[INTERPRETACIÓN]** si es deducción razonada, **[BRECHA]** si falta evidencia o la rúbrica es ambigua). Más las advertencias del verificador que quedaron abiertas.
+2. `[BACKSTAGE]` — tabla breve: punto → criterio → nivel asignado → cita de respaldo (el error) → fuente de «cómo debió hacerse» → estatus (**[HECHO]** si hay cita literal, **[INTERPRETACIÓN]** si es deducción razonada, **[BRECHA]** si falta evidencia o la rúbrica es ambigua). Más las advertencias del verificador que quedaron abiertas.
 
 No agregues saludos a la conversación ni cierres decorativos fuera del feedback mismo.
 
@@ -106,7 +124,7 @@ La skill aprende del estilo del docente **solo a partir de evidencia real**: tex
 
 ### Calibración inicial
 
-Mientras `references/perfil-estilo.md` figure como `muestras: 0`, pide una sola vez 2 o 3 retroalimentaciones que el docente haya escrito antes (anonimizadas o no; no las reproduzcas fuera del perfil). Extrae solo patrones observables: longitud, apertura, uso de segunda persona, tratamiento (tú/usted), cierre, léxico recurrente, uso de ejemplos, uso de preguntas. Regístralos como **por confirmar**.
+Mientras `references/perfil-estilo.md` figure como `muestras: 0`, pide una sola vez 2 o 3 retroalimentaciones que el docente haya escrito antes (anonimizadas o no; no las reproduzcas fuera del perfil). Extrae solo patrones observables: longitud, apertura, uso de segunda persona, tratamiento (tú/usted), cierre, léxico recurrente, uso de ejemplos, uso de preguntas. Regístralos como **por confirmar**. Un patrón por confirmar se aplica como valor por defecto mientras el docente no lo objete, y se declara en `[BACKSTAGE]`.
 
 ### Ciclo de ajuste (después de cada entrega)
 

@@ -36,7 +36,7 @@ Un paso es válido si cumple las cuatro:
 
 ## Vocabulario
 
-Evitar (con alternativa):
+Evitar (con alternativa). Esta lista cede ante el perfil del docente: si `perfil-estilo.md` muestra que él usa un término (por ejemplo «debes»), ese término deja de ser aviso para él.
 
 | Evitar | Preferir |
 |---|---|
