@@ -69,10 +69,10 @@ def fuente_mejora(criterio, pauta):
     return pool | palabras_clave(pauta)
 
 
-def aviso_fuente(nombre, texto_mejora, criterio, pauta, umbral=0.2):
+def aviso_fuente(nombre, texto_mejora, criterio, pauta, umbral=0.2, min_toks=4):
     """AVISO si 'cómo debió hacerse' casi no comparte vocabulario con descriptor/pauta."""
     toks = palabras_clave(texto_mejora)
-    if len(toks) < 4:
+    if len(toks) < min_toks:
         return None
     ratio = len(toks & fuente_mejora(criterio, pauta)) / len(toks)
     if ratio < umbral:
@@ -97,7 +97,7 @@ def revisar_tentativa(nombre, cuerpo, criterio, fuente, trabajo, rubrica):
             errs.append(f"[{nombre}] cifra '{tok}' en la respuesta tentativa no consta en el trabajo, "
                         f"la rúbrica, el contexto ni la pauta.")
     sin_huecos = re.sub(r"\[[^\]]*\]", " ", texto)  # los [datos del estudiante] no cuentan
-    av = aviso_fuente(nombre, sin_huecos, criterio, fuente, umbral=0.1)
+    av = aviso_fuente(nombre, sin_huecos, criterio, fuente, umbral=0.1, min_toks=10)
     if av:
         avs.append(av.replace("'Cómo debió hacerse'", "'Respuesta tentativa'"))
     return errs, avs
