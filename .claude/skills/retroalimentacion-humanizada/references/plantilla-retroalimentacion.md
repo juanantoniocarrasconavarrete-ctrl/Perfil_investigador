@@ -42,11 +42,11 @@ Incorpora estas mejoras en tus próximas evaluaciones. Mejorar paso a paso es un
 
 ### Cómo se llenan los huecos
 
-- **{A}**: todos los puntos (criterios) por mejorar, con el número que tienen en la rúbrica respectiva, en orden. Por defecto, son los criterios por debajo de Competente. Si el umbral no está claro, **pregunta al docente**; no lo supongas.
+- **{A}**: todos los puntos (criterios) por mejorar, con el número que tienen en la rúbrica respectiva, en orden. Por defecto, son los criterios por debajo de Competente. El umbral es fijo; no se consulta.
 - **{B}**: un punto de {A} cuya rúbrica sirva de modelo. Por defecto, el primero de {A} en orden de rúbrica; dilo en `[BACKSTAGE]` para que el docente pueda cambiarlo.
 - **{C}**: los puntos restantes de {A}.
 - Si {A} tiene **un solo punto**: un solo bloque, elimina la oración «Haz lo mismo con los puntos…» y deja {B} = {A}.
-- Si {A} está vacío (todo en Competente o Avanzado): no uses esta plantilla ni inventes puntos. Marca **[BRECHA]** y pregunta al docente cómo quiere el mensaje en ese caso.
+- Si {A} está vacío (todo en Competente o Avanzado): no uses esta plantilla ni inventes puntos. Entrega solo apertura, felicitación, «Incorpora estas mejoras…» y cierre del estilo del docente, sin la oración de puntos a mejorar, y anota en `[BACKSTAGE]` que ningún criterio quedó bajo Competente.
 - Si el docente mantiene «Estimada/o» o cambia la apertura, el perfil manda.
 
 ### Respaldo obligatorio en `[BACKSTAGE]`

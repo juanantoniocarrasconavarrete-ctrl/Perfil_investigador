@@ -15,7 +15,7 @@ ciclos_de_ajuste: 1
 ultima_actualizacion: 2026-12-11
 ```
 
-La muestra es una sola; por eso los patrones siguen **por confirmar**. Se aplican igual como valor por defecto, y la skill pide 1 o 2 retroalimentaciones más del docente para confirmarlos o corregirlos (ver *Calibración inicial* en `SKILL.md`).
+La muestra es una sola; por eso los patrones siguen **por confirmar**. Se aplican igual como valor por defecto. Se confirman o corrigen solos con el ciclo de ajuste cuando el docente edite un borrador (ver `SKILL.md`).
 
 ## Muestra de calibración (texto del docente, sin datos de estudiantes)
 

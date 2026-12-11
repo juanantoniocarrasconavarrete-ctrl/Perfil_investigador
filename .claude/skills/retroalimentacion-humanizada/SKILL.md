@@ -29,12 +29,12 @@ Modo de salida: encabeza con `[ESTUDIANTIL]` el feedback destinado al estudiante
 
 La retroalimentación se entrega **un criterio a la vez**, en el orden de la rúbrica. Así el docente valida cada juicio antes de que se construya el siguiente y nada se arrastra por suposición.
 
-1. **Paso 0 — Identificar la rúbrica respectiva.** Confirma con el docente a qué actividad, asignatura y versión pertenece la rúbrica. Nunca reutilices la rúbrica de otra actividad, otro curso ni una «estándar». Si el trabajo menciona una actividad distinta de la rúbrica entregada, avisa la discrepancia como **[BRECHA]** y espera.
-2. **Paso 1..N — un criterio por turno.** Para cada criterio muestra: descriptores del nivel en juego, evidencia citada, nivel propuesto y el bloque de feedback redactado. Cierra preguntando si lo ajusta o pasa al siguiente.
+1. **Paso 0 — Identificar la rúbrica respectiva.** Toma el título, la asignatura y la versión de la rúbrica entregada y anótalos en `[BACKSTAGE]`. Nunca reutilices la rúbrica de otra actividad, otro curso ni una «estándar». Si el trabajo menciona una actividad distinta de la rúbrica entregada, anota la discrepancia como **[BRECHA]** en `[BACKSTAGE]` y continúa con la rúbrica entregada.
+2. **Paso 1..N — un criterio por turno.** Para cada criterio muestra: descriptores del nivel en juego, evidencia citada, nivel propuesto y el bloque de feedback redactado. Avanza al siguiente criterio salvo que el docente pida ajustar.
 3. **Paso final — síntesis.** Solo cuando todos los criterios están confirmados: apertura, cierre con prioridad única, verificación con `verificar.py` y entrega.
 
 Reglas de no-suposición en cada paso:
-- Si falta un dato para decidir el nivel (parte del trabajo no entregada, descriptor ambiguo, evidencia dudosa), **pregunta al docente**; no asumas ni rellenes.
+- Si falta un dato para decidir el nivel (parte del trabajo no entregada, descriptor ambiguo, evidencia dudosa), **no asumas ni rellenes**: aplica el descriptor más restrictivo, redacta «no se observa…» y deja la duda como **[BRECHA]** en `[BACKSTAGE]`. No detengas la entrega para preguntar.
 - Distingue en voz alta lo observado (cita) de lo deducido (**[INTERPRETACIÓN]**). Solo lo observado entra al texto del estudiante.
 - Si el docente pide todo de una vez (o es un lote), trabaja en modo directo, pero con la misma regla: criterio por criterio, con evidencia, y lista las dudas abiertas al final en `[BACKSTAGE]`.
 
@@ -60,8 +60,8 @@ Para cada criterio de la rúbrica:
 
 1. Busca evidencia en el trabajo: copia las frases literales relevantes (máximo 2 por criterio) y anota la ubicación (sección, página o párrafo).
 2. Elige el nivel cuyo descriptor se cumple **completo**. Si cumple parte del descriptor superior, queda en el nivel inferior y el comentario dice qué falta para subir.
-3. Fija el umbral de «punto a mejorar». Por defecto, todo criterio por debajo de Competente. Si el docente no lo ha dicho, pregúntalo una vez; no lo supongas.
-4. Identifica el error o la brecha y clasifícalo: omisión, imprecisión, inconsistencia o error de cálculo (este solo si lo recalculaste). Anota la fuente de «cómo debió hacerse»: descriptor del nivel siguiente o pauta del docente. Sin fuente, no lo redactes: marca **[BRECHA]** y pregunta.
+3. Umbral de «punto a mejorar»: todo criterio por debajo de Competente. Es una regla fija; si el docente indica otro umbral, se registra en el perfil de estilo.
+4. Identifica el error o la brecha y clasifícalo: omisión, imprecisión, inconsistencia o error de cálculo (este solo si lo recalculaste). Anota la fuente de «cómo debió hacerse»: descriptor del nivel siguiente o pauta del docente. Sin fuente, no lo redactes: escribe «revisa el descriptor del nivel Competente de este punto» y marca **[BRECHA]** en `[BACKSTAGE]`.
 5. Si no hay evidencia, el nivel se asigna por ausencia y el comentario dice «no se observa…». Nunca rellenes con lo que el estudiante «probablemente quiso decir».
 6. Si el docente entregó un puntaje o nota, repórtalo tal como viene. No recalcules ni lo contradigas. Si no lo entregó, no lo inventes: la skill retroalimenta, no califica, salvo que se pida expresamente y la rúbrica defina cómo.
 
@@ -124,7 +124,7 @@ La skill aprende del estilo del docente **solo a partir de evidencia real**: tex
 
 ### Calibración inicial
 
-Mientras `references/perfil-estilo.md` figure como `muestras: 0`, pide una sola vez 2 o 3 retroalimentaciones que el docente haya escrito antes (anonimizadas o no; no las reproduzcas fuera del perfil). Extrae solo patrones observables: longitud, apertura, uso de segunda persona, tratamiento (tú/usted), cierre, léxico recurrente, uso de ejemplos, uso de preguntas. Regístralos como **por confirmar**. Un patrón por confirmar se aplica como valor por defecto mientras el docente no lo objete, y se declara en `[BACKSTAGE]`.
+El perfil ya trae una muestra del docente (ver `references/perfil-estilo.md`) y se usa tal cual: no pidas más muestras. Si el docente comparte textos suyos por iniciativa propia, extrae solo patrones observables (longitud, apertura, tratamiento, cierre, léxico, uso de ejemplos y de preguntas) y regístralos como **por confirmar**. Un patrón por confirmar se aplica como valor por defecto mientras el docente no lo objete.
 
 ### Ciclo de ajuste (después de cada entrega)
 
