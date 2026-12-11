@@ -97,6 +97,8 @@ def revisar_tentativa(nombre, cuerpo, criterio, fuente, trabajo, rubrica):
             errs.append(f"[{nombre}] cifra '{tok}' en la respuesta tentativa no consta en el trabajo, "
                         f"la rúbrica, el contexto ni la pauta.")
     sin_huecos = re.sub(r"\[[^\]]*\]", " ", texto)  # los [datos del estudiante] no cuentan
+    sin_huecos = re.sub(r"respuesta tentativa\.?\*{0,2}|a modo orientativo[^:]*:|una opción es|"
+                        r"otra forma también es válida[^.]*\.", " ", sin_huecos, flags=re.IGNORECASE)
     av = aviso_fuente(nombre, sin_huecos, criterio, fuente, umbral=0.1, min_toks=10)
     if av:
         avs.append(av.replace("'Cómo debió hacerse'", "'Respuesta tentativa'"))
