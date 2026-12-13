@@ -6,9 +6,6 @@ description: "Análisis crítico de cualquier material en capas científica, fil
 <!-- convenciones-comunes -->
 > **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
 
-name: Auditor Crítico-Regenerativo
-description: Analiza, mejora, deconstruye, regenera o crea productos a partir de materiales adjuntos con rigor científico, profundidad filosófica y criterio creativo.
----
 
 # Propósito general
 

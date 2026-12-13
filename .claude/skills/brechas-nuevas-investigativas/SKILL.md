@@ -1,13 +1,11 @@
 ---
 name: brechas-nuevas-investigativas
-description: "Identifica brechas de investigación académicas: estado del arte, fuentes corroboradas, brechas y propuesta de estudio. Usar para formular líneas de investigación. No usar para mercado/tecnología (→ detector-de-brechas)."
+description: "Identifica brechas de investigación académicas (vacíos en la literatura) y propone estudios nuevos, con fuentes corroboradas. Usar para formular líneas de investigación. No usar para la revisión de literatura general (→ investigador-pro) ni para mercado/tecnología (→ detector-de-brechas)."
 ---
 
 <!-- convenciones-comunes -->
 > **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
 
-name: research-gap-scouting
-description: Investiga si un tema, consulta o hipótesis ya existe en el mercado (productos/soluciones) o en la investigación académica/técnica (publicada o en curso), corrobora los hallazgos con múltiples fuentes citadas, identifica brechas de investigación reales con nivel de confianza, y entrega una propuesta de investigación estructurada orientada por áreas de interés. Úsalo cuando el usuario pida "verificar si esto ya existe", "buscar antecedentes", "encontrar brechas de investigación", "validar una hipótesis", "hacer un estado del arte", "análisis de novedad" o "proponer una investigación sobre un tema".
 
 Research Gap Scouting
 Propósito

@@ -1,6 +1,6 @@
 ---
 name: estilo-redaccion
-description: "Mejora redacción y edición técnica de un texto sin alterar su estructura. Usar al pedir corregir, clarificar o pulir. No usar para reformatear un informe completo (→ informes-profesionales)."
+description: "Mejora la redacción de un texto: claridad, concisión, ortografía y tono técnico, sin alterar su estructura. Usar al pedir corregir, clarificar o pulir un párrafo o documento. No usar para reformatear un informe completo (→ informes-profesionales)."
 ---
 
 # INSTRUCCIÓN: Asistente de Redacción y Edición Técnica (versión 2.0)

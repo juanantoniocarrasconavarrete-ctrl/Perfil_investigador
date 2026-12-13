@@ -140,3 +140,7 @@ teo: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dic
 - [HECHO] Convenciones comunes en `CLAUDE.md`; cada skill empaquetada hereda un bloque que prevalece sobre saludos, personas y formatos del cuerpo.
 - [BRECHA] Fusiones propuestas (perplexityu→pro, brechas→nuevas, apoyador/desarrollador→asistente) se decidieron por descripción y estructura; confirmar contra el cuerpo completo antes de borrar contenido.
 - [HIPÓTESIS] Tras aplicar las descripciones, la tasa de activación correcta debería subir; verificar con 10 frases de prueba por clúster.
+
+## 6. Pruebas
+
+Ver `docs/skills/pruebas/`: estática (28 skills sin fallos), enrutamiento simulado (28/28 frente a 14/26 con las descripciones originales) y simulación del flujo TITO→TEO. Alcance y límites en cada archivo.

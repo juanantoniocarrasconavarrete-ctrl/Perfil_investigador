@@ -1,0 +1,5 @@
+Skills evaluadas: 28
+T1-T5 sin fallos
+
+T6 pares con Jaccard>=0.25:
+  0.26 tata ~ teo

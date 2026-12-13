@@ -1,6 +1,6 @@
 ---
 name: documentos-tecnicos
-description: "Guía de redacción de documentos técnico-académicos con estructura metodológica avanzada, por fases. Usar para redactar desde cero un documento técnico extenso."
+description: "Guía por fases para escribir desde cero documentos técnico-académicos extensos con estructura metodológica avanzada. Usar cuando el documento aún no existe. No usar para pulir un texto existente (→ estilo-redaccion)."
 ---
 
 # documentos-tecnicos

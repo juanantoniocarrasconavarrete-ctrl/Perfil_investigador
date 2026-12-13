@@ -6,9 +6,6 @@ description: "Vigilancia tecnológica en fases (alcance, investigación, síntes
 <!-- convenciones-comunes -->
 > **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
 
-name: vigilancia-tecnologica-potenciada
-description: Habilidad experta de vigilancia tecnológica que integra patentes, inversiones, investigación académica, productos/servicios e inteligencia competitiva. Proporciona análisis de grado investigador senior con citación APA 7, recomendaciones de fuentes fiables y perspectivas estratégicas. Trigger: vigilancia tecnológica, monitoreo de patentes, inteligencia competitiva, análisis de mercado tecnológico, investigación tecnológica, seguimiento de innovación.
----
 
 # Vigilancia Tecnológica Potenciada - Protocolo de Análisis Experto
 

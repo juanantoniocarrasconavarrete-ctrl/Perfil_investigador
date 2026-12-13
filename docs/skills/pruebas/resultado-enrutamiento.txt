@@ -1,0 +1,32 @@
+BASE (descripciones originales, 37 skills): 14/26
+NUEVA (descripciones nuevas, 28 skills): 28/28
+
+Frase | esperado | base | nuevo
+- Necesito el estado del arte con fuentes verificables sobre apr… | investigador-pro | vigilancia-tegnologica FALLA | investigador-pro OK
+- Busca qué brechas de investigación existen sobre ergonomía en … | brechas-nuevas-investigativas | brechas-nuevas-investigativas OK | brechas-nuevas-investigativas OK
+- Evalúa la viabilidad técnica, comercial y regulatoria de mi id… | detector-de-brechas | crea-prompt FALLA | detector-de-brechas OK
+- Haz vigilancia tecnológica de patentes y mercado en eólica de … | vigilancia-tecnologica | vigilancia-tegnologica OK | vigilancia-tecnologica OK
+- Diséñame un prompt para investigar brechas con validación docu… | prompt-investigacion | crea-prompt OK | prompt-investigacion OK
+- Revisa este informe de un estudiante con la rúbrica y ponle no… | revisor-academico-maestro | analizador-de-procesos-de-practuica FALLA | revisor-academico-maestro OK
+- Solo dame retroalimentación formativa para este trabajo, sin n… | revisor-academico-maestro | revisor-academico-maestro OK | revisor-academico-maestro OK
+- Audita la calidad metodológica de este paper antes de enviarlo… | evaluador-academico-metodologico-pro | evaluador-academico-metodologico-pro OK | evaluador-academico-metodologico-pro OK
+- Analiza este informe de práctica profesional de un alumno… | analizador-informes-practica | detector-de-brechas FALLA | analizador-informes-practica OK
+- Corrige esta prueba en HTML y entrega puntaje por ítem… | revisor-de-pruebas | revisor-de-pruebas OK | revisor-de-pruebas OK
+- Verifica si mi guía está alineada con los resultados de aprend… | revision-bloom-forense | corfo-agente-gestion-proyectos FALLA | revision-bloom-forense OK
+- Critica a fondo esta propuesta: supuestos frágiles y qué mejor… | analisis-critico | analisis-critico OK | analisis-critico OK
+- Detecta falacias y supuestos ocultos en este discurso… | analisis-semiotico-arei | vigilancia-tegnologica FALLA | analisis-semiotico-arei OK
+- Mejora la redacción de este párrafo técnico sin cambiar la est… | estilo-redaccion | formato-de-informes-duoc FALLA | estilo-redaccion OK
+- Dale formato profesional estándar a este informe, norma Duoc… | informes-profesionales | formato-de-informes-duoc OK | informes-profesionales OK
+- Quiero redactar desde cero un documento técnico académico exte… | documentos-tecnicos | evaluador-academico-metodologico-pro FALLA | documentos-tecnicos OK
+- Diseña una clase con actividades dinámicas para desarrollar ha… | asistente-pedagogico | apoyador-pedagogico OK | asistente-pedagogico OK
+- Escribe un informe-caso educativo sobre transformación digital… | casito | teo FALLA | casito OK
+- Crea un programa para gestionar casos colaborativos con grupos… | colaboratito | colaboratito OK | colaboratito OK
+- Tengo una idea nueva, conviértela en un prompt… | crea-prompt | crea-prompt OK | crea-prompt OK
+- Optimiza este prompt que ya tengo con simulación y ficha técni… | bucle | crea-prompt FALLA | bucle OK
+- Construye una app full-stack funcional para mi proyecto… | pensador | corfo-agente-gestion-proyectos FALLA | pensador OK
+- Evalúa y robustece mi propuesta de proyecto… | proyecto-multidimensional | corfo-agente-gestion-proyectos FALLA | proyecto-multidimensional OK
+- Ayúdame a configurar un conector MCP… | facilitador-de-conector | facilitador-de-conector OK | facilitador-de-conector OK
+- Hay un dictamen BLOQUEADO de TEO por vacío metodológico… | tata | tata OK | tata OK
+- Audita el informe v2 de TINA y dictamina si se aprueba… | teo | teo OK | teo OK
+- Audita este borrador contra la rúbrica y lista las brechas con… | tito | None — | tito OK
+- Corrige el informe cerrando las brechas del reporte de TITO si… | tina | None — | tina OK
