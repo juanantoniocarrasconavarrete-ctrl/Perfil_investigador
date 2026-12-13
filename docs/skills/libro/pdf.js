@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+'/tmp/libro.html');await p.pdf({path:'Libro-Skills.pdf',format:'A4',printBackground:true});await b.close()})()
