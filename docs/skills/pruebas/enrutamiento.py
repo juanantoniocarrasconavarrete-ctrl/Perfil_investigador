@@ -46,6 +46,8 @@ T=[
 ("Revisa si mis skills tienen conflictos entre sí y regenera el libro de skills",'taller-de-skills',[]),
 ("Crea una rúbrica analítica con descriptores por nivel para este resultado de aprendizaje",'disenador-de-rubricas',[]),
 ("Necesito rehacer la rúbrica de mi evaluación con criterios ponderados y niveles de logro",'disenador-de-rubricas',[]),
+("Diseña el estudio: grupo de control, muestra y amenazas a la validez para medir el impacto de mi programa",'disenador-de-estudios',[]),
+("Necesito plan de análisis y variables confusoras para mi investigación cuasi-experimental",'disenador-de-estudios',[]),
 ("Audita este borrador contra la rúbrica y lista las brechas con severidad",'tito',[]),
 ("Corrige el informe cerrando las brechas del reporte de TITO sin inventar datos",'tina',[]),
 ]

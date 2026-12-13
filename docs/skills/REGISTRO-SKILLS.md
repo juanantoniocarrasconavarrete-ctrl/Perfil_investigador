@@ -152,3 +152,6 @@ Skill de mantenimiento: audita estructura (T1–T3), solapes y claridad pedagóg
 
 ## 8. disenador-de-rubricas (13-12-2026)
 Crea rúbricas analíticas (criterios observables, ponderaciones que suman 100, descriptores literales por nivel) y las exporta en el formato que lee TITO (`--rubrica`). Validador `scripts/validar_rubrica.py`. Derivaciones: calificar → `revisor-academico-maestro`; auditar informes → `tito`; material docente → `asistente-pedagogico`. Pruebas: `docs/skills/pruebas/rubricas.py` (11 casos: 1 positivo, 7 negativos, 1 aviso, 2 de integración con TITO) y enrutamiento 32/32.
+
+## 9. disenador-de-estudios (13-12-2026)
+Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño, comparación, muestra, amenazas a la validez con control, plan de análisis) y lo valida con `scripts/validar_estudio.py`. Una afirmación causal sin grupo de comparación o sin confusoras se rechaza; `n` no se inventa (`[BRECHA]`). Cadena: investigador-pro → brechas-nuevas-investigativas → disenador-de-estudios → evaluador-academico-metodologico-pro. Pruebas: `docs/skills/pruebas/estudios.py` (16 casos) y enrutamiento 34/34.
