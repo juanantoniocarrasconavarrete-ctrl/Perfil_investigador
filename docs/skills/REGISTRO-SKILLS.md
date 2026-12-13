@@ -1,0 +1,141 @@
+# Registro y auditoría de skills — Perfil Investigador
+
+Alcance: 41 skills propias (1 en este repo, 40 en plugins sincronizados de la cuenta). Excluye skills de terceros (carta, twilio, wix, etc.).
+Método: lectura de frontmatter y estructura de encabezados de cada SKILL.md. Los cuerpos de las skills >10 KB se muestrearon, no se auditaron línea a línea. [BRECHA]
+
+## 1. Diagnóstico
+
+[HECHO] Causa raíz de los conflictos: el enrutamiento de Claude se decide casi solo por `description`. Estado actual:
+
+| Problema | Skills afectadas | Efecto |
+|---|---|---|
+| Descripción = una palabra o mayúsculas sin criterio de activación | agente, analisis-blomm ("analisis"), analisis-de-inteligencia ("ANALSISI"), analisis-critico, brechas, bucle, casito, colaboratito, crea-prompt, desarrollador-de-contenidos, documentos-tecnicos, facilitador-de-conector, formato-de-informes-duoc, informes-profesionales, investigador-pro, investigador-perplexityu, investigador-serio, pensador, proyecto-multidimencional, retroalimentacion, revisor-de-pruebas, vigilancia-tegnologica, apoyador-pedagogico, asistente-pedagogico, analizador-de-procesos-de-practuica, brechas-nuevas-investigativas, detector-de-brechas, agente-vigilante-tegnologico | Activación aleatoria o nula; dos skills compiten por la misma frase del usuario |
+| Descripciones idénticas | `agente` y `agente-vigilante-tegnologico` ("agente") | Colisión directa |
+| Referencia rota | `agente` ordena "Activa la Skill revisor-rubrica-academica", que no existe | Falla silenciosa |
+| Trilogía incompleta | `tata` y `teo` exigen `TITO` y `TINA` (contrato y flujo `v1→TITO→TATA→TINA→TEO`); no están instaladas | Flujo no ejecutable |
+| Nombres con errores | `tegnologica`, `multidimencional`, `practuica` | Dificulta invocación manual y búsqueda |
+| Cuerpo con instrucciones de "persona" que pisan el contrato global | varias abren con "Actúa como…" y fijan su propio formato de salida | Conflicto con R1 (zero filler) y con etiquetas de modo [BACKSTAGE]/[ESTUDIANTIL]/[HERRAMIENTA] |
+| Tamaño | documentos-tecnicos 74 KB, facilitador-de-conector 44 KB, analizador-de-procesos 42 KB, investigador-serio 40 KB, asistente-pedagogico 35 KB | Costo de contexto alto al activarse; contenido que debería ir en `references/` |
+
+## 2. Clústeres y decisión
+
+Leyenda de acción: **CONSERVAR** (solo reescribir descripción) · **FUSIONAR** (absorber en otra) · **ARCHIVAR** (retirar de la carga automática) · **CORREGIR**.
+
+### A. Investigación, vigilancia y brechas (8 → 4)
+
+| Skill | Acción | Destino / criterio |
+|---|---|---|
+| investigador-pro | CONSERVAR (canónica IUP) | Búsqueda académica con certeza bibliográfica, modos escalables, informe unificado |
+| investigador-perplexityu | FUSIONAR → investigador-pro | Emite el mismo título de informe ("Informe de vigilancia científica y detección de brechas") |
+| investigador-serio | CORREGIR de rol | Su cuerpo es un *arquitecto de prompts de investigación*, no un investigador. Renombrar `prompt-investigacion` y delimitar frente a `crea-prompt` |
+| brechas-nuevas-investigativas | CONSERVAR | Brechas **académicas** (estado del arte → brecha → propuesta) |
+| brechas (MNI-INSIGHT SOTA) | FUSIONAR → brechas-nuevas-investigativas | Mismo objetivo; conservar su sección SOTA como `references/` |
+| detector-de-brechas | CONSERVAR | Brechas **tecnológicas/comerciales** (expediente C-suite, 4 capas) |
+| vigilancia-tegnologica + agente-vigilante-tegnologico | FUSIONAR en `vigilancia-tecnologica` | Mismo protocolo de fases y APA 7 |
+
+### B. Revisión, evaluación y retroalimentación (9 → 5)
+
+| Skill | Acción | Destino / criterio |
+|---|---|---|
+| revisor-academico-maestro | CONSERVAR (canónica para trabajos de estudiantes, escala 1.0–7.0) | Tiene descripción correcta; usarla de modelo |
+| agente | ARCHIVAR; su plantilla (consigna + rúbrica + trabajo) pasa a `revisor-academico-maestro/references/plantilla-rubrica.md` | Referencia rota y descripción duplicada |
+| retroalimentacion | FUSIONAR → revisor-academico-maestro como modo "solo retroalimentación" | Mismo producto final |
+| analizador-de-procesos-de-practuica | CONSERVAR, renombrar `analizador-informes-practica` | Alcance específico: informes de práctica |
+| revisor-de-pruebas | CONSERVAR | Alcance específico: pruebas vía HTML |
+| evaluador-academico-metodologico-pro | CONSERVAR | Papers/tesis/SR (calidad científica), no trabajos de estudiantes |
+| analisis-blomm | CONSERVAR, renombrar `revision-bloom-forense` | Alineamiento RAP–Bloom–actividad |
+| analisis-critico | CONSERVAR | Crítica científica/filosófica/creativa de material general |
+| analisis-de-inteligencia (AREI) | CONSERVAR, renombrar `analisis-semiotico-arei` | Discurso y falacias |
+
+Regla de desempate A/B: *material de un estudiante → revisor-academico-maestro; paper/tesis publicable → evaluador-academico-metodologico-pro; informe de práctica → analizador-informes-practica.*
+
+### C. Redacción e informes (4 → 3)
+
+| Skill | Acción | Criterio |
+|---|---|---|
+| estilo-redaccion | CONSERVAR | Edición de **texto** (sin cambiar estructura documental) |
+| informes-profesionales | CONSERVAR | Reformateo de informes genérico |
+| formato-de-informes-duoc | FUSIONAR → informes-profesionales como perfil "DUOC" (norma Bibliotecas Duoc UC) | Es un subconjunto de reglas de formato |
+| documentos-tecnicos (74 KB) | CONSERVAR, **dividir**: SKILL.md ≤ 5 KB + fases en `references/fase-N.md` | Es un curso, no una skill; carga completa en cada activación |
+
+### D. Pedagogía y casos (7 → 5)
+
+| Skill | Acción | Criterio |
+|---|---|---|
+| asistente-pedagogico (35 KB) | CONSERVAR, dividir en `references/` | Diseño instruccional general |
+| apoyador-pedagogico | FUSIONAR → asistente-pedagogico (modo "GEM de habilidades") | Mismo dominio; descripciones intercambiables |
+| desarrollador-de-contenidos | FUSIONAR → asistente-pedagogico (modo "autoaprendizaje") | Ídem |
+| casito | CONSERVAR | Informe-caso educativo (documento) |
+| colaboratito | CONSERVAR | Programa/app de casos colaborativos (herramienta) |
+| generador-vr-gamificado | CONSERVAR | Ya con descripción correcta |
+| analizador-casos-diabetes-adolescentes | CONSERVAR | Ya con descripción correcta |
+
+### E. Meta-prompting y desarrollo (6 → 5)
+
+| Skill | Acción | Criterio |
+|---|---|---|
+| crea-prompt | CONSERVAR | Idea nueva → prompt |
+| bucle | CONSERVAR | Optimización iterativa de un prompt **existente** |
+| prompt-investigacion (ex investigador-serio) | CONSERVAR | Prompts específicos de investigación |
+| pensador | CONSERVAR | Construcción de productos full-stack |
+| proyecto-multidimencional → `proyecto-multidimensional` | CONSERVAR, renombrar | Diseño/evaluación de propuestas de proyecto |
+| facilitador-de-conector (44 KB) | CONSERVAR, dividir (script Python, HTML y CLI a `scripts/`) | Tres sub-skills en un solo archivo |
+
+### F. Trilogía/tetralogía y otras
+
+| Skill | Acción |
+|---|---|
+| tata, teo | CORREGIR: mantener, pero agregar en la descripción "requiere TITO/TINA; si faltan, aplicar el contrato §6" o instalar TITO y TINA |
+| corfo-agente-gestion-proyectos, corfo-calendario-programas | CONSERVAR (descripciones correctas) |
+| notebooklm, animation-studio, segundo-cerebro | CONSERVAR |
+
+**Resultado: 41 → 31 skills activas**, sin superposición de disparadores.
+
+## 3. Descripciones nuevas (listas para pegar en el frontmatter)
+
+Fórmula: *[qué hace] + [material de entrada] + "Usar cuando…" + "No usar para… (→ skill X)"*.
+
+```yaml
+investigador-pro: "Investigación académica con búsqueda verificable, etiquetas de certeza bibliográfica y informe unificado de vigilancia científica y brechas (APA 7). Usar al pedir estado del arte, revisión de literatura o detección de brechas con fuentes. No usar para evaluar un paper ajeno (→ evaluador-academico-metodologico-pro) ni brechas tecnológicas/comerciales (→ detector-de-brechas)."
+brechas-nuevas-investigativas: "Identifica brechas de investigación académicas: estado del arte, fuentes corroboradas, brechas y propuesta de estudio. Usar para formular líneas de investigación. No usar para mercado/tecnología (→ detector-de-brechas)."
+detector-de-brechas: "Transforma una idea en expediente estratégico: vigilancia tecnológica, competencia, brechas y viabilidad técnica, comercial y regulatoria. Usar para evaluar ideas de producto o proyecto. No usar para brechas puramente académicas (→ brechas-nuevas-investigativas)."
+vigilancia-tecnologica: "Vigilancia tecnológica en fases (alcance, investigación, síntesis, informe ejecutivo con APA 7) sobre ciencia, patentes, mercado y regulación. Usar al monitorear un tema o portafolio de proyectos. No usar para auditar un documento (→ analisis-critico)."
+prompt-investigacion: "Diseña prompts de investigación con validación documental y mitigación de alucinaciones. Usar cuando el entregable sea un prompt, no el informe. No usar para prompts generales (→ crea-prompt)."
+revisor-academico-maestro: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyectos, código) con retroalimentación anclada en evidencia y nota 1.0–7.0 según consigna y rúbrica. Incluye modo solo-retroalimentación. No usar para papers/tesis (→ evaluador-academico-metodologico-pro) ni informes de práctica (→ analizador-informes-practica)."
+evaluador-academico-metodologico-pro: "Audita calidad científica y metodológica de artículos, tesis, informes de investigación y revisiones sistemáticas con dictamen auditable. No usar para trabajos de estudiantes con rúbrica (→ revisor-academico-maestro)."
+analizador-informes-practica: "Revisa informes de práctica profesional de estudiantes: estructura, coherencia, evidencia y mejoras. No usar para otros trabajos (→ revisor-academico-maestro)."
+revisor-de-pruebas: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. No usar para informes ni ensayos."
+revision-bloom-forense: "Audita contenidos y actividades: alineamiento resultado de aprendizaje–nivel Bloom–evaluación. Usar sobre material docente ya escrito. No usar para crear material (→ asistente-pedagogico)."
+analisis-critico: "Análisis crítico de cualquier material en capas científica, filosófica y creativa, con decisión de intervención. Usar para criticar y mejorar una idea, texto o propuesta. No usar para calificar (→ revisor-academico-maestro)."
+analisis-semiotico-arei: "Análisis semiótico-discursivo de textos: supuestos, falacias y rigor epistemológico (AREI). Usar para auditar un discurso o argumento."
+estilo-redaccion: "Mejora redacción y edición técnica de un texto sin alterar su estructura. Usar al pedir corregir, clarificar o pulir. No usar para reformatear un informe completo (→ informes-profesionales)."
+informes-profesionales: "Reformatea informes a estándar profesional con diagnóstico editorial y lista de verificación; incluye perfil DUOC (norma Bibliotecas Duoc UC). Usar al pedir mejorar la presentación de un informe. No usar para corregir solo redacción (→ estilo-redaccion)."
+documentos-tecnicos: "Guía de redacción de documentos técnico-académicos con estructura metodológica avanzada, por fases. Usar para redactar desde cero un documento técnico extenso."
+asistente-pedagogico: "Diseño instruccional: planes, actividades dinámicas, materiales y habilidades, incluye modos GEM de habilidades y autoaprendizaje. Usar para crear material docente. No usar para auditar material existente (→ revision-bloom-forense)."
+casito: "Redacta un informe-caso educativo moderno y atractivo sobre un tema dado. Usar cuando el entregable sea un documento. No usar para el programa de gestión (→ colaboratito)."
+colaboratito: "Crea un programa funcional de casos de estudio colaborativos por grupos secuenciales con validación automática y reportes. Usar cuando el entregable sea una herramienta."
+crea-prompt: "Convierte una idea nueva en un prompt estructurado listo para usar. No usar para mejorar un prompt existente (→ bucle)."
+bucle: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. No usar para crear desde cero (→ crea-prompt)."
+pensador: "Arquitecto de ejecución full-stack: construye productos funcionales y validados. Usar al pedir desarrollar una app o herramienta."
+proyecto-multidimensional: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables."
+facilitador-de-conector: "Asistente para configurar conectores MCP: configurador automático, interfaz HTML y CLI pedagógico. Usar al conectar o depurar un conector."
+tata: "TATA, curador de dominio. Usar ante brechas críticas de fondo o dictamen [BLOQUEADO] de TEO. Requiere TITO/TINA; si no están instalados, aplicar el contrato de TEO §6."
+teo: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dictaminar su aprobación. Requiere TITO/TINA; si no están instalados, reporta el incumplimiento en Supuestos."
+```
+
+## 4. Reglas anti-conflicto (aplicar a toda skill nueva)
+
+1. **Una skill, un disparador.** Si dos descripciones podrían aceptar la misma frase del usuario, una debe llevar "No usar para… (→ otra)".
+2. **Descripción mínima de 20 palabras:** qué hace, qué recibe, cuándo usarla.
+3. **SKILL.md ≤ 5 KB.** Plantillas, fases y código van a `references/` y `scripts/`.
+4. **Sin "Actúa como…" que fije formato global.** El formato de salida lo define la skill solo para su entregable; el encabezado de modo ([BACKSTAGE]/[ESTUDIANTIL]/[HERRAMIENTA]) y R1 (zero filler) se heredan.
+5. **Nombres ASCII correctos** (sin typos) y prefijo por familia cuando haya varias: `investigar-`, `revisar-`, `redactar-`, `disenar-`, `prompt-`.
+6. **Sin referencias a skills inexistentes:** cada dependencia se declara con su nombre y se verifica al instalar.
+7. **Una fuente de verdad por tema** (p. ej. etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]) en una sola skill de referencia; las demás la citan.
+
+## 5. Pendientes y límites
+
+- [BRECHA] Estas skills viven en tu cuenta (plugins sincronizados); desde esta sesión cualquier edición se pierde al reciclarse el contenedor. Este registro es la especificación; la aplicación requiere editar cada skill en claude.ai o empaquetarlas en este repo.
+- [BRECHA] TITO y TINA no existen en tu cuenta: instalar o recrear (el contrato de TATA/TEO §6 ya los especifica).
+- [BRECHA] Fusiones propuestas (perplexityu→pro, brechas→nuevas, apoyador/desarrollador→asistente) se decidieron por descripción y estructura; confirmar contra el cuerpo completo antes de borrar contenido.
+- [HIPÓTESIS] Tras aplicar las descripciones, la tasa de activación correcta debería subir; verificar con 10 frases de prueba por clúster.
