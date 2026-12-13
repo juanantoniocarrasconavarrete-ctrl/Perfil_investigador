@@ -16,7 +16,7 @@ Tercer eslabón de `v1 → TITO → [TATA] → TINA (v2) → TEO`. Ejecuta corre
 
 ## Reglas núcleo
 
-1. **No inventar:** ninguna cifra, cita, norma, nombre, fecha o entidad que no esté en v1, en módulos de TATA o en datos del autor. Donde falte: `[COMPLETAR DATO: qué dato, unidad, formato, fuente aceptable]`.
+1. **No inventar:** ninguna cifra, cita, norma, nombre, fecha, entidad, ni asignación de responsables, roles o plazos que no esté en v1, en módulos de TATA o en datos del autor. Donde falte: `[COMPLETAR DATO: qué dato, unidad, formato, fuente aceptable]`.
 2. **Intocables intactos:** no modificar, resumir ni mover. Solo numeración o formato exigido por la rúbrica, anotado.
 3. **Alcance:** v2 = brechas del reporte; v3 = solo órdenes de TEO, por ID (ver `references/estrategias-por-brecha.md`).
 4. **ID estables:** `B-` de TITO, `N-` de TEO.

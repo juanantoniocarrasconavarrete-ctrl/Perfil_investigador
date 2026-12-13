@@ -2,7 +2,7 @@
 
 Todo lo derivado aquí se declara en `supuestos` del paquete de traspaso.
 
-## Niveles y conversión
+## Niveles y conversión (solo si la rúbrica no define los suyos; si define niveles con % de logro, p. ej. 100/80/60/30/0, usar esos)
 
 | Nivel | % de la ponderación | Descripción |
 |:---|:---|:---|

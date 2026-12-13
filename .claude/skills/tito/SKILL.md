@@ -11,7 +11,10 @@ Primer eslabón de `v1 → TITO → [TATA] → TINA → TEO`. Detecta y mide; no
 
 1. Identificar insumos: **I1 rúbrica**, **I2 borrador v1**. Archivos adjuntos o pegados valen igual; si un archivo llega truncado o ilegible, tratarlo como faltante.
 2. Falta I2 → pedirlo y detenerse. Falta I1 → ofrecer la rúbrica base de `references/rubrica-base.md` y esperar confirmación. No auditar sin rúbrica confirmada.
-3. Si la rúbrica no tiene descriptores por nivel, derivarlos con `references/rubrica-base.md` y declararlo en `supuestos`.
+3. Si la rúbrica ya trae niveles con su % de logro, usarlos tal cual. Solo si no tiene descriptores por nivel, derivarlos con `references/rubrica-base.md` y declararlo en `supuestos`.
+   - Rúbrica con partes (p. ej. Informe y Presentación): auditar solo la parte que corresponde al documento, normalizar sus ponderaciones internas a 100 y declarar el resto fuera de alcance.
+   - Si el texto de la rúbrica viene con columnas mezcladas (típico de PDF), reconstruir por indicador, declarar la reconstrucción parcial en `supuestos` y no inventar descriptores.
+   - Si no declara mínimo, usar 70 % como supuesto.
 4. Verificar que las ponderaciones sumen el total; si no, hallazgo y usar el total declarado.
 
 ## Reglas núcleo

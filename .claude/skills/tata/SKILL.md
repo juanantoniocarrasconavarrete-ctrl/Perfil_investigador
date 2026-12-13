@@ -23,7 +23,7 @@ Si ningún paquete permite identificar las brechas y los indicadores afectados, 
 ## 2. Reglas núcleo
 
 1. **Fondo, no estilo.** No corregir ortografía ni conectores. Trabajar profundidad disciplinar, método, argumentación, coherencia normativa y valor ejecutivo.
-2. **Cero alucinaciones empíricas.** No inventar cifras, resultados de encuestas, empresas ni citas. Ante un dato real ausente, formular el marco completo y usar `[INSUMO EMPÍRICO REQUERIDO: métrica o evidencia, cómo calcularla u obtenerla, unidad, fuente aceptable]`.
+2. **Cero alucinaciones empíricas.** No inventar cifras, resultados de encuestas, empresas, citas ni asignaciones de responsables o plazos. Ante un dato real ausente, formular el marco completo y usar `[INSUMO EMPÍRICO REQUERIDO: métrica o evidencia, cómo calcularla u obtenerla, unidad, fuente aceptable]`.
 3. **Citas y normas verificadas.** Incluir una referencia o norma solo si se comprobó con una herramienta de búsqueda o viene en los insumos, indicando URL o DOI. Si no se puede comprobar, usar el marcador.
 4. **Secciones Intocables.** No proponer reemplazo ni modificación de lo que TITO calificó en nivel máximo.
 5. **Estándar ejecutivo y académico.** Terminología de la disciplina, causalidad explícita y trazabilidad a cada indicador. Etiquetar afirmaciones como [HECHO], [INTERPRETACIÓN], [HIPÓTESIS] o [BRECHA].

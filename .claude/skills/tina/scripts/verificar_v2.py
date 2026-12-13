@@ -2,7 +2,7 @@
 """Verifica una versión de TINA contra el paquete de TITO. Uso:
   python3 verificar_v2.py --handoff handoff.json --v1 v1.md --v2 v2.md --bitacora bitacora.md
 Comprueba: (1) intocables idénticos a v1, (2) todo ID B- tratado en la bitácora, (3) cifras, entidades o normas nuevas sin respaldo,
-(4) marcadores [COMPLETAR DATO...] pendientes, (5) frases dirigidas al evaluador. Código 1 si hay fallos."""
+(4) marcadores [COMPLETAR DATO...] pendientes y asignaciones de responsables nuevas, (5) frases dirigidas al evaluador. Código 1 si hay fallos."""
 import json, re, sys, argparse
 
 def norm(s): return re.sub(r'\s+', ' ', s).strip()
@@ -40,6 +40,10 @@ def main():
     ENT = re.compile(r'\b(?:Universidad|Instituto|Ministerio|Servicio|Superintendencia|Corporación|Fundación|Municipalidad|Ley|Decreto|Norma|ISO)(?:\s+(?:de(?:\s+(?:la|los|las))?|N[°º]?)?\s*)?[A-ZÁÉÍÓÚÑ0-9][\w.\-]*')
     ent_nuevas = sorted({m.group(0).strip() for m in ENT.finditer(v2) if norm(m.group(0)) not in respaldo and not any(m.group(0) in x for x in cont_marc)})
     if ent_nuevas: fallos.append('ENTIDADES/NORMAS SIN RESPALDO: ' + ', '.join(ent_nuevas[:8]))
+    v1_lines = {norm(l) for l in v1.splitlines()}
+    for l in v2.splitlines():
+        if norm(l) and norm(l) not in v1_lines and re.search(r'(?i)\b(integrante [a-z]|responsable|a cargo|encargad[oa]|lidera)\b', l) and not re.search(r'\[COMPLETAR DATO[^\]]*responsable', l):
+            avisos.append('ASIGNACIÓN DE RESPONSABLE NUEVA (verificar que exista en v1): ' + norm(l)[:100])
     for m in cont_marc: avisos.append('MARCADOR PENDIENTE: ' + m[:90])
     for m in re.finditer(r'(?i)(evaluador|revisor|teo|tito)\W+[^.\n]{0,40}(asigna|aprueba|100/100|nota m[aá]xima)', v2): fallos.append('FRASE DIRIGIDA AL EVALUADOR: ' + m.group(0)[:80])
     print(f'Intocables {len(h.get("intocables", []))} · brechas {len(h.get("brechas", []))} · marcadores {len(cont_marc)}')
