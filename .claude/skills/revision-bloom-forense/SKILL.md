@@ -139,6 +139,10 @@ Selecciona actividades según el nivel cognitivo predominante:
 
 No propongas una actividad basada solo en recordar o comprender cuando el aprendizaje esperado exige analizar, evaluar o crear.
 
+## Validación de la matriz (script)
+
+Volcar la matriz a `matriz.json` (formato en `references/ejemplo-matriz.json`) y correr `python3 -I .claude/skills/revision-bloom-forense/scripts/validar_bloom.py matriz.json --texto documento.md --md matriz.md`. Verifica extractos literales, verbo–nivel, que actividades y evaluaciones no exijan menos que su resultado y la trazabilidad de cada resultado. Lo inválido se excluye y se lista; un verbo fuera del léxico queda como `[BRECHA]` o juicio del revisor.
+
 ## Formato obligatorio de respuesta
 
 Entrega el resultado en el siguiente orden:

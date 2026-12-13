@@ -222,3 +222,9 @@ Informe recibido (docx) sobre el cuaderno v5 (39 skills). Se contrastó cada hal
 - [HECHO] No aplicado, con razón: fusionar 39→30 skills. Fusionar detector-de-brechas con vigilancia-tecnologica y los revisores de práctica/pruebas dentro de revisor-academico-maestro rompería rutas probadas (enrutamiento 55/55), el script de TITO/TEO y las descripciones ≤90 palabras; la fricción de elección ya se resolvió con «No usar para» + árbol de decisión. Mover prompt-investigacion de capítulo es un cambio de presentación sin efecto de enrutamiento.
 - [BRECHA] Validadores nuevos (validar_dictamen.py, validar_bloom.py, validar_tata.py, validar_teo.py) no construidos: requieren definir contratos JSON con el usuario; el beneficio es real pero sin datos de uso que prioricen cuál primero. Propuesta: empezar por validar_bloom.py (cruce verbo–nivel, determinista).
 - [BRECHA] La nueva métrica P7 usa umbrales no calibrados; el informe tampoco justifica 12 encabezados.
+
+## 23. validar_bloom.py (primer validador del informe v5)
+- [HECHO] `revision-bloom-forense/scripts/validar_bloom.py` + `references/ejemplo-matriz.json` y `ejemplo-documento.md` (sintéticos). Verifica extractos literales contra el documento, coherencia verbo–nivel (léxico del propio skill), que actividades y evaluaciones no exijan menos que su resultado, trazabilidad de cada resultado (actividad y evaluación), y exige brecha + mejora en todo desalineado. No detiene la revisión (exit 0). Exporta la matriz en Markdown.
+- [HECHO] Pruebas `pruebas/bloom.py` 13/13.
+- [INTERPRETACIÓN] El léxico de verbos es el del SKILL.md (5 verbos por nivel); verbos como «calcular» quedan fuera y exigen nivel fijado por el revisor, marcado como juicio no verificado. Ampliar el léxico es decisión del usuario.
+- [BRECHA] No se probó con un documento docente real. Siguen sin validador: evaluador-academico-metodologico-pro, tata y teo.
