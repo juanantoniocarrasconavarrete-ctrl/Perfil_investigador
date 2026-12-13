@@ -45,3 +45,4 @@ Ver `references/ejemplo-caso.json`.
 
 - `asistente-cientifico` deriva aquí los pedidos de tipo «dar la semilla de un caso desde la literatura»; este skill cubre ese caso, no `asistente-cientifico`.
 - `asistente-de-vinculacion` deriva aquí los pedidos de tipo «casos prácticos de la realidad laboral de una especialidad»; este skill cubre ese caso, no `asistente-de-vinculacion`.
+- `tutor-personalizado` deriva aquí los pedidos de tipo «diseñar casos de aula para estudiantes»; este skill cubre ese caso, no `tutor-personalizado`.

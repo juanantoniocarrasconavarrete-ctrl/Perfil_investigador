@@ -156,3 +156,4 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 - Si el usuario pasa de las brechas a planificar la investigación, derivar a `disenador-de-estudios` (diseño, muestra, amenazas y plan de análisis).
 - Pregunta que exige una revisión trazable y reproducible (protocolo, flujo de selección, riesgo de sesgo): `sintesis-de-evidencia`. Antes de entregar el informe, comprobar citas y referencias con `verificador-de-referencias`.
 - `brechas-nuevas-investigativas` deriva aquí los pedidos de tipo «revisión de literatura general»; este skill cubre ese caso, no `brechas-nuevas-investigativas`.
+- `tutor-personalizado` deriva aquí los pedidos de tipo «investigar el estado del arte de un tema»; este skill cubre ese caso, no `tutor-personalizado`.

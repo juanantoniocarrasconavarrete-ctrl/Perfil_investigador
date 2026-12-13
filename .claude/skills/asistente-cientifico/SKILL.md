@@ -48,3 +48,4 @@ Ver `references/ejemplo-ficha.json`.
 - `casito` redacta el informe-caso a partir de la ficha.
 - `asistente-de-vinculacion` aporta la realidad laboral cuando el caso debe anclarse a una especialidad.
 - `sintesis-de-evidencia` se usa si la literatura debe reunirse con protocolo sistemático.
+- `tutor-personalizado` deriva aquí los pedidos de tipo «ficha visual de divulgación a partir de literatura»; este skill cubre ese caso, no `tutor-personalizado`.

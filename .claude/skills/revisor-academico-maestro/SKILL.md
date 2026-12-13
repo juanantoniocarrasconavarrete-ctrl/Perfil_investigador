@@ -64,3 +64,4 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 - `analisis-critico` deriva aquí los pedidos de tipo «calificar»; este skill cubre ese caso, no `analisis-critico`.
 - `revisor-de-pruebas` deriva aquí los pedidos de tipo «informes ni ensayos»; este skill cubre ese caso, no `revisor-de-pruebas`.
 - `ingenieria-inversa-documental` deriva aquí los pedidos de tipo «calificar un trabajo»; este skill cubre ese caso, no `ingenieria-inversa-documental`.
+- `tutor-personalizado` deriva aquí los pedidos de tipo «corregir un trabajo entregado»; este skill cubre ese caso, no `tutor-personalizado`.

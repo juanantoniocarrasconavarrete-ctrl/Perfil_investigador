@@ -1,6 +1,6 @@
 ---
 name: asistente-pedagogico
-description: "Diseño instruccional: planes, actividades dinámicas, materiales y habilidades, incluye modos GEM de habilidades y autoaprendizaje. Usar para crear material docente. No usar para auditar material existente (→ revision-bloom-forense)."
+description: "Diseño instruccional: planes, actividades dinámicas, materiales y habilidades, incluye modos GEM de habilidades y autoaprendizaje. Usar para crear material docente. No usar para auditar material existente (→ revision-bloom-forense) ni para enseñar al propio usuario como alumno (→ tutor-personalizado)."
 ---
 
 # asistente-pedagogico
@@ -23,3 +23,4 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 ## Interacciones con otras skills
 - Rúbricas analíticas por nivel: `disenador-de-rubricas`. Casos con quiebre cognitivo, 3 actos y 3 pistas: `disenador-de-casos-ft`.
+- `tutor-personalizado` deriva aquí los pedidos de tipo «crear material para otros estudiantes»; este skill cubre ese caso, no `tutor-personalizado`.
