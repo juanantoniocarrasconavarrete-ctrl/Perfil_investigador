@@ -1,13 +1,101 @@
-{"version":"1","documento":"Microproyecto eficiencia energética",
- "rubrica":{"minimo":70,"total":100,"criterios":[
-  {"id":"C1","nombre":"Contexto y diagnóstico","ponderacion":25,"puntaje":25,"descriptores":{"competente":"Diagnóstico con actores y línea temporal"}},
-  {"id":"C2","nombre":"Metodología","ponderacion":25,"puntaje":12,"descriptores":{"competente":"Muestra, periodo y grupo de comparación"}},
-  {"id":"C3","nombre":"Resultados y análisis","ponderacion":30,"puntaje":10,"descriptores":{"competente":"Cifras con fuente y línea base"}},
-  {"id":"C4","nombre":"Formato y referencias APA 7","ponderacion":20,"puntaje":12,"descriptores":{"competente":"APA 7 completo"}}]},
- "brechas":[
-  {"id":"B-01","criterio":"C2","severidad":"CRITICA","ubicacion":"§3","evidencia":"Se instalaron sensores en la bodega y se observó el consumo","cierre":"Diseño con muestra, periodo y grupo de comparación declarados","dato_autor":false},
-  {"id":"B-02","criterio":"C3","severidad":"CRITICA","ubicacion":"§4","evidencia":"El ahorro fue de 32 %","cierre":"Ahorro con medición, unidad, periodo y fuente","dato_autor":true},
-  {"id":"B-03","criterio":"C3","severidad":"MODERADA","ubicacion":"§4","evidencia":"respecto del periodo anterior","cierre":"Línea base explícita","dato_autor":true},
-  {"id":"B-04","criterio":"C4","severidad":"MODERADA","ubicacion":"Referencias","evidencia":"Ministerio, 2019.","cierre":"APA 7 completo y verificable","dato_autor":true}],
- "intocables":[{"id":"S1","ubicacion":"§1","criterio":"C1","ancla_inicio":"## 1. Contexto y diagnóstico","ancla_fin":"## 2. Objetivo"}],
- "supuestos":["Mínimo 70 % por defecto DUOC"]}
+{
+ "version": "1",
+ "documento": "Microproyecto eficiencia energética",
+ "rubrica": {
+  "minimo": 70,
+  "total": 100,
+  "criterios": [
+   {
+    "id": "C1",
+    "nombre": "Contexto y diagnóstico",
+    "ponderacion": 25,
+    "puntaje": 25,
+    "descriptores": {
+     "100": "Diagnóstico con actores y línea temporal"
+    }
+   },
+   {
+    "id": "C2",
+    "nombre": "Metodología",
+    "ponderacion": 25,
+    "puntaje": 12,
+    "descriptores": {
+     "100": "Muestra, periodo y grupo de comparación declarados"
+    }
+   },
+   {
+    "id": "C3",
+    "nombre": "Resultados y análisis",
+    "ponderacion": 30,
+    "puntaje": 10,
+    "descriptores": {
+     "100": "Cifras con fuente y línea base explícita"
+    }
+   },
+   {
+    "id": "C4",
+    "nombre": "Formato y referencias APA 7",
+    "ponderacion": 20,
+    "puntaje": 12,
+    "descriptores": {
+     "100": "Referencias completas en formato APA 7"
+    }
+   }
+  ]
+ },
+ "brechas": [
+  {
+   "id": "B-01",
+   "criterio": "C2",
+   "severidad": "CRITICA",
+   "ubicacion": "§3",
+   "evidencia": "Se instalaron sensores en la bodega y se observó el consumo",
+   "cierre": "Diseño con muestra, periodo y grupo de comparación declarados",
+   "dato_autor": false,
+   "descriptor_no_cumplido": "Muestra, periodo y grupo de comparación declarados"
+  },
+  {
+   "id": "B-02",
+   "criterio": "C3",
+   "severidad": "CRITICA",
+   "ubicacion": "§4",
+   "evidencia": "El ahorro fue de 32 %",
+   "cierre": "Ahorro con medición, unidad, periodo y fuente",
+   "dato_autor": true,
+   "descriptor_no_cumplido": "Cifras con fuente"
+  },
+  {
+   "id": "B-03",
+   "criterio": "C3",
+   "severidad": "MODERADA",
+   "ubicacion": "§4",
+   "evidencia": "respecto del periodo anterior",
+   "cierre": "Línea base explícita",
+   "dato_autor": true,
+   "descriptor_no_cumplido": "línea base explícita"
+  },
+  {
+   "id": "B-04",
+   "criterio": "C4",
+   "severidad": "MODERADA",
+   "ubicacion": "Referencias",
+   "evidencia": "Ministerio, 2019.",
+   "cierre": "APA 7 completo y verificable",
+   "dato_autor": true,
+   "descriptor_no_cumplido": "Referencias completas en formato APA 7"
+  }
+ ],
+ "intocables": [
+  {
+   "id": "S1",
+   "ubicacion": "§1",
+   "criterio": "C1",
+   "ancla_inicio": "## 1. Contexto y diagnóstico",
+   "ancla_fin": "## 2. Objetivo"
+  }
+ ],
+ "supuestos": [
+  "Mínimo 70 % por defecto DUOC"
+ ],
+ "observaciones_fuera_de_rubrica": []
+}

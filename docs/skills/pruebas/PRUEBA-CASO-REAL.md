@@ -1,32 +1,26 @@
-# Prueba con caso real (Drive del usuario)
+# [BACKSTAGE] Prueba con informe y rúbrica reales (anonimizada) — regla «solo rúbrica explícita»
 
-[BACKSTAGE] Insumos: una rúbrica institucional de evaluación (parte «Informe», 4 indicadores de 25 % c/u, niveles 100/80/60/30/0) y un informe grupal de proyecto de innovación (plataforma SaaS financiera para MiPymes) hallados en carpetas de Drive del usuario. Por privacidad, **el texto del informe, los nombres de estudiantes y del proyecto no se guardan en el repo**; los archivos de trabajo quedaron solo en el entorno temporal. Un solo contexto ejecutó TITO, TATA, TINA y TEO (sin independencia).
+Fuente: informe estudiantil real y rúbrica institucional de Evaluación Parcial N°3 (Canvas y análisis financiero; 4 indicadores × 25 %, niveles 100/80/60/30/0; la rúbrica no declara mínimo → se asumió 70 %). Nombres, proyecto y texto del informe **no** se guardan en el repo; los archivos de trabajo quedaron fuera de él. Los descriptores de IE 2.1 e IE 2.2 vienen de una extracción de PDF desordenada: [BRECHA] verificar contra el PDF.
 
-## Resultado paso a paso
+## Corrida 1 (descartada): sobrepenalización
+[HECHO] TITO puntuó IE 2.2 en 30 % aunque el informe sí incluía estrategias de mitigación (correspondía ~60 %) y levantó brechas que la rúbrica no exige (IVA/renta, desglose de costos fijos, mezcla de planes, fórmula de ROI, universo de mercado). Un TEO independiente se detuvo porque el paquete se basaba en brechas no rubricadas.
+[INTERPRETACIÓN] Sin anclaje literal al descriptor, el evaluador «alucina espacios».
 
-| Paso | Resultado |
-|:---|:---|
-| TITO | 67,5 / 100 (mínimo 70 por defecto). 6 brechas: 2 críticas, 3 moderadas, 1 menor. `validar_handoff.py`: OK |
-| Verificación aritmética previa | Tabla de flujo de caja sin errores (ingresos, costos variables, flujo, saldos y totales recalculados). KPIs citados (margen de contribución 92,3 %, margen mes 12 72,5 %, punto de equilibrio 272 empresas, ROI 701 %) reproducibles |
-| Brechas críticas | B-01 ausencia de estrategias de cambio (indicador 2.2, puntaje 30 %). B-02 datos de validación (SUS, NPS, universo de MiPymes) sin fuente; el «NPS 84,6 % con nota 10/10» confunde NPS con porcentaje de notas 10 |
-| TATA/TINA v2 | Sección de estrategias de cambio con contenido tomado del propio informe; escenario de sensibilidad con cancelación 8 % (HIPÓTESIS); mezcla de planes implícita 2/3–1/3; fórmula del ROI; punto de equilibrio del semestre 2 (515); 11 marcadores `[COMPLETAR DATO]` |
-| `verificar_v2.py` | OK (intocable S1 idéntico, 6 IDs tratados, cifras nuevas con respaldo en bitácora, 11 marcadores listados) |
-| TEO, Ciclo 1 | **BLOQUEADO - REQUIERE INSUMOS DEL AUTOR**. Puntaje 67,5 ➔ 75,0 (+7,5): indicador 2.2 sube de 30 % a 60 %; los demás se mantienen en 80 % |
+## Corrección (instrucción del usuario: «contra rúbrica explícita, sin alucinar espacios»)
+- `validar_handoff.py --rubrica`: cada brecha cita `descriptor_no_cumplido` literal (de un nivel superior al asignado) o `exigencia_explicita`; puntaje = ponderación × nivel; CRITICA solo si nivel ≤ 30 %.
+- Lo sin descriptor va a `observaciones_fuera_de_rubrica` (sin ID, sin puntaje, sin bloqueo).
+- TEO regla 0: bloquea/puntúa solo por descriptor literal o falla de integridad.
+- TINA: solo cambios que cierran un descriptor citado; pendientes solo en bitácora.
 
-## Hallazgo N-01 de TEO (defecto de la propia cadena)
+## Corrida 2 (estricta)
+| Etapa | Resultado |
+|---|---|
+| TITO | 75/100 (IE2.1 80 %, IE2.2 60 %, IE2.3 80 %, IE4.2 80 %); 4 MODERADA + 1 MENOR; 0 CRITICA; 0 intocables; 5 observaciones fuera de rúbrica. Validador OK |
+| Prueba negativa | Brecha con descriptor inventado, CRITICA con nivel 60 % y brecha sin descriptor: 4 errores, rechazadas (ver `caso-microproyecto/handoff_negativo.json`, versión sintética) |
+| TINA v2 | Reorganiza cifras ya existentes en sección «KPIs financieros», conecta KPIs con estrategias, rotula estrategias con bloques del Canvas. Sin cifras, entidades ni responsables nuevos |
+| TEO independiente (subagente) | Puntaje 75 confirmado; RECHAZADO solo por N-01 (integridad): TINA dejó un bloque «Pendientes para el autor» dentro del informe |
+| Defecto detectado | [HECHO] el verificador no lo detectaba y la regla 7b era ambigua. Corregido: 7b prohíbe pendientes en el cuerpo; `verificar_v2.py` falla ante ese bloque (falla en v2, OK en v3) |
+| TINA v3 | Elimina solo ese bloque; diff v2→v3 = esa eliminación; verificador OK |
 
-La tabla de estrategias asignó «Responsable» (integrantes A, B y C) a E1–E3. La matriz RACI de v1 no asigna esas responsabilidades; solo C figura como aprobadora de procesos de cambio. [HECHO] Es una atribución inventada, severidad crítica. Orden para TINA: reemplazar por `[COMPLETAR DATO: responsable]`. Recálculo independiente de TEO: base mes 12 = 1.815, saldo final = 27.975.063, mínimo = 1.152.777, punto de equilibrio semestre 2 = 515, ROI = 701 %: coinciden.
-
-## Defectos de las skills que la prueba reveló y se corrigieron
-
-1. `verificar_v2.py` no detectaba atribuciones inventadas. Ahora emite `AVISO` por cada línea nueva con «Integrante», «Responsable», «a cargo», «encargado» o «lidera». Es advertencia, no fallo.
-2. `tina`, `tata` y `teo` prohíben ahora, además de cifras y citas, inventar **responsables, roles o plazos**.
-3. `tito` asumía una escala propia de 4 niveles. Ahora usa los niveles de la rúbrica cuando existen, audita solo la parte que corresponde (Informe), declara la reconstrucción de rúbricas de PDF con columnas mezcladas y aplica 70 % si no hay mínimo.
-4. Los scripts se volvieron a probar con el caso sintético: pasa el válido y detecta 5 fallos en el mutado.
-
-## Límites [BRECHA]
-
-- No se ejecutó el Ciclo 2: faltan datos que solo posee el equipo (fuentes de SUS y NPS, universo, costos fijos, tratamiento tributario, metas y responsables).
-- La puntuación por nivel es un juicio mío con los descriptores de la rúbrica; la extracción del PDF venía desordenada y los descriptores de los indicadores 2.1 y 2.2 se reconstruyeron parcialmente.
-- Formato (páginas, tipografía, PDF) no verificable desde el texto.
-- Contexto único: la independencia de TEO no se probó.
+[BRECHA] El ciclo 2 no se re-auditó con un TEO independiente nuevo (solo diff + script). El TEO indicó que, retirado el bloque, el resultado sería APROBADO 75/100; falta esa confirmación independiente.
+[HIPÓTESIS] B-01 (análisis de usuarios) y B-04 (justificación de la curva de clientes) requieren datos del autor; quedan abiertas como mejora opcional (MODERADA no bloquea).

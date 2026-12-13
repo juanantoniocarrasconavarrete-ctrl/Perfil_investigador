@@ -38,6 +38,8 @@ def main():
     respaldo = norm(v1) + ' ' + norm(prev) + ' ' + ' '.join(re.findall(r'\|[^\n]*Fuente[^\n]*|\|[^\n]*\|[^\n]*\|[^\n]*\|[^\n]*\|', bit))
     nuevos = sorted({n for n in NUM.findall(v2) if norm(n) not in respaldo and not re.fullmatch(r'(19|20)\d\d', n)})
     cont_marc = re.findall(r'\[COMPLETAR DATO[^\]]*\]', v2)
+    nuevo_v2 = [l for l in v2.splitlines() if re.search(r'(?i)\bpendientes?\b.*(autor|brecha|B-\d)', l) and l not in v1 and l not in prev]
+    if nuevo_v2: fallos.append('NOTA DE TRABAJO EN EL ENTREGABLE (bloque de pendientes): ' + nuevo_v2[0][:80])
     nuevos = [n for n in nuevos if not any(n in m for m in cont_marc)]
     if nuevos: fallos.append('CIFRAS SIN RESPALDO en v1 ni bitácora: ' + ', '.join(nuevos[:12]))
     ENT = re.compile(r'\b(?:Universidad|Instituto|Ministerio|Servicio|Superintendencia|Corporación|Fundación|Municipalidad|Ley|Decreto|Norma|ISO)(?:\s+(?:de(?:\s+(?:la|los|las))?|N[°º]?)?\s*)?[A-ZÁÉÍÓÚÑ0-9][\w.\-]*')
