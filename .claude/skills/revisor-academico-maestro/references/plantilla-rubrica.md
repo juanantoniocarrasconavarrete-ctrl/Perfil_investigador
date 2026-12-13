@@ -1,6 +1,6 @@
 # Modo absorbido de `agente`: plantilla consigna + rúbrica + trabajo
 
-Activa la Skill revisor-rubrica-academica.
+Aplica la skill `revisor-academico-maestro` a este pedido.
 
 Evalúa el trabajo adjunto usando exclusivamente la consigna y la rúbrica incluidas abajo. No inventes información ni asumas que un elemento existe si no está explícito en el documento.
 

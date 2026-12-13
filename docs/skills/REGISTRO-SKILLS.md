@@ -1,6 +1,6 @@
 # Registro y auditoría de skills — Perfil Investigador
 
-Alcance: 41 skills propias (1 en este repo, 40 en plugins sincronizados de la cuenta). Excluye skills de terceros (carta, twilio, wix, etc.).
+Alcance: 40 skills propias (1 en este repo y 39 en plugins sincronizados de la cuenta; verificado contando carpetas). Excluye skills de terceros (carta, twilio, wix, etc.).
 Método: lectura de frontmatter y estructura de encabezados de cada SKILL.md. Los cuerpos de las skills >10 KB se muestrearon, no se auditaron línea a línea. [BRECHA]
 
 ## 1. Diagnóstico
@@ -89,38 +89,40 @@ Regla de desempate A/B: *material de un estudiante → revisor-academico-maestro
 | corfo-agente-gestion-proyectos, corfo-calendario-programas | CONSERVAR (descripciones correctas) |
 | notebooklm, animation-studio, segundo-cerebro | CONSERVAR |
 
-**Resultado: 41 → 31 skills activas**, sin superposición de disparadores.
+**Resultado: 40 → 34 skills** (28 en este repo, incluidas TITO, TINA y segundo-cerebro, más 6 sin cambios en la cuenta: corfo ×2, notebooklm, animation-studio, generador-vr-gamificado, analizador-casos-diabetes-adolescentes). En las pruebas simuladas no quedó solapamiento de disparadores.
 
-## 3. Descripciones nuevas (listas para pegar en el frontmatter)
+## 3. Descripciones vigentes (copiadas de los SKILL.md del repo; incluyen los ajustes posteriores a las pruebas)
 
 Fórmula: *[qué hace] + [material de entrada] + "Usar cuando…" + "No usar para… (→ skill X)"*.
 
 ```yaml
-investigador-pro: "Investigación académica con búsqueda verificable, etiquetas de certeza bibliográfica y informe unificado de vigilancia científica y brechas (APA 7). Usar al pedir estado del arte, revisión de literatura o detección de brechas con fuentes. No usar para evaluar un paper ajeno (→ evaluador-academico-metodologico-pro) ni brechas tecnológicas/comerciales (→ detector-de-brechas)."
-brechas-nuevas-investigativas: "Identifica brechas de investigación académicas: estado del arte, fuentes corroboradas, brechas y propuesta de estudio. Usar para formular líneas de investigación. No usar para mercado/tecnología (→ detector-de-brechas)."
-detector-de-brechas: "Transforma una idea en expediente estratégico: vigilancia tecnológica, competencia, brechas y viabilidad técnica, comercial y regulatoria. Usar para evaluar ideas de producto o proyecto. No usar para brechas puramente académicas (→ brechas-nuevas-investigativas)."
-vigilancia-tecnologica: "Vigilancia tecnológica en fases (alcance, investigación, síntesis, informe ejecutivo con APA 7) sobre ciencia, patentes, mercado y regulación. Usar al monitorear un tema o portafolio de proyectos. No usar para auditar un documento (→ analisis-critico)."
-prompt-investigacion: "Diseña prompts de investigación con validación documental y mitigación de alucinaciones. Usar cuando el entregable sea un prompt, no el informe. No usar para prompts generales (→ crea-prompt)."
-revisor-academico-maestro: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyectos, código) con retroalimentación anclada en evidencia y nota 1.0–7.0 según consigna y rúbrica. Incluye modo solo-retroalimentación. No usar para papers/tesis (→ evaluador-academico-metodologico-pro) ni informes de práctica (→ analizador-informes-practica)."
-evaluador-academico-metodologico-pro: "Audita calidad científica y metodológica de artículos, tesis, informes de investigación y revisiones sistemáticas con dictamen auditable. No usar para trabajos de estudiantes con rúbrica (→ revisor-academico-maestro)."
-analizador-informes-practica: "Revisa informes de práctica profesional de estudiantes: estructura, coherencia, evidencia y mejoras. No usar para otros trabajos (→ revisor-academico-maestro)."
-revisor-de-pruebas: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. No usar para informes ni ensayos."
-revision-bloom-forense: "Audita contenidos y actividades: alineamiento resultado de aprendizaje–nivel Bloom–evaluación. Usar sobre material docente ya escrito. No usar para crear material (→ asistente-pedagogico)."
 analisis-critico: "Análisis crítico de cualquier material en capas científica, filosófica y creativa, con decisión de intervención. Usar para criticar y mejorar una idea, texto o propuesta. No usar para calificar (→ revisor-academico-maestro)."
 analisis-semiotico-arei: "Análisis semiótico-discursivo de textos: supuestos, falacias y rigor epistemológico (AREI). Usar para auditar un discurso o argumento."
-estilo-redaccion: "Mejora redacción y edición técnica de un texto sin alterar su estructura. Usar al pedir corregir, clarificar o pulir. No usar para reformatear un informe completo (→ informes-profesionales)."
-informes-profesionales: "Reformatea informes a estándar profesional con diagnóstico editorial y lista de verificación; incluye perfil DUOC (norma Bibliotecas Duoc UC). Usar al pedir mejorar la presentación de un informe. No usar para corregir solo redacción (→ estilo-redaccion)."
-documentos-tecnicos: "Guía de redacción de documentos técnico-académicos con estructura metodológica avanzada, por fases. Usar para redactar desde cero un documento técnico extenso."
+analizador-informes-practica: "Revisa informes de práctica profesional de estudiantes: estructura, coherencia, evidencia y mejoras. No usar para otros trabajos (→ revisor-academico-maestro)."
 asistente-pedagogico: "Diseño instruccional: planes, actividades dinámicas, materiales y habilidades, incluye modos GEM de habilidades y autoaprendizaje. Usar para crear material docente. No usar para auditar material existente (→ revision-bloom-forense)."
+brechas-nuevas-investigativas: "Identifica brechas de investigación académicas (vacíos en la literatura) y propone estudios nuevos, con fuentes corroboradas. Usar para formular líneas de investigación. No usar para la revisión de literatura general (→ investigador-pro) ni para mercado/tecnología (→ detector-de-brechas)."
+bucle: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. No usar para crear desde cero (→ crea-prompt)."
 casito: "Redacta un informe-caso educativo moderno y atractivo sobre un tema dado. Usar cuando el entregable sea un documento. No usar para el programa de gestión (→ colaboratito)."
 colaboratito: "Crea un programa funcional de casos de estudio colaborativos por grupos secuenciales con validación automática y reportes. Usar cuando el entregable sea una herramienta."
 crea-prompt: "Convierte una idea nueva en un prompt estructurado listo para usar. No usar para mejorar un prompt existente (→ bucle)."
-bucle: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. No usar para crear desde cero (→ crea-prompt)."
-pensador: "Arquitecto de ejecución full-stack: construye productos funcionales y validados. Usar al pedir desarrollar una app o herramienta."
-proyecto-multidimensional: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables."
+detector-de-brechas: "Transforma una idea en expediente estratégico: vigilancia tecnológica, competencia, brechas y viabilidad técnica, comercial y regulatoria. Usar para evaluar ideas de producto o proyecto. No usar para brechas puramente académicas (→ brechas-nuevas-investigativas)."
+documentos-tecnicos: "Guía por fases para escribir desde cero documentos técnico-académicos extensos con estructura metodológica avanzada. Usar cuando el documento aún no existe. No usar para pulir un texto existente (→ estilo-redaccion)."
+estilo-redaccion: "Mejora la redacción de un texto: claridad, concisión, ortografía y tono técnico, sin alterar su estructura. Usar al pedir corregir, clarificar o pulir un párrafo o documento. No usar para reformatear un informe completo (→ informes-profesionales)."
+evaluador-academico-metodologico-pro: "Audita calidad científica y metodológica de artículos, tesis, informes de investigación y revisiones sistemáticas con dictamen auditable. No usar para trabajos de estudiantes con rúbrica (→ revisor-academico-maestro)."
 facilitador-de-conector: "Asistente para configurar conectores MCP: configurador automático, interfaz HTML y CLI pedagógico. Usar al conectar o depurar un conector."
-tata: "TATA, curador de dominio. Usar ante brechas críticas de fondo o dictamen [BLOQUEADO] de TEO. Requiere TITO/TINA; si no están instalados, aplicar el contrato de TEO §6."
-teo: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dictaminar su aprobación. Requiere TITO/TINA; si no están instalados, reporta el incumplimiento en Supuestos."
+informes-profesionales: "Reformatea informes a estándar profesional con diagnóstico editorial y lista de verificación; incluye perfil DUOC (norma Bibliotecas Duoc UC). Usar al pedir mejorar la presentación de un informe. No usar para corregir solo redacción (→ estilo-redaccion)."
+investigador-pro: "Investigación académica con búsqueda verificable, etiquetas de certeza bibliográfica y informe unificado de vigilancia científica y brechas (APA 7). Usar al pedir estado del arte, revisión de literatura o detección de brechas con fuentes. No usar para evaluar un paper ajeno (→ evaluador-academico-metodologico-pro) ni brechas tecnológicas/comerciales (→ detector-de-brechas)."
+pensador: "Arquitecto de ejecución full-stack: construye productos funcionales y validados. Usar al pedir desarrollar una app o herramienta."
+prompt-investigacion: "Diseña prompts de investigación con validación documental y mitigación de alucinaciones. Usar cuando el entregable sea un prompt, no el informe. No usar para prompts generales (→ crea-prompt)."
+proyecto-multidimensional: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables."
+revision-bloom-forense: "Audita contenidos y actividades: alineamiento resultado de aprendizaje–nivel Bloom–evaluación. Usar sobre material docente ya escrito. No usar para crear material (→ asistente-pedagogico)."
+revisor-academico-maestro: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyectos, código) con retroalimentación anclada en evidencia y nota 1.0–7.0 según consigna y rúbrica. Incluye modo solo-retroalimentación. No usar para papers/tesis (→ evaluador-academico-metodologico-pro) ni informes de práctica (→ analizador-informes-practica)."
+revisor-de-pruebas: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. No usar para informes ni ensayos."
+tata: "TATA, curador de dominio. Usar ante brechas críticas de fondo o dictamen [BLOQUEADO] de TEO. Parte de TITO→TATA→TINA→TEO (contrato en teo §6)."
+teo: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dictaminar su aprobación. Parte de TITO→TATA→TINA→TEO (contrato en §6)."
+tina: "TINA, editora regenerativa del flujo TITO→TATA→TINA→TEO. Reescribe el informe cerrando las brechas de TITO y los módulos de TATA, sin inventar datos ni tocar Secciones Intocables, y entrega informe completo, bitácora por ID y marcadores [COMPLETAR DATO], verificados con script. Usar tras TITO o TATA, o para la v3 con órdenes de TEO. No usar para auditar (→ tito), aportar fondo disciplinar (→ tata) ni aprobar (→ teo)."
+tito: "TITO, auditor de brechas, primer eslabón de TITO→TATA→TINA→TEO. Compara un borrador v1 con una rúbrica oficial y entrega brechas con ID, severidad y criterio de cierre, puntaje por criterio y Secciones Intocables, más un paquete de traspaso validable (handoff.json). Usar antes de corregir un informe. No usar para editar (→ tina), resolver vacíos de fondo (→ tata) ni dictaminar (→ teo)."
+vigilancia-tecnologica: "Vigilancia tecnológica en fases (alcance, investigación, síntesis, informe ejecutivo con APA 7) sobre ciencia, patentes, mercado y regulación. Usar al monitorear un tema o portafolio de proyectos. No usar para auditar un documento (→ analisis-critico)."
 ```
 
 ## 4. Reglas anti-conflicto (aplicar a toda skill nueva)
