@@ -47,3 +47,4 @@ Ver `references/ejemplo-estudio.json` (campos: `titulo`, `pregunta`, `tipo_afirm
 ## Interacciones con otras skills
 - Con datos recolectados y la ficha validada, derivar a `analista-de-estudios`. Con el estudio ya escrito, `evaluador-academico-metodologico-pro` lo audita.
 - Añadir a la ficha, por variable, `columna` y el bloque `datos {columna_grupo, valor_tratamiento}` para que `analista-de-estudios` pueda ejecutar el plan.
+- `asistente-prisma` deriva aquí los pedidos de tipo «diseñar un estudio primario»; este skill cubre ese caso, no `asistente-prisma`.

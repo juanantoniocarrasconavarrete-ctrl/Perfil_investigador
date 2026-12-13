@@ -1,0 +1,33 @@
+"""Ejecuta cada skill con script sobre sus ejemplos sintéticos y guarda la salida real en /tmp/ejemplos.json (la usa build.py).
+Uso: python3 -I ejemplos.py"""
+import json,subprocess,tempfile,os
+import numpy as np,pandas as pd
+R='/home/user/Perfil_investigador/.claude/skills/'; P='/home/user/Perfil_investigador/docs/skills/pruebas/'; d=tempfile.mkdtemp()
+def run(*a):
+    p=subprocess.run(['python3','-I',*a],capture_output=True,text=True); return (p.stdout+p.stderr).strip()
+def head(s,n=16): L=s.split('\n'); return '\n'.join(L[:n]+(['…'] if len(L)>n else []))
+rng=np.random.default_rng(3); n=1500; exp=rng.integers(0,6,n); t=(rng.random(n)<.5).astype(int)
+y=(rng.random(n)<1/(1+np.exp(-(-0.6+0.9*t+0.15*exp)))).astype(float)
+pd.DataFrame(dict(participa=t,exp_previa=exp,empleo6m=y)).to_csv(d+'/d.csv',index=False)
+E=[
+('disenador-de-rubricas','Valida una rúbrica y la exporta al formato que lee TITO','python3 validar_rubrica.py rubrica.json --md rubrica.md',
+ head(run(R+'disenador-de-rubricas/scripts/validar_rubrica.py',R+'disenador-de-rubricas/references/ejemplo-rubrica.json','--md',d+'/r.md')+'\n---- rubrica.md ----\n'+open(d+'/r.md',encoding='utf8').read(),14)),
+('disenador-de-estudios','Valida el diseño de un estudio (variables, grupo de control, plan de análisis)','python3 validar_estudio.py estudio.json',
+ head(run(R+'disenador-de-estudios/scripts/validar_estudio.py',R+'disenador-de-estudios/references/ejemplo-estudio.json'))),
+('analista-de-estudios','Ejecuta solo el plan de análisis declarado y reporta efecto con IC95 % y límites causales (datos sintéticos)','python3 analizar_estudio.py estudio.json datos.csv',
+ head(run(R+'analista-de-estudios/scripts/analizar_estudio.py',R+'disenador-de-estudios/references/ejemplo-estudio.json',d+'/d.csv'),18)),
+('disenador-de-casos-ft','Valida un caso FICHTE-TECH (3 actos, 3 pistas, cadena causal, rúbrica de 100 puntos)','python3 validar_caso.py caso.json',
+ head(run(R+'disenador-de-casos-ft/scripts/validar_caso.py',R+'disenador-de-casos-ft/references/ejemplo-caso.json'))),
+('sintesis-de-evidencia','Valida el protocolo, el flujo de selección y la certeza de una revisión','python3 validar_revision.py revision.json',
+ head(run(R+'sintesis-de-evidencia/scripts/validar_revision.py',R+'sintesis-de-evidencia/references/ejemplo-revision.json'))),
+('asistente-prisma','Controla el reporte PRISMA 2020 y dibuja el flujo','python3 verificar_prisma.py prisma.json',
+ (lambda o:'\n'.join(o.split('\n')[:6]+['…']+o.split('\n')[-1:]))(run(R+'asistente-prisma/scripts/verificar_prisma.py',R+'asistente-prisma/references/ejemplo-prisma.json'))),
+('verificador-de-referencias','Cruza citas y referencias, duplicados, años y DOI','python3 verificar_refs.py texto.md',
+ head(run(R+'verificador-de-referencias/scripts/verificar_refs.py',R+'verificador-de-referencias/references/ejemplo-texto.md'))),
+('tito','Valida el traspaso de TITO: cada brecha cita un descriptor literal de la rúbrica','python3 validar_handoff.py handoff.json --v1 v1.md',
+ head(run(R+'tito/scripts/validar_handoff.py',P+'caso-manejo-cargas/handoff.json','--v1',P+'caso-manejo-cargas/v1.md','--rubrica',P+'caso-manejo-cargas/rubrica.md'))),
+('taller-de-skills','Audita todas las skills: estructura, solapes, claridad pedagógica','python3 analizar.py',
+ head(run(R+'taller-de-skills/scripts/analizar.py'),16)),
+]
+json.dump([dict(skill=a,que=b,cmd=c,salida=s) for a,b,c,s in E],open('/tmp/ejemplos.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+for a,_,_,s in E: print('==',a,'\n',s[:300])

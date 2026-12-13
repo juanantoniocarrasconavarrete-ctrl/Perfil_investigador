@@ -1,0 +1,161 @@
+{
+ "titulo": "Revisión sistemática de ejemplo sintético sobre ergonomía en bodegas",
+ "registro": {
+  "registrada": false
+ },
+ "items": {
+  "1": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "2": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "3": {
+   "estado": "pendiente"
+  },
+  "4": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "5": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "6": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "7": {
+   "estado": "cumple",
+   "ubicacion": "Sección de ejemplo (sintético)"
+  },
+  "8": {
+   "estado": "pendiente"
+  },
+  "9": {
+   "estado": "pendiente"
+  },
+  "10a": {
+   "estado": "pendiente"
+  },
+  "10b": {
+   "estado": "pendiente"
+  },
+  "11": {
+   "estado": "pendiente"
+  },
+  "12": {
+   "estado": "pendiente"
+  },
+  "13a": {
+   "estado": "pendiente"
+  },
+  "13b": {
+   "estado": "pendiente"
+  },
+  "13c": {
+   "estado": "pendiente"
+  },
+  "13d": {
+   "estado": "pendiente"
+  },
+  "13e": {
+   "estado": "no_aplica",
+   "justificacion": "Síntesis narrativa sin meta-análisis"
+  },
+  "13f": {
+   "estado": "pendiente"
+  },
+  "14": {
+   "estado": "pendiente"
+  },
+  "15": {
+   "estado": "pendiente"
+  },
+  "16a": {
+   "estado": "pendiente"
+  },
+  "16b": {
+   "estado": "pendiente"
+  },
+  "17": {
+   "estado": "pendiente"
+  },
+  "18": {
+   "estado": "pendiente"
+  },
+  "19": {
+   "estado": "pendiente"
+  },
+  "20a": {
+   "estado": "pendiente"
+  },
+  "20b": {
+   "estado": "pendiente"
+  },
+  "20c": {
+   "estado": "pendiente"
+  },
+  "20d": {
+   "estado": "pendiente"
+  },
+  "21": {
+   "estado": "pendiente"
+  },
+  "22": {
+   "estado": "pendiente"
+  },
+  "23a": {
+   "estado": "pendiente"
+  },
+  "23b": {
+   "estado": "pendiente"
+  },
+  "23c": {
+   "estado": "pendiente"
+  },
+  "23d": {
+   "estado": "pendiente"
+  },
+  "24a": {
+   "estado": "pendiente"
+  },
+  "24b": {
+   "estado": "pendiente"
+  },
+  "24c": {
+   "estado": "pendiente"
+  },
+  "25": {
+   "estado": "pendiente"
+  },
+  "26": {
+   "estado": "pendiente"
+  },
+  "27": {
+   "estado": "pendiente"
+  }
+ },
+ "flujo": {
+  "identificados": 120,
+  "duplicados": 20,
+  "cribados": 100,
+  "excluidos_cribado": 70,
+  "buscados_texto_completo": 30,
+  "no_recuperados": 2,
+  "evaluados": 28,
+  "excluidos_motivos": [
+   {
+    "motivo": "Población distinta",
+    "n": 10
+   },
+   {
+    "motivo": "Sin medición de resultado",
+    "n": 13
+   }
+  ],
+  "incluidos": 5
+ }
+}

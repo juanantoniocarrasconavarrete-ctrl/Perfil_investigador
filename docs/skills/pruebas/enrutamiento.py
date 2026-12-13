@@ -54,6 +54,8 @@ T=[
 ("Necesito un caso de estudio multiactor con causalidad verificada y rúbrica de 100 puntos al 70%",'disenador-de-casos-ft',[]),
 ("Planifica una revisión sistemática con protocolo, criterios de inclusión y exclusión y flujo de selección de estudios",'sintesis-de-evidencia',[]),
 ("Registra el riesgo de sesgo de cada estudio incluido y sintetiza la certeza de la evidencia",'sintesis-de-evidencia',[]),
+("Mapea mi manuscrito de revisión sistemática a la lista de verificación PRISMA 2020 y arma el diagrama de flujo",'asistente-prisma',[]),
+("Revisa que mi reporte de revisión sistemática cumpla todos los ítems PRISMA",'asistente-prisma',[]),
 ("Revisa que todas las citas del texto tengan su referencia y que no haya referencias duplicadas ni DOI mal escritos",'verificador-de-referencias',[]),
 ("Antes de entregar mi artículo, comprueba la consistencia entre citas y lista de referencias",'verificador-de-referencias',[]),
 ("Audita este borrador contra la rúbrica y lista las brechas con severidad",'tito',[]),
