@@ -63,6 +63,11 @@ def main():
         if b.get('severidad') == 'CRITICA' and c.get('nivel_asignado') is not None and float(c['nivel_asignado']) > 30:
             err.append(f'{i}: CRITICA exige nivel asignado <= 30 % en {b.get("criterio")} (tiene {c["nivel_asignado"]} %); usar MODERADA')
         if not isinstance(b.get('dato_autor'), bool): err.append(f'{i}: dato_autor debe ser true/false')
+    for s_ in h.get('intocables', []):
+        cc = next((x for x in crit if x.get('id') == s_.get('criterio')), None)
+        if cc is None: err.append(f"{s_.get('id')}: criterio inexistente {s_.get('criterio')}")
+        elif cc.get('nivel_asignado') is not None and float(cc['nivel_asignado']) < 100:
+            err.append(f"{s_.get('id')}: intocable exige nivel 100 % en {s_.get('criterio')} (tiene {cc['nivel_asignado']} %)")
     if a.v1:
         v1 = open(a.v1, encoding='utf8').read()
         for s_ in h.get('intocables', []):

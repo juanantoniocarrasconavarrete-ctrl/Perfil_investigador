@@ -171,3 +171,6 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 
 - [HECHO] `analizar.py` detectaba 9 pares donde la skill de origen deriva a otra y la destino no la menciona. Se agregó a cada "Interacciones con otras skills" una línea de reciprocidad: revisor-academico-maestro (2), investigador-pro, colaboratito, tito (2), estilo-redaccion, evaluador-academico-metodologico-pro, detector-de-brechas, crea-prompt, analisis-critico (2).
 - [HECHO] Verificación: reciprocidad "ninguna"; estática T1–T5 sin fallos; enrutamiento 42/42.
+
+## 13. Segundo tipo de documento (TITO→TEO)
+- Ver `docs/skills/pruebas/PRUEBA-SEGUNDO-DOCUMENTO.md`. Cambios: `validar_handoff.py` valida intocables (nivel 100 %); TEO reglas 3, 7 y contrato de TINA alineados.
