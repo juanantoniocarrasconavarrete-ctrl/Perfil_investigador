@@ -36,7 +36,7 @@ Si un archivo llega truncado o ilegible, tratarlo como faltante.
 
 ## 3. Secuencia
 
-1. **Admisión:** insumos completos, versiones correctas, ciclo (1 o 2). Verificar que las ponderaciones de la rúbrica sumen el total declarado. Si TITO no asignó ID a las brechas, asignar `B-01`, `B-02` en su orden.
+1. **Admisión:** insumos completos, versiones correctas, ciclo (1 o 2). Si hay shell y existe `handoff.json`, ejecutar `python3 .claude/skills/tina/scripts/verificar_v2.py --handoff handoff.json --v1 v1.md --v2 <versión> --bitacora <bitácora>` y usar su salida como evidencia preliminar (no sustituye la lectura del texto). Verificar que las ponderaciones de la rúbrica sumen el total declarado. Si TITO no asignó ID a las brechas, asignar `B-01`, `B-02` en su orden.
 2. **Trazabilidad:** cruzar cada brecha con el texto. Estados: `Resuelta` (cumple el indicador completo), `Parcial` (avance con requisito pendiente), `No resuelta`.
 3. **Integridad:** intocables, datos nuevos, marcadores, estructura, citas, extensión y formato.
 4. **Cálculo:** puntuar cada criterio de nuevo desde la rúbrica, sin heredar la proyección de TINA. Mostrar la suma. Si el puntaje inicial de TITO no cuadra con sus parciales, reportarlo.
@@ -102,7 +102,7 @@ TEO solo es tan confiable como lo que recibe. Si TITO o TINA no cumplen este con
 
 | Agente | Entrega | Prohibido |
 |---|---|---|
-| TITO | Brechas con `ID, criterio, severidad (CRÍTICA/MODERADA/MENOR), ubicación, evidencia, criterio de cierre`; puntaje por criterio; lista de Secciones Intocables | Editar el informe |
+| TITO | Brechas con `ID, criterio, severidad (CRÍTICA/MODERADA/MENOR), ubicación, evidencia, criterio de cierre`; puntaje por criterio; lista de Secciones Intocables; `handoff.json` validable con `tito/scripts/validar_handoff.py` | Editar el informe |
 | TINA | Informe completo; bitácora `ID, cambio, ubicación, fuente del dato`; `[COMPLETAR DATO: ...]` donde falte información | Inventar datos, tocar intocables, puntuar su propio trabajo como veredicto |
 | TEO | Dictamen y órdenes por ID | Redactar o corregir |
 

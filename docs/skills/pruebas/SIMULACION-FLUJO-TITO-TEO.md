@@ -84,3 +84,15 @@ Resultado esperado y obtenido en simulación: **`RECHAZADO - REQUIERE CICLO 2`**
 2. [BRECHA] La puntuación de TEO sobre C2 y C4 es subjetiva sin una rúbrica con descriptores por nivel; exigirlos en I1 reduciría la variación entre ejecuciones.
 3. [BRECHA] Falta una prueba con ejecución en conversaciones separadas y con un modelo distinto como TEO.
 4. [HIPÓTESIS] Un cuarto caso con rúbrica contradictoria probaría la rama «BLOQUEADO por rúbrica».
+
+## Anexo · Automatización operativa de TITO y TINA
+
+Se agregaron `tito/scripts/validar_handoff.py` y `tina/scripts/verificar_v2.py`, probados con los archivos de `caso-microproyecto/`:
+
+| Prueba | Resultado |
+|:---|:---|
+| `handoff.json` del caso contra v1 | OK: 59/100, 4 brechas (2 críticas), 1 intocable localizado |
+| `v2.md` correcta + bitácora | OK, 3 marcadores pendientes listados como AVISO |
+| `v2_mutada.md` (cifra y entidad inventadas, intocable alterado, B-04 sin tratar, frase al evaluador) | 5 fallos detectados |
+
+[BRECHA] Heurística léxica: no detecta una afirmación falsa redactada sin cifras ni entidades con nombre. TEO sigue obligado a leer el texto. Cada script se ejecuta con `python3 -I`.
