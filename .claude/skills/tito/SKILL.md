@@ -14,7 +14,8 @@ Primer eslabón de `v1 → TITO → [TATA] → TINA → TEO`. Detecta y mide; no
 3. Si la rúbrica ya trae niveles con su % de logro, usarlos tal cual. Solo si no tiene descriptores por nivel, derivarlos con `references/rubrica-base.md` y declararlo en `supuestos`.
    - Rúbrica con partes (p. ej. Informe y Presentación): auditar solo la parte que corresponde al documento, normalizar sus ponderaciones internas a 100 y declarar el resto fuera de alcance.
    - Si el texto de la rúbrica viene con columnas mezcladas (típico de PDF), reconstruir por indicador, declarar la reconstrucción parcial en `supuestos` y no inventar descriptores.
-   - Si no declara mínimo, usar 70 % como supuesto.
+   - Si no declara mínimo, `minimo` queda en `null`: no inferir umbral ni emitir aprobado/reprobado por puntaje; se informa solo el puntaje por nivel. El 70 % DUOC solo aplica si la rúbrica o el usuario lo indican.
+   - **Sin supuestos:** todo dato que no conste en rúbrica, informe o instrucciones se declara `[BRECHA]`, nunca se completa por inferencia.
 4. Verificar que las ponderaciones sumen el total; si no, hallazgo y usar el total declarado.
 
 ## Regla de oro: solo contra la rúbrica explícita

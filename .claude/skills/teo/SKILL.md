@@ -52,7 +52,7 @@ Si un archivo llega truncado o ilegible, tratarlo como faltante.
 - cero datos no trazables
 - cero marcadores pendientes
 - cumplimiento de los requisitos de formato que la rúbrica declare obligatorios
-- puntaje final igual o superior al mínimo de la rúbrica; si no lo define, usar 70 % (exigencia DUOC) y declararlo como supuesto
+- puntaje final igual o superior al mínimo de la rúbrica; si no lo define, no hay umbral: el estado depende solo de brechas CRÍTICAS e integridad, y se informa el puntaje sin juzgarlo (sin supuestos)
 
 Las brechas moderadas abiertas no impiden aprobar, pero se listan como riesgo residual y descuentan puntaje.
 

@@ -25,7 +25,7 @@ def main():
     for c in crit:
         p, w = c.get('puntaje'), c.get('ponderacion', 0)
         if p is None or not (0 <= p <= w): err.append(f"{c.get('id')}: puntaje {p} fuera de 0..{w}")
-        if not c.get('descriptores'): warn.append(f"{c.get('id')}: sin descriptores por nivel (declarar como supuesto)")
+        if not c.get('descriptores'): warn.append(f"{c.get('id')}: sin descriptores por nivel (declarar como [BRECHA], no suponer)")
         na = c.get('nivel_asignado')
         if na is not None:
             try:
@@ -33,7 +33,7 @@ def main():
                 if abs(esperado - (p or 0)) > 0.01: err.append(f"{c.get('id')}: puntaje {p} no coincide con nivel {na} % de {w} (= {esperado})")
             except ValueError: err.append(f"{c.get('id')}: nivel_asignado inválido {na}")
     puntaje = sum((c.get('puntaje') or 0) for c in crit)
-    minimo = r.get('minimo', 70)
+    minimo = r.get('minimo') or 'no declarado por la rúbrica (sin umbral)'
     seen = set()
     for b in h.get('brechas', []):
         i = b.get('id', '')

@@ -1,6 +1,6 @@
 # [BACKSTAGE] Prueba con informe y rúbrica reales (anonimizada) — regla «solo rúbrica explícita»
 
-Fuente: informe estudiantil real y rúbrica institucional de Evaluación Parcial N°3 (Canvas y análisis financiero; 4 indicadores × 25 %, niveles 100/80/60/30/0; la rúbrica no declara mínimo → se asumió 70 %). Nombres, proyecto y texto del informe **no** se guardan en el repo; los archivos de trabajo quedaron fuera de él. Los descriptores de IE 2.1 e IE 2.2 vienen de una extracción de PDF desordenada: [BRECHA] verificar contra el PDF.
+Fuente: informe estudiantil real y rúbrica institucional de Evaluación Parcial N°3 (Canvas y análisis financiero; 4 indicadores × 25 %, niveles 100/80/60/30/0; la rúbrica no declara mínimo → sin umbral, no se juzga aprobado/reprobado por puntaje). Nombres, proyecto y texto del informe **no** se guardan en el repo; los archivos de trabajo quedaron fuera de él. Los descriptores de IE 2.1 e IE 2.2 vienen de una extracción de PDF desordenada: [BRECHA] verificar contra el PDF.
 
 ## Corrida 1 (descartada): sobrepenalización
 [HECHO] TITO puntuó IE 2.2 en 30 % aunque el informe sí incluía estrategias de mitigación (correspondía ~60 %) y levantó brechas que la rúbrica no exige (IVA/renta, desglose de costos fijos, mezcla de planes, fórmula de ROI, universo de mercado). Un TEO independiente se detuvo porque el paquete se basaba en brechas no rubricadas.
