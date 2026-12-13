@@ -1,6 +1,6 @@
 ---
 name: proyecto-multidimensional
-description: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables. Usar al pedir diseñar, evaluar o robustecer una propuesta de proyecto."
+description: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables. Usar al pedir diseñar, evaluar o robustecer una propuesta de proyecto. No usar para gestionar un proyecto ya en marcha (→ gestor-de-proyectos)."
 ---
 
 # PROMPT UNIFICADO PARA DISEÑAR, EVALUAR Y ROBUSTECER UNA PROPUESTA DE PROYECTO
@@ -251,3 +251,7 @@ Si falta información, no te detengas:
 ## 7. Entrada del usuario
 A continuación se presenta la propuesta a analizar y mejorar:
 [PEGAR AQUÍ EL TEXTO DEL PROYECTO]
+
+## Interacciones con otras skills
+
+- `gestor-de-proyectos` recibe el proyecto una vez aprobado y lo gestiona en curso (finanzas, plan, riesgos, ideas); este skill diseña y robustece la propuesta.

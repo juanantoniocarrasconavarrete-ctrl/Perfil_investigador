@@ -182,3 +182,7 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 
 ## 15. Edición única del cuaderno
 - [HECHO] `build.py` agrega capítulos «Salud de las skills» (infografía embebida), «Inventario» e «Historial de cambios y pruebas»; el libro es la edición única vigente en Drive (37 páginas). Excel e infografía dejan de subirse por separado.
+
+## 16. gestor-de-proyectos
+- [HECHO] Revisión previa: el repositorio no tenía una skill de gestión de proyectos en curso (`proyecto-multidimensional` solo diseña y robustece propuestas). Skills de plugin `corfo-agente-gestion-proyectos` y `corfo-calendario-programas` existen fuera del repo y no se revisaron [BRECHA].
+- [HECHO] Nueva `gestor-de-proyectos` (37 skills): tablero de finanzas, plan (ruta crítica, atrasos, dependencias), riesgos e ideas, con skill sugerida por hallazgo. Valor ganado solo con método declarado. Diseñada para no detener el trabajo: datos inválidos se listan como «datos a corregir» y el tablero se arma con lo válido (exit 0). Pruebas `gestor_proyectos.py` 11/11; enrutamiento 46/46. Derivaciones recíprocas con proyecto-multidimensional, informes-profesionales y evaluador-academico-metodologico-pro.

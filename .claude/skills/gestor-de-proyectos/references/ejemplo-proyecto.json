@@ -1,0 +1,15 @@
+{"nombre":"Microproyecto de eficiencia energética en bodega (ejemplo sintético)","fecha_corte":"2026-04-15",
+ "presupuesto":{"moneda":"CLP","total":150000,"metodo_valor_planificado":"lineal","partidas":[
+  {"id":"P1","nombre":"Sensores de presencia","presupuestado":90000,"gastado":95000},
+  {"id":"P2","nombre":"Instalación","presupuestado":40000,"gastado":20000},
+  {"id":"P3","nombre":"Medición y reporte","presupuestado":20000,"gastado":0}]},
+ "tareas":[
+  {"id":"T1","nombre":"Línea base de consumo","inicio":"2026-03-01","fin":"2026-03-14","avance_pct":100,"responsable":"Jefe de bodega","costo_planificado":20000},
+  {"id":"T2","nombre":"Instalar sensores","inicio":"2026-03-10","fin":"2026-04-05","avance_pct":60,"responsable":"Mantención","depende_de":["T1"],"costo_planificado":110000},
+  {"id":"T3","nombre":"Medir y reportar","inicio":"2026-04-06","fin":"2026-05-10","avance_pct":0,"responsable":"Docente","depende_de":["T2"],"costo_planificado":20000}],
+ "riesgos":[
+  {"id":"R1","descripcion":"Sensores incompatibles con luminarias","probabilidad":3,"impacto":4,"respuesta":"Prueba piloto en un pasillo","responsable":"Mantención"},
+  {"id":"R2","descripcion":"Turnos impiden la instalación","probabilidad":4,"impacto":3}],
+ "ideas":[
+  {"id":"I1","idea":"Agregar horarios automáticos","estado":"aprobada"},
+  {"id":"I2","idea":"Comparar con una segunda bodega","estado":"evaluando"}]}

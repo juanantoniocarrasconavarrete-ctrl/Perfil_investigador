@@ -24,6 +24,8 @@ E=[
  (lambda o:'\n'.join(o.split('\n')[:6]+['…']+o.split('\n')[-1:]))(run(R+'asistente-prisma/scripts/verificar_prisma.py',R+'asistente-prisma/references/ejemplo-prisma.json'))),
 ('verificador-de-referencias','Cruza citas y referencias, duplicados, años y DOI','python3 verificar_refs.py texto.md',
  head(run(R+'verificador-de-referencias/scripts/verificar_refs.py',R+'verificador-de-referencias/references/ejemplo-texto.md'))),
+('gestor-de-proyectos','Arma el tablero de un proyecto en curso (finanzas, plan, riesgos, ideas) y sugiere la skill para cada hallazgo; no detiene el trabajo','python3 tablero_proyecto.py proyecto.json',
+ head(run(R+'gestor-de-proyectos/scripts/tablero_proyecto.py',R+'gestor-de-proyectos/references/ejemplo-proyecto.json'),30)),
 ('tito','Valida el traspaso de TITO: cada brecha cita un descriptor literal de la rúbrica','python3 validar_handoff.py handoff.json --v1 v1.md',
  head(run(R+'tito/scripts/validar_handoff.py',P+'caso-manejo-cargas/handoff.json','--v1',P+'caso-manejo-cargas/v1.md','--rubrica',P+'caso-manejo-cargas/rubrica.md'))),
 ('taller-de-skills','Audita todas las skills: estructura, solapes, claridad pedagógica','python3 analizar.py',

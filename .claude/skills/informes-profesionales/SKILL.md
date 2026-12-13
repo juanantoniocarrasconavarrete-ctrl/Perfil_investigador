@@ -118,3 +118,4 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 ## Interacciones con otras skills
 - Al cerrar un informe con referencias, comprobar su coherencia con `verificador-de-referencias`.
+- `gestor-de-proyectos` deriva aquí los pedidos de tipo «redactar el informe o documento del proyecto»; este skill cubre ese caso, no `gestor-de-proyectos`.
