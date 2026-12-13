@@ -1,4 +1,6 @@
-import glob,re,html,json
+import glob,re,html,json,sys
+sys.path.insert(0,'/home/user/Perfil_investigador/docs/skills/libro')
+import visuales as V
 R='/home/user/Perfil_investigador/.claude/skills/'
 def info(n):
     s=open(R+n+'/SKILL.md',encoding='utf8').read()
@@ -65,7 +67,7 @@ def card(n,c,bg):
     return f'''<div class="card" style="border-color:{c}"><div class="ch" style="background:{c}">/{n}</div>
 <p class="fn">{html.escape(i["base"])}</p>
 <div class="cols"><div><h4 style="color:{c}">🛠 Forma de trabajo</h4><ul>{h}</ul></div>
-<div><h4 style="color:{c}">⚙ Forma de operar</h4><p>{html.escape(i["usar"]) or "Sin criterio «Usar para» declarado: se activa por la función descrita arriba."}</p>{nu}{xx}</div></div>{ej}{ent}{dif}</div>'''
+<div><h4 style="color:{c}">⚙ Forma de operar</h4><p>{html.escape(i["usar"]) or "Sin criterio «Usar para» declarado: se activa por la función descrita arriba."}</p>{nu}{xx}</div></div>{V.pasos(i['heads'],EX.get(n),(en[0] if en else ''),c)}{ej}{ent}{dif}</div>'''
 def comp(sk,c):
     rows=''
     for n in sk:
@@ -133,5 +135,5 @@ page=f'''<!doctype html><html lang="es"><meta charset="utf-8"><style>{css}</styl
 <div style="font-size:14pt;letter-spacing:4px">EDICIÓN ÚNICA · LIBRO DE LECTURA</div><h1>Mis Skills:<br>cómo trabajan<br>y cómo operan</h1><p>Cuaderno de skills: qué son, para qué sirven, cómo se aplican y en qué se diferencian. Las 36 skills del repositorio, organizada por capítulos, con su forma de trabajo y su forma de operar.</p></div>
 <div class="page"><h1 class="t">Contenido</h1><ul class="toc" style="padding:0">{toc}</ul><h1 class="t" style="margin-top:14mm">Reglas comunes</h1><ul class="rules">{''.join(f'<li>{r}</li>' for r in rules)}</ul>
 <p style="font-size:9.5pt;color:#555;margin-top:10mm">Fuente: descripciones y encabezados de cada SKILL.md (repo). «Forma de trabajo» lista la secuencia declarada en la skill; «Forma de operar» indica cuándo se usa, cuándo no y cómo se deriva. Las 6 skills restantes de la cuenta (corfo-agente-gestion-proyectos, corfo-calendario-programas, notebooklm, animation-studio, generador-vr-gamificado, analizador-casos-diabetes-adolescentes) no están en el repo y no se describen aquí.</p></div>
-{mapa}{body}{guia}{ejemplos}{salud}</body></html>'''
+{V.paginas(caps)}{mapa}{body}{guia}{ejemplos}{salud}</body></html>'''
 open('/tmp/libro.html','w',encoding='utf8').write(page)

@@ -193,3 +193,7 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 - `asistente-cientifico`: ficha de divulgación con gancho narrativo de misión (la película solo inspira el estilo; sin guion ni citas), ficción marcada y sin cifras, afirmaciones y datos del gráfico con fuente, fuentes nunca de memoria; exporta tarjeta HTML. No bloquea.
 - Pruebas `vinculacion_cientifico.py` 18/18; enrutamiento 50/50 (39 skills); estática y taller sin incumplimientos.
 - [BRECHA] La tarjeta HTML de `asistente-cientifico` no fue revisada visualmente; la normativa del ejemplo de seguridad está marcada como no verificada.
+
+## 18. Cuaderno con imágenes pedagógicas y flujos
+- [HECHO] `docs/skills/libro/visuales.py` agrega: anatomía de una ficha, ecosistema de las 39 skills, árbol de decisión «¿qué skill uso?», flujo de calidad TITO→TEO con artefactos y ciclo 2, flujo de investigación con artefactos, flujos de docencia/vinculación y de proyecto en curso; y en cada ficha una tira «pedido → pasos → entrega». Libro de 54 páginas.
+- [BRECHA] Revisado en imagen: las 6 páginas nuevas y 2 fichas del capítulo 1; el resto de las fichas con tira no se revisó una por una.
