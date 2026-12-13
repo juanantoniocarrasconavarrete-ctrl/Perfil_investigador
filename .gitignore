@@ -1,0 +1,6 @@
+
+# Segundo cerebro: el material fuente no se versiona; config local de Obsidian
+entradas/*
+!entradas/.gitkeep
+cerebro/.obsidian/workspace*.json
+cerebro/.obsidian/cache
