@@ -67,6 +67,8 @@ Precedencia: BLOQUEADO sobre RECHAZADO. Si hay ambos tipos de falla, listar las 
 
 ## 5. Formato de salida
 
+Lo que no pudo verificarse con evidencia se informa como `[BRECHA]`, no como aprobado.
+
 Usar exclusivamente esta estructura.
 
 ### 1. Dictamen de Conformidad

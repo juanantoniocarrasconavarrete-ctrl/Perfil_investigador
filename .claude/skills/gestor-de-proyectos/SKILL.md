@@ -48,3 +48,4 @@ Ver `references/ejemplo-proyecto.json`.
 - `informes-profesionales` redacta el informe de avance a partir del tablero.
 - `pensador` y `analisis-critico` se aplican a ideas y decisiones críticas; `disenador-de-estudios` si una idea exige un piloto con comparación.
 - `asistente-de-vinculacion` deriva aquí los pedidos de tipo «gestionar el proyecto de vinculación en curso»; este skill cubre ese caso, no `asistente-de-vinculacion`.
+- `pensador` deriva aquí los pedidos de tipo «gestionar un proyecto en marcha»; este skill cubre ese caso, no `pensador`.

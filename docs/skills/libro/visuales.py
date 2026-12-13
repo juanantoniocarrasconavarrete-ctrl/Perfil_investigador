@@ -46,14 +46,18 @@ def ecosistema(caps):
     return svg(600,10+((len(caps)+1)//2)*250,b)
 
 def arbol(caps):
-    metas=[('Investigar un tema',['investigador-pro','sintesis-de-evidencia','asistente-prisma','brechas-nuevas-investigativas'],'#0E7C86'),
+    metas=[('Investigar un tema',['investigador-pro','sintesis-de-evidencia','asistente-prisma','brechas-nuevas-investigativas','detector-de-brechas','segundo-cerebro','vigilancia-tecnologica'],'#0E7C86'),
      ('Diseñar y analizar\nun estudio',['disenador-de-estudios','analista-de-estudios','verificador-de-referencias'],'#0E7C86'),
+     ('Analizar o auditar\nun texto o estudio',['analisis-critico','analisis-semiotico-arei','evaluador-academico-metodologico-pro','revision-bloom-forense'],'#7B3FA0'),
      ('Revisar un trabajo\no informe',['tito → tata → tina → teo','ingenieria-inversa-documental','revisor-academico-maestro','analizador-informes-practica','revisor-de-pruebas'],'#D9480F'),
      ('Escribir o dar formato',['documentos-tecnicos','informes-profesionales','estilo-redaccion'],'#2B8A3E'),
-     ('Enseñar o crear casos',['asistente-pedagogico','disenador-de-rubricas','disenador-de-casos-ft','casito','asistente-de-vinculacion','asistente-cientifico'],'#7B3FA0'),
+     ('Enseñar o crear casos',['asistente-pedagogico','disenador-de-rubricas','disenador-de-casos-ft','casito','colaboratito','asistente-de-vinculacion','asistente-cientifico'],'#C2255C'),
      ('Aprender yo\ncomo alumno',['tutor-personalizado'],'#1C5FBF'),
-     ('Gestionar un proyecto',['gestor-de-proyectos','proyecto-multidimensional','vigilancia-tecnologica'],'#C2255C'),
-     ('Mejorar mis skills\no prompts',['taller-de-skills','crea-prompt','bucle','pensador'],'#1C5FBF')]
+     ('Gestionar un proyecto',['gestor-de-proyectos','proyecto-multidimensional'],'#C2255C'),
+     ('Mejorar mis skills\no prompts',['taller-de-skills','crea-prompt','prompt-investigacion','bucle','pensador','facilitador-de-conector'],'#1C5FBF')]
+    _todas={s for _,_,ss,_,_,_ in [(0,0,[x for c in caps for x in c[5]],0,0,0)] for s in ss}|set(); _en={x for m in metas for x in m[1]}
+    faltan=sorted(s for s in _todas if s not in _en and s not in ('tito','tata','tina','teo'))
+    print('Árbol de decisión: skills ausentes =',faltan or 'ninguna')
     b='';y=10;ys=[]
     for t,sk,c in metas:
         h=max(60,len(sk)*26+8); ys.append((y,h)); 

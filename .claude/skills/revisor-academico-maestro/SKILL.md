@@ -59,6 +59,10 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 - **solo retroalimentación (sin nota)** → `references/modo-retroalimentacion.md`
 - **plantilla consigna + rúbrica + trabajo** → `references/plantilla-rubrica.md`
 
+## Salida
+
+Informe de revisión con retroalimentación anclada en evidencia citada y, si corresponde, nota 1.0–7.0 con exigencia 70 %; modo solo-retroalimentación sin nota. Lo que consigna o rúbrica no permiten evaluar: `[BRECHA]`.
+
 ## Interacciones con otras skills
 - Si falta la rúbrica y el usuario quiere crearla en lugar de usar la genérica, derivar a `disenador-de-rubricas`.
 - `analisis-critico` deriva aquí los pedidos de tipo «calificar»; este skill cubre ese caso, no `analisis-critico`.

@@ -1,4 +1,4 @@
-"""Audita skills: estructura (T1-T5), solapes (T6) y claridad pedagógica (P1-P6).
+"""Audita skills: estructura (T1-T5), solapes (T6) y claridad pedagógica (P1-P6) y observaciones P7-P9 (presupuesto, contrato de salida, frontera).
 Uso: python3 -I analizar.py [--json salida.json] [skill ...]   (sin argumentos: todas). Código 1 si hay fallos estructurales."""
 import glob,re,os,json,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -39,6 +39,11 @@ for d in sel:
     if not re.search(r'\[BACKSTAGE\]|\[ESTUDIANTIL\]|\[HERRAMIENTA\]|convenciones-comunes|CLAUDE\.md',corp): ped.append((d,'P5','sin encabezado de modo ni referencia a convenciones'))
     nousar=re.search(r'No usar para (.*?)(?:\.\s|\.$|$)',de); usar=re.search(r'Usar (?:para|al|cuando|ante|tras|antes de|sobre|en).*?(?=\. No usar|\.$|$)',de)
     inv.append(dict(skill=d,funcion=primera.strip().rstrip('.'),usar=usar.group(0) if usar else '',no_usar=nousar.group(1) if nousar else '',encabezados=len(re.findall(r'^#{2,3} ',corp,re.M)),palabras=len(de.split()),incumple=sorted({c for dd,c,e in ped[n0:]})))
+    sinfence=re.sub(r'```.*?```','',b,flags=re.S)
+    nh=len(re.findall(r'^#{1,4} ',sinfence,re.M)); nw=len(b.split())
+    if nh>25 or nw>1500: obs.append((d,'P7',f'presupuesto de contexto: {nh} encabezados (tope 25) y {nw} palabras (tope 1500); mover detalle a references/'))
+    if not re.search(r'^#{1,3} .*(Salida|Formato (obligatorio )?de respuesta|Informe final|Entregable)',sinfence,re.M|re.I) or '[BRECHA]' not in corp: obs.append((d,'P8','contrato de salida: falta sección «Salida» o la regla [BRECHA]'))
+    if not re.search(r'No usar para[^.]*\(→',de) and d not in ('analisis-semiotico-arei','facilitador-de-conector','tata'): obs.append((d,'P9','sin «No usar para … (→ skill)» y sin nodo_terminal declarado'))
     if len(de.split())>90: obs.append((d,'P6',f'descripción de {len(de.split())} palabras (>90)'))
 recip=[]
 for d in sel:

@@ -138,5 +138,9 @@ Próximos 3 pasos prioritarios (propietario + deadline)
 ✗ Jerga innecesaria
 ✗ Afirmaciones categóricas donde hay incertidumbre
 
+## Salida
+
+Expediente de 7 secciones (resumen ejecutivo, SOTA, matriz comparativa, matriz de gaps, viabilidad 3D, hoja de ruta, síntesis). Dato sin fuente verificable: `[BRECHA]`.
+
 ## Interacciones con otras skills
 - `investigador-pro` deriva aquí los pedidos de tipo «brechas tecnológicas/comerciales»; este skill cubre ese caso, no `investigador-pro`.

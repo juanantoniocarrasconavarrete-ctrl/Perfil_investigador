@@ -1,6 +1,6 @@
 ---
 name: segundo-cerebro
-description: Procesa los archivos nuevos de /entradas/ (transcripciones, artículos, documentos) y genera notas de resumen enlazadas en /cerebro/resumenes/, actualizando /cerebro/INDEX.md. Úsala cuando el usuario pida procesar entradas, ingerir documentos al segundo cerebro, resumir material pendiente o actualizar el índice de conocimiento.
+description: Procesa los archivos nuevos de /entradas/ (transcripciones, artículos, documentos) y genera notas de resumen enlazadas en /cerebro/resumenes/, actualizando /cerebro/INDEX.md. Úsala cuando el usuario pida procesar entradas, ingerir documentos al segundo cerebro, resumir material pendiente o actualizar el índice de conocimiento. No usar para investigar un tema nuevo (→ investigador-pro).
 ---
 
 # Segundo cerebro: ingesta de conocimiento

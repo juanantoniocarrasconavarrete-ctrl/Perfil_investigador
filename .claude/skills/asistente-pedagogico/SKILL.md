@@ -21,6 +21,10 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 - **GEM de desarrollo de habilidades** → `references/modo-apoyador-pedagogico.md`
 - **asistente permanente de autoaprendizaje** → `references/modo-desarrollador-de-contenidos.md`
 
+## Salida
+
+El material pedido (plan, actividad, material o habilidad) en el modo declarado. Lo que el usuario no informó (nivel, tiempo, recursos, evaluación) se marca `[BRECHA]` en vez de suponerse.
+
 ## Interacciones con otras skills
 - Rúbricas analíticas por nivel: `disenador-de-rubricas`. Casos con quiebre cognitivo, 3 actos y 3 pistas: `disenador-de-casos-ft`.
 - `tutor-personalizado` deriva aquí los pedidos de tipo «crear material para otros estudiantes»; este skill cubre ese caso, no `tutor-personalizado`.

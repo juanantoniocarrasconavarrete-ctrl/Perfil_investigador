@@ -86,6 +86,10 @@ Cada flecha requiere cita textual que justifique la transformación.
 3. Lenguaje: "**sugiere**", "**indica**" (no "prueba").
 4. Diferenciar: lo que el texto *dice* ≠ lo que el texto *estructura*.
 
+## Salida
+
+Síntesis AREI con los cuatro pasos (actantes, recorridos, enunciación, isotopías) y la síntesis final. Cada juicio cita el fragmento literal que lo respalda; lo que el texto no permite concluir se marca `[BRECHA]`.
+
 ## Interacciones con otras skills
 
 - `ingenieria-inversa-documental` deriva aquí los pedidos de tipo «auditar supuestos y falacias de un discurso»; este skill cubre ese caso, no `ingenieria-inversa-documental`.

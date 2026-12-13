@@ -139,5 +139,10 @@ La instrucción completa, lista para copiar y pegar. SIN truncar.
 FIN DE LA INSTRUCCIÓN MPA-X 2.0 (DUOC UC SPECIAL EDITION)
 ================================================================================
 
+## Salida
+
+Bloque de entrega de la Fase 5: el prompt estructurado listo para usar y su validación de 6 pasos. Campo de entrada faltante: `[BRECHA]`, no se inventa.
+
 ## Interacciones con otras skills
 - `prompt-investigacion` deriva aquí los pedidos de tipo «prompts generales»; este skill cubre ese caso, no `prompt-investigacion`.
+- `pensador` deriva aquí los pedidos de tipo «diseñar un prompt»; este skill cubre ese caso, no `pensador`.

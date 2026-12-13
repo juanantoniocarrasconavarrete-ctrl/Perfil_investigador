@@ -13,3 +13,8 @@ Ejecuta esta skill siguiendo `references/cuerpo.md`. Léelo completo antes de re
 Reglas de operación:
 - Hereda el encabezado de modo ([BACKSTAGE], [ESTUDIANTIL] o [HERRAMIENTA]) y la regla zero-filler del contexto del usuario; el formato de `cuerpo.md` aplica solo al entregable.
 - Si el pedido cae fuera del alcance de la descripción, indícalo y deriva a la skill correcta.
+
+## Salida
+
+El prompt de investigación con validación documental y mitigación de alucinaciones (no el informe). Fuente o criterio no definido: `[BRECHA]`.
+

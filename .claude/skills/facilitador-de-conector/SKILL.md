@@ -13,3 +13,8 @@ Ejecuta esta skill siguiendo `references/cuerpo.md`. Léelo completo antes de re
 Reglas de operación:
 - Hereda el encabezado de modo ([BACKSTAGE], [ESTUDIANTIL] o [HERRAMIENTA]) y la regla zero-filler del contexto del usuario; el formato de `cuerpo.md` aplica solo al entregable.
 - Si el pedido cae fuera del alcance de la descripción, indícalo y deriva a la skill correcta.
+
+## Salida
+
+Configuración del conector MCP, interfaz HTML o guía CLI según el pedido. Endpoint, credencial o permiso no informado: `[BRECHA]`; nunca se inventan ni se pegan secretos.
+

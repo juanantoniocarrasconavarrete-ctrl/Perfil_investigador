@@ -108,3 +108,8 @@ CAMBIOS CLAVE APLICADOS: [2-3 viñetas]
 PUNTOS DÉBILES O RIESGOS: [supuestos o limitaciones]
 FORMATOS DISPONIBLES: [Markdown / Texto plano / Word / HTML / PDF]
 PRÓXIMO PASO SUGERIDO: [2 preguntas directas]
+
+## Salida
+
+Prompt optimizado y ficha técnica de cierre (diagnóstico, cambios, simulación). Lo que no se pudo probar se declara `[BRECHA]`; no se afirma mejora sin la simulación.
+

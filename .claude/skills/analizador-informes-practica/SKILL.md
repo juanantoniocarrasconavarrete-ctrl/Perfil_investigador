@@ -14,6 +14,10 @@ Reglas de operación:
 - Hereda el encabezado de modo ([BACKSTAGE], [ESTUDIANTIL] o [HERRAMIENTA]) y la regla zero-filler del contexto del usuario; el formato de `cuerpo.md` aplica solo al entregable.
 - Si el pedido cae fuera del alcance de la descripción, indícalo y deriva a la skill correcta.
 
+## Salida
+
+Informe sobre el informe de práctica: estructura, coherencia, evidencia y mejoras, cada hallazgo con el pasaje que lo respalda. Datos que el informe no entrega, `[BRECHA]`; sin nota salvo que se pida (→ revisor-academico-maestro).
+
 ## Interacciones con otras skills
 
 - `asistente-de-vinculacion` deriva aquí los pedidos de tipo «revisar el informe de práctica de un estudiante»; este skill cubre ese caso, no `asistente-de-vinculacion`.

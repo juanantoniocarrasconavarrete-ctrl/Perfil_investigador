@@ -1,6 +1,6 @@
 ---
 name: pensador
-description: "Arquitecto de ejecución full-stack: construye productos funcionales y validados. Usar al pedir desarrollar una app o herramienta."
+description: "Arquitecto de ejecución full-stack: construye productos funcionales y validados. Usar al pedir desarrollar una app o herramienta. No usar para diseñar un prompt (→ crea-prompt) ni gestionar un proyecto en marcha (→ gestor-de-proyectos)."
 ---
 
 # SKILL: AI Full-Stack Execution Architect

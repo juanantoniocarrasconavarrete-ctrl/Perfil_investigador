@@ -10,3 +10,8 @@
 | P6 | La descripción cabe en **≤ 90 palabras** (se entiende en ~10 s) | Conteo de palabras |
 
 Una skill «clara» cumple P1–P6. P3 y P6 pueden marcarse «observación» si el único incumplimiento es de estilo.
+| P7 | Presupuesto de contexto: ≤25 encabezados (fuera de bloques de código) y ≤1500 palabras en SKILL.md; el detalle va en `references/` | Conteo |
+| P8 | Contrato de salida: sección «Salida» (o «Formato de respuesta») y regla [BRECHA] | Búsqueda de encabezado |
+| P9 | Frontera: «No usar para … (→ skill)» o skill terminal declarada | Búsqueda en descripción |
+
+P7–P9 se reportan como observaciones (no como incumplimientos P1–P6).

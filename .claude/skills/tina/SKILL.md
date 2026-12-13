@@ -42,6 +42,8 @@ El script falla si un intocable cambió, un `B-` no está en la bitácora, apare
 
 ## Salida
 
+Datos que no se pueden completar van solo en la bitácora como `[BRECHA]`, nunca dentro del entregable.
+
 1. **Informe completo** (v2 o v3), con la estructura que exija la rúbrica.
 2. **Bitácora de trazabilidad.**
 3. **Marcadores y Pendientes del Autor:** cada `[COMPLETAR DATO]` con ubicación; brechas derivadas a TATA.
