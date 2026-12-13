@@ -179,3 +179,6 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 - [HECHO] Nueva skill `asistente-prisma` (36 skills): `verificar_prisma.py` controla 27 ítems PRISMA 2020 (42 filas con subítems), registro, flujo reconciliado, exporta lista `.md` y diagrama `.svg`. Pruebas `docs/skills/pruebas/prisma.py` 12/12. Derivaciones recíprocas con sintesis-de-evidencia, disenador-de-estudios, analista-de-estudios y verificador-de-referencias; enrutamiento 44/44.
 - [BRECHA] Los nombres de ítem son paráfrasis de PRISMA 2020 (Page et al., 2021, BMJ 372:n71), sin cotejar contra el texto oficial.
 - [HECHO] `docs/skills/libro/ejemplos.py` ejecuta 9 skills con script sobre ejemplos sintéticos y el libro (capítulo final) muestra la salida real.
+
+## 15. Edición única del cuaderno
+- [HECHO] `build.py` agrega capítulos «Salud de las skills» (infografía embebida), «Inventario» e «Historial de cambios y pruebas»; el libro es la edición única vigente en Drive (37 páginas). Excel e infografía dejan de subirse por separado.
