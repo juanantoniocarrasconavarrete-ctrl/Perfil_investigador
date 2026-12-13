@@ -186,3 +186,10 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 ## 16. gestor-de-proyectos
 - [HECHO] Revisión previa: el repositorio no tenía una skill de gestión de proyectos en curso (`proyecto-multidimensional` solo diseña y robustece propuestas). Skills de plugin `corfo-agente-gestion-proyectos` y `corfo-calendario-programas` existen fuera del repo y no se revisaron [BRECHA].
 - [HECHO] Nueva `gestor-de-proyectos` (37 skills): tablero de finanzas, plan (ruta crítica, atrasos, dependencias), riesgos e ideas, con skill sugerida por hallazgo. Valor ganado solo con método declarado. Diseñada para no detener el trabajo: datos inválidos se listan como «datos a corregir» y el tablero se arma con lo válido (exit 0). Pruebas `gestor_proyectos.py` 11/11; enrutamiento 46/46. Derivaciones recíprocas con proyecto-multidimensional, informes-profesionales y evaluador-academico-metodologico-pro.
+
+## 17. asistente-de-vinculacion y asistente-cientifico
+- [HECHO] Revisión previa: sin incompatibilidades ni skill equivalente en el repo (casito, disenador-de-casos-ft, colaboratito, analizador-informes-practica, vigilancia-tecnologica cubren otros alcances). Se crearon dos skills nuevas y se cerró la reciprocidad con 7 skills existentes.
+- `asistente-de-vinculacion`: levanta la realidad de trabajo de una especialidad solo con evidencia fechada (oferta, entrevista, visita, documento, experiencia docente), deriva competencias y valida casos prácticos con contraparte, tiempo, presupuesto declarados y seguridad si hay riesgo físico. No bloquea: excluye lo inválido y lo lista.
+- `asistente-cientifico`: ficha de divulgación con gancho narrativo de misión (la película solo inspira el estilo; sin guion ni citas), ficción marcada y sin cifras, afirmaciones y datos del gráfico con fuente, fuentes nunca de memoria; exporta tarjeta HTML. No bloquea.
+- Pruebas `vinculacion_cientifico.py` 18/18; enrutamiento 50/50 (39 skills); estática y taller sin incumplimientos.
+- [BRECHA] La tarjeta HTML de `asistente-cientifico` no fue revisada visualmente; la normativa del ejemplo de seguridad está marcada como no verificada.

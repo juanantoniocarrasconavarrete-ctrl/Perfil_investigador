@@ -47,3 +47,4 @@ Ver `references/ejemplo-proyecto.json`.
 - `corfo-agente-gestion-proyectos` y `corfo-calendario-programas` existen como skills de plugin (no están en este repositorio y no se revisaron aquí); si el proyecto es CORFO, consultarlas para sus reglas propias.
 - `informes-profesionales` redacta el informe de avance a partir del tablero.
 - `pensador` y `analisis-critico` se aplican a ideas y decisiones críticas; `disenador-de-estudios` si una idea exige un piloto con comparación.
+- `asistente-de-vinculacion` deriva aquí los pedidos de tipo «gestionar el proyecto de vinculación en curso»; este skill cubre ese caso, no `asistente-de-vinculacion`.

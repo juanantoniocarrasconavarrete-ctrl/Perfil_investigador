@@ -44,3 +44,4 @@ Ver `references/ejemplo-revision.json`.
 ## Interacciones con otras skills
 
 - `asistente-prisma` recibe el `revision.json` para mapear el reporte a la lista PRISMA 2020; este skill protocoliza y registra, no redacta el reporte.
+- `asistente-cientifico` deriva aquí los pedidos de tipo «reunir literatura con protocolo sistemático»; este skill cubre ese caso, no `asistente-cientifico`.

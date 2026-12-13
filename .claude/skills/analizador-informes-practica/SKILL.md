@@ -13,3 +13,7 @@ Ejecuta esta skill siguiendo `references/cuerpo.md`. Léelo completo antes de re
 Reglas de operación:
 - Hereda el encabezado de modo ([BACKSTAGE], [ESTUDIANTIL] o [HERRAMIENTA]) y la regla zero-filler del contexto del usuario; el formato de `cuerpo.md` aplica solo al entregable.
 - Si el pedido cae fuera del alcance de la descripción, indícalo y deriva a la skill correcta.
+
+## Interacciones con otras skills
+
+- `asistente-de-vinculacion` deriva aquí los pedidos de tipo «revisar el informe de práctica de un estudiante»; este skill cubre ese caso, no `asistente-de-vinculacion`.

@@ -1,0 +1,11 @@
+{"tema":"Ejemplo sintético: por qué importa medir antes de decidir","publico":"Estudiantes técnico-profesionales",
+ "gancho":{"ficcion":true,"texto":"La nave dispone de pocas horas para elegir entre dos rutas, y el único mapa fiable es el que la tripulación mida ahora."},
+ "fuentes":[
+  {"id":"F1","autores":"Autor Ficticio, A.","anio":2020,"titulo":"Estudio ficticio de ejemplo sobre medición previa","origen":"provista","verificada":false},
+  {"id":"F2","autores":"Otra Autora Ficticia, B.","anio":2022,"titulo":"Revisión ficticia de ejemplo sobre decisiones con datos","origen":"provista","verificada":true}],
+ "conceptos":[
+  {"id":"K1","afirmacion":"Contar con una línea base permite atribuir un cambio a la intervención (afirmación de ejemplo).","estatus":"hecho","fuente_id":"F2"},
+  {"id":"K2","afirmacion":"Medir con anticipación reduciría los errores de decisión en equipos pequeños (afirmación de ejemplo).","estatus":"hipotesis","fuente_id":"F1"}],
+ "visual":{"tipo":"barras","titulo":"Valores de ejemplo (sintéticos)","datos":[{"etiqueta":"Sin línea base","valor":3,"fuente_id":"F1"},{"etiqueta":"Con línea base","valor":7,"fuente_id":"F2"}]},
+ "preguntas":[{"texto":"¿Qué evidencia necesitarías para elegir una ruta y qué harías si no la tienes?","nivel":"evaluar"},{"texto":"Analiza qué cambia si la medición llega después de la decisión.","nivel":"analizar"},{"texto":"Diseña una medición mínima que cabe en un turno de trabajo.","nivel":"crear"}],
+ "semilla_caso":{"dilema":"Decidir con datos incompletos bajo presión de tiempo","actores":["Jefatura","Operarios","Prevencionista"],"restricciones":["Plazo de un turno"]}}

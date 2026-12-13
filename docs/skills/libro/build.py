@@ -20,7 +20,7 @@ caps=[
 ('2','Analizar y auditar','#7B3FA0','#EBDDF5','balanza',['analisis-critico','analisis-semiotico-arei','evaluador-academico-metodologico-pro','revision-bloom-forense'],'Examinan textos, estudios y material docente con criterio explícito.'),
 ('3','Revisar trabajos y pruebas','#D9480F','#FFE3D3','lapiz',['revisor-academico-maestro','analizador-informes-practica','revisor-de-pruebas'],'Retroalimentan y califican trabajos de estudiantes anclados en evidencia.'),
 ('4','Escribir y dar formato','#2B8A3E','#DDF3E1','pluma',['estilo-redaccion','informes-profesionales','documentos-tecnicos','verificador-de-referencias'],'Redactan, pulen y reformatean documentos técnicos y profesionales.'),
-('5','Enseñar y crear casos','#C2255C','#FCE0EB','libro',['asistente-pedagogico','casito','colaboratito','disenador-de-rubricas','disenador-de-casos-ft'],'Diseñan material docente, casos de estudio y programas colaborativos.'),
+('5','Enseñar y crear casos','#C2255C','#FCE0EB','libro',['asistente-pedagogico','casito','colaboratito','disenador-de-rubricas','disenador-de-casos-ft','asistente-de-vinculacion','asistente-cientifico'],'Diseñan material docente, casos de estudio y programas colaborativos.'),
 ('6','Construir y optimizar','#1C5FBF','#DCE9FB','engranaje',['crea-prompt','bucle','pensador','proyecto-multidimensional','facilitador-de-conector','gestor-de-proyectos','taller-de-skills'],'Crean prompts, herramientas, proyectos y conectores.'),
 ('7','Flujo de calidad TITO→TATA→TINA→TEO','#B7791F','#FFF1CC','cadena',['tito','tata','tina','teo'],'Cuatro eslabones que auditan, curan, reescriben y dictaminan un informe.'),
 ]

@@ -1,0 +1,11 @@
+{"carrera":"Técnico en Logística (ejemplo sintético)","perfil_egreso":"Gestiona operaciones de bodega con criterios de seguridad, productividad y trazabilidad (ejemplo sintético)",
+ "tareas_actuales":[
+  {"id":"T1","descripcion":"Recepciona mercadería y la contrasta con la guía de despacho en el sistema de bodega","fuente":{"tipo":"entrevista","fecha":"2026-03-10","detalle":"Jefe de bodega de empresa colaboradora (ejemplo sintético)"}},
+  {"id":"T2","descripcion":"Descarga y ubica sacos y cajas en racks aplicando criterios de manejo manual de cargas","fuente":{"tipo":"visita","fecha":"2026-03-18","detalle":"Observación en bodega (ejemplo sintético)"}},
+  {"id":"T3","descripcion":"Realiza inventario cíclico y concilia diferencias","fuente":{"tipo":"oferta_laboral","fecha":"2026-02-27","detalle":"Aviso de auxiliar de bodega (ejemplo sintético)"}}],
+ "competencias":[
+  {"id":"K1","nombre":"Recepción y trazabilidad","tareas":["T1","T3"],"resultado_aprendizaje":"RA1 Controlar el flujo de entrada de mercadería"},
+  {"id":"K2","nombre":"Manejo seguro de cargas","tareas":["T2"],"resultado_aprendizaje":"RA2 Aplicar criterios ergonómicos y normativa de manejo manual de cargas"}],
+ "casos":[
+  {"id":"C1","titulo":"Conciliar una recepción con diferencias","contraparte":"Jefe de bodega de la empresa colaboradora","tiempo_horas":6,"presupuesto_clp":0,"insumos":["Guía de despacho de ejemplo","Planilla de recepción"],"pasos":["Contrastar guía y mercadería recibida","Registrar diferencias en la planilla","Proponer ajuste de inventario y causa probable"],"entregable":"Planilla conciliada y propuesta de ajuste","competencias":["K1"]},
+  {"id":"C2","titulo":"Diagnóstico de una tarea de descarga","contraparte":"Prevencionista de la empresa colaboradora","tiempo_horas":8,"presupuesto_clp":20000,"insumos":["Báscula","Huincha de medir","Pauta de observación"],"pasos":["Observar la tarea y registrar peso, frecuencia y postura","Valorar el riesgo con el método que entregue la contraparte","Proponer dos medidas de control ordenadas por jerarquía"],"entregable":"Informe breve de diagnóstico","competencias":["K2"],"riesgo_fisico":true,"seguridad":"Observación sin manipular cargas; uso de EPP de la empresa; normativa de manejo manual de cargas aplicable [BRECHA: verificar texto vigente]"}]}

@@ -37,3 +37,4 @@ Encabezar con `[HERRAMIENTA]`. Comprueba coherencia formal; no certifica que una
 ## Interacciones con otras skills
 
 - `asistente-prisma` deriva aquí los pedidos de tipo «verificar referencias»; este skill cubre ese caso, no `asistente-prisma`.
+- `asistente-cientifico` deriva aquí los pedidos de tipo «comprobar las referencias de una ficha»; este skill cubre ese caso, no `asistente-cientifico`.

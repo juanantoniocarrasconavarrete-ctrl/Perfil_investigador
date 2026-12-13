@@ -35,3 +35,7 @@ El público objetivo son estudiantes de educación superior del DUOC UC en Chile
 Al final del informe, genera exclusivamente un bloque de código en HTML y CSS en línea (inline styles) que renderice dos botones modernos, interactivos y estéticos. Uno debe decir "Descargar Informe en PDF" y el otro "Descargar Versión HTML". Los botones deben tener efectos hover y colores institucionales adecuados (ej. azul y amarillo/naranja).
 
 Comienza ahora generando el informe completo.
+
+## Interacciones con otras skills
+
+- `asistente-cientifico` deriva aquí los pedidos de tipo «redactar el informe-caso a partir de una ficha científica»; este skill cubre ese caso, no `asistente-cientifico`.

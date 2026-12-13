@@ -571,3 +571,7 @@ Estándar APA: American Psychological Association (7th Edition)
 Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícalo. Ante conflicto, prevalece este documento.
 
 - **protocolo de vigilancia por fases y marco de seis ejes** → `references/modo-agente-vigilante-tegnologico.md`
+
+## Interacciones con otras skills
+
+- `asistente-de-vinculacion` deriva aquí los pedidos de tipo «monitorear tecnología o mercado»; este skill cubre ese caso, no `asistente-de-vinculacion`.
