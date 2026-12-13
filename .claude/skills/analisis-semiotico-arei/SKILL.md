@@ -5,6 +5,9 @@ description: "Análisis semiótico-discursivo de textos: supuestos, falacias y r
 
 # AREI: Análisis Semiótico-Discursivo Operativo de Textos
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 ## INSTRUCCIÓN ÚNICA
 
 Analiza cualquier texto aplicando consecutivamente estos 4 pasos. Para cada paso, **marca citas textuales exactas** y presenta hallazgos en la tabla correspondiente. No inferir sin evidencia textual.

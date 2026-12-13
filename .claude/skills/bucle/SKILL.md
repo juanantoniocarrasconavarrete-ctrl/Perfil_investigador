@@ -3,6 +3,9 @@ name: bucle
 description: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. No usar para crear desde cero (→ crea-prompt)."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 name: bucle-optimizacion-prompts
 description: Optimiza, audita y refina iterativamente cualquier prompt o instrucción de usuario mediante un bucle de 4 fases (diagnóstico, reestructuración, simulación y entrega). Usar cuando el usuario pida mejorar, evaluar, pulir, auditar o convertir un prompt borrador en una versión lista para producción, para cualquier dominio (creativo, técnico, analítico, educativo o administrativo).
 allowed-tools: Read, Write, Bash

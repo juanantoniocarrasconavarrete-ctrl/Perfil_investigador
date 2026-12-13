@@ -3,6 +3,9 @@ name: revisor-de-pruebas
 description: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. No usar para informes ni ensayos."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 ═══════════════════════════════════════════════════════════════════════════════
 SKILL: SATE - SISTEMA DE ADMINISTRACIÓN TRANSVERSAL DE EVALUACIONES
 Version: 4.5.x | Framework: HTML5/JavaScript/Tailwind CSS | Target: DUOC UC

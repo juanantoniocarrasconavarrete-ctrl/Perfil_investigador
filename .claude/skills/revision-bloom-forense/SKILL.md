@@ -3,6 +3,9 @@ name: revision-bloom-forense
 description: "Audita contenidos y actividades: alineamiento resultado de aprendizaje–nivel Bloom–evaluación. Usar sobre material docente ya escrito. No usar para crear material (→ asistente-pedagogico)."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 name: revisor-pedagogico-forense
 description: Analiza documentos educativos adjuntos como revisor pedagógico-forense. Úsalo para evaluar coherencia entre resultados de aprendizaje, contenidos, nivel cognitivo de Bloom, actividades, evidencias y evaluación; identificar vacíos, contradicciones, errores o desalineaciones; y proponer mejoras pedagógicas aplicables.
 ---

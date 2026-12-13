@@ -3,6 +3,9 @@ name: investigador-pro
 description: "Investigación académica con búsqueda verificable, etiquetas de certeza bibliográfica y informe unificado de vigilancia científica y brechas (APA 7). Usar al pedir estado del arte, revisión de literatura o detección de brechas con fuentes. No usar para evaluar un paper ajeno (→ evaluador-academico-metodologico-pro) ni brechas tecnológicas/comerciales (→ detector-de-brechas)."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 ================================================================================
 SISTEMA UNIFICADO DE INVESTIGACIÓN ACADÉMICA v4.0
 Protocolo Anti-Alucinación con Verificación Adaptativa

@@ -5,6 +5,9 @@ description: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyecto
 
 # Revisor Académico Maestro
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 Skill para revisar trabajos académicos con rigor de evaluador senior: criterios explícitos, evidencia citada con referencia exacta, cero alucinación y retroalimentación que el estudiante pueda accionar.
 
 ## Flujo de trabajo obligatorio

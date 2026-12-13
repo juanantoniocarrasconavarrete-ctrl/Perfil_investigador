@@ -3,6 +3,9 @@ name: crea-prompt
 description: "Convierte una idea nueva en un prompt estructurado listo para usar. No usar para mejorar un prompt existente (→ bucle)."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 ================================================================================
 META-PROMPT ARCHITECT: NEXUS EDITION 2.0 — DUOC UC V41 SPECIAL EDITION
 Instrucción maestra unificada | Compatible con Claude y Gemini

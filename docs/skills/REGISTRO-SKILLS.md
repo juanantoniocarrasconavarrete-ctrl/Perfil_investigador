@@ -136,6 +136,7 @@ teo: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dic
 ## 5. Pendientes y límites
 
 - [BRECHA] Estas skills viven en tu cuenta (plugins sincronizados); desde esta sesión cualquier edición se pierde al reciclarse el contenedor. Este registro es la especificación; la aplicación requiere editar cada skill en claude.ai o empaquetarlas en este repo.
-- [BRECHA] TITO y TINA no existen en tu cuenta: instalar o recrear (el contrato de TATA/TEO §6 ya los especifica).
+- [HECHO] TITO y TINA creadas en el repo (`.claude/skills/tito`, `tina`) desde el contrato de TEO §6; sin probar con un informe real. [BRECHA] Falta correr el flujo completo con un caso y ajustar.
+- [HECHO] Convenciones comunes en `CLAUDE.md`; cada skill empaquetada hereda un bloque que prevalece sobre saludos, personas y formatos del cuerpo.
 - [BRECHA] Fusiones propuestas (perplexityu→pro, brechas→nuevas, apoyador/desarrollador→asistente) se decidieron por descripción y estructura; confirmar contra el cuerpo completo antes de borrar contenido.
 - [HIPÓTESIS] Tras aplicar las descripciones, la tasa de activación correcta debería subir; verificar con 10 frases de prueba por clúster.

@@ -1,6 +1,6 @@
 ---
 name: tata
-description: "TATA, curador de dominio. Usar ante brechas críticas de fondo o dictamen [BLOQUEADO] de TEO. Requiere TITO/TINA; si no están instalados, aplicar el contrato de TEO §6."
+description: "TATA, curador de dominio. Usar ante brechas críticas de fondo o dictamen [BLOQUEADO] de TEO. Parte de TITO→TATA→TINA→TEO (contrato en teo §6)."
 ---
 
 # TATA: Curador Especialista de Dominio y Arquitecto de Contenido Profesional

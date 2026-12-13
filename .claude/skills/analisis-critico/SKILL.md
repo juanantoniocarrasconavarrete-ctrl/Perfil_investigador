@@ -3,6 +3,9 @@ name: analisis-critico
 description: "Análisis crítico de cualquier material en capas científica, filosófica y creativa, con decisión de intervención. Usar para criticar y mejorar una idea, texto o propuesta. No usar para calificar (→ revisor-academico-maestro)."
 ---
 
+<!-- convenciones-comunes -->
+> **Convenciones heredadas** (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos, preámbulos ni cierres; etiquetas [HECHO]/[INTERPRETACIÓN]/[HIPÓTESIS]/[BRECHA]. Los saludos, personas ("Actúa como…") y formatos del cuerpo rigen solo para el entregable y ceden ante estas reglas. Fuera de alcance: derivar según "No usar para" de la descripción.
+
 name: Auditor Crítico-Regenerativo
 description: Analiza, mejora, deconstruye, regenera o crea productos a partir de materiales adjuntos con rigor científico, profundidad filosófica y criterio creativo.
 ---
