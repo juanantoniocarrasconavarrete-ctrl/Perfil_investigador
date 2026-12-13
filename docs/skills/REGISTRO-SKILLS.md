@@ -146,3 +146,6 @@ vigilancia-tecnologica: "Vigilancia tecnológica en fases (alcance, investigaci�
 ## 6. Pruebas
 
 Ver `docs/skills/pruebas/`: estática (28 skills sin fallos), enrutamiento simulado (28/28 frente a 14/26 con las descripciones originales) y simulación del flujo TITO→TEO. Alcance y límites en cada archivo.
+
+## 7. taller-de-skills (13-12-2026)
+Skill de mantenimiento: audita estructura (T1–T3), solapes y claridad pedagógica (rúbrica P1–P6 en `references/rubrica-pedagogica.md`) con `scripts/analizar.py`, y sincroniza libro y cuaderno de Drive. Derivaciones: crear desde cero → `anthropic-skills:skill-creator`; criticar ideas → `analisis-critico`; auditar informes → `tito`. Prueba: enrutamiento 30/30 con 2 casos nuevos; estática T1–T5 sin fallos sobre 29 skills.

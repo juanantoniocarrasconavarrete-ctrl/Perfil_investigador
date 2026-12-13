@@ -13,7 +13,8 @@ for d,(n,de,b,p) in sk.items():
     if n!=d: fails.append(f'T1 {d}: name!={d}')
     for r in re.findall(r'`(references/[^`]+)`',b):
         if not os.path.exists(p+'/'+r): fails.append(f'T2 {d}: falta {r}')
-    for x in re.findall(r'→ ([a-z0-9-]+)',de):
+    for x in re.findall(r'→ ([a-z0-9:-]+)',de):
+        if ':' in x: continue
         if x not in sk: fails.append(f'T3 {d}: deriva a inexistente {x}')
     if len(de.split())<12 and d not in('proyecto-multidimensional',): fails.append(f'T4 {d}: descripción corta')
     if len(b.encode())>26000 and not os.path.exists(p+'/references'): fails.append(f'T5 {d}: cuerpo >26KB sin references')
