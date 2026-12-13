@@ -197,3 +197,8 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 ## 18. Cuaderno con imágenes pedagógicas y flujos
 - [HECHO] `docs/skills/libro/visuales.py` agrega: anatomía de una ficha, ecosistema de las 39 skills, árbol de decisión «¿qué skill uso?», flujo de calidad TITO→TEO con artefactos y ciclo 2, flujo de investigación con artefactos, flujos de docencia/vinculación y de proyecto en curso; y en cada ficha una tira «pedido → pasos → entrega». Libro de 54 páginas.
 - [BRECHA] Revisado en imagen: las 6 páginas nuevas y 2 fichas del capítulo 1; el resto de las fichas con tira no se revisó una por una.
+
+## 19. Mapas de colecciones y ejemplos de uso y respuesta
+- [HECHO] `visuales.py`: un mapa por colección (7), con flechas de derivación internas y chips de derivaciones hacia otras colecciones; capítulo «Ejemplos de uso y respuesta» con pedido y forma de respuesta de las 39 skills. Libro de 70 páginas.
+- [HECHO] Respuesta real solo donde hay script (10 skills); donde la skill declara «Salida», el esqueleto de esa sección; en las 26 sin sección «Salida», el resumen de su descripción, rotulado como tal. Nada de contenido simulado como si fuera salida real.
+- [BRECHA] Las skills sin script no tienen una respuesta de muestra real; se podrían registrar corridas reales con un documento sintético.

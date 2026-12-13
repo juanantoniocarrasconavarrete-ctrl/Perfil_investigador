@@ -114,3 +114,52 @@ def paginas(caps):
      page('Flujo de calidad con artefactos','Qué documento entra y sale de cada eslabón, y qué pasa si TEO rechaza.',flujo_calidad(),'#B7791F'),
      page('Flujo de investigación con artefactos','De la pregunta al informe: cada paso deja un archivo validable.',flujo_investigacion(),'#0E7C86'),
      page('Flujos de docencia, vinculación y proyecto','Cómo se encadenan las skills de enseñanza y de gestión.',flujo_docencia_proyecto(),'#C2255C')])
+
+import math,re
+def mapa_coleccion(num,t,c,bg,sk,deriva):
+    """Mapa radial de una colección: skills en círculo, flechas de derivación internas y lista de derivaciones externas."""
+    W,H=600,520;cx,cy=300,235;n=len(sk);r=190 if n>5 else 150
+    pos={}
+    for i,s in enumerate(sk):
+        a=-math.pi/2+2*math.pi*i/n; pos[s]=(cx+r*math.cos(a)*1.3,cy+r*math.sin(a)*1.02)
+    b=f'<circle cx="{cx}" cy="{cy}" r="34" fill="{bg}" stroke="{c}" stroke-width="3"/>'+_t(cx,cy+10,str(num),30,'bold',c)
+    ext={}
+    for s in sk:
+        for cond,dest in deriva(s):
+            if dest in pos and dest!=s:
+                x1,y1=pos[s];x2,y2=pos[dest];dx,dy=x2-x1,y2-y1;L=math.hypot(dx,dy) or 1
+                b+=f'<path d="M{x1+dx/L*46:.0f} {y1+dy/L*16:.0f} L{x2-dx/L*50:.0f} {y2-dy/L*18:.0f}" stroke="{c}" stroke-width="1.8" fill="none" opacity=".75" marker-end="url(#ar)"/>'
+            elif dest!=s: ext.setdefault(s,[]).append(dest)
+    for s,(x,y) in pos.items():
+        b+=f'<rect x="{x-66:.0f}" y="{y-14:.0f}" width="132" height="28" rx="14" fill="{c}"/>'+_t(x,y+4,s.replace('evaluador-academico-metodologico-pro','evaluador-acad.-met.-pro').replace('brechas-nuevas-investigativas','brechas-nuevas')[:24],10.5,'bold','#fff')
+    dests=sorted({d for L in ext.values() for d in L}); k=len(dests)
+    if k:
+        cw=min(180,560/k); xs={d:300-(k-1)*cw/2+j*cw for j,d in enumerate(dests)}
+        for s,L in ext.items():
+            for d in set(L):
+                x1,y1=pos[s]; b+=f'<path d="M{x1:.0f} {y1+14:.0f} L{xs[d]:.0f} 478" stroke="#999" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#ar)"/>'
+        for d,x in xs.items(): b+=f'<rect x="{x-cw/2+3:.0f}" y="480" width="{cw-6:.0f}" height="26" rx="13" fill="#eee" stroke="#999"/>'+_t(x,497,d.replace('evaluador-academico-metodologico-pro','evaluador-acad.-met.-pro')[:int(cw/6.2)],9.5,'bold','#555')
+        b+=_t(300,468,'Derivan fuera de la colección ↓',11,'normal','#777')
+    out=''.join(f'<li><b>{E(s)}</b> → {E(", ".join(sorted(set(d))))}</li>' for s,d in ext.items())
+    return svg(W,H,b)+(f'<p style="font-size:9.5pt"><b>Deriva fuera de esta colección:</b></p><ul style="font-size:9pt">{out}</ul>' if out else '')
+
+def mapas_colecciones(caps,deriva):
+    out=''
+    for num,t,c,bg,k,sk,intro in caps:
+        out+=f'<div class="page"><h1 class="t" style="color:{c}">Mapa de colección {num}: {E(t)}</h1><p>{E(intro)} Las flechas muestran quién deriva a quién dentro de la colección.</p>{mapa_coleccion(num,t,c,bg,sk,deriva)}</div>'
+    return out
+
+def chats(caps,info,entrega,EX,EJS,modo):
+    real={e['skill']:e for e in EJS}
+    out='<div class="page"><h1 class="t" style="color:#2B8A3E">Ejemplos de uso y respuesta</h1><p>Para cada skill: un pedido y la <b>forma de su respuesta</b>. Donde la skill tiene script, se muestra salida <b>real</b> sobre un ejemplo sintético; en las demás, el esqueleto declarado en su sección «Salida» (el contenido real depende de tu documento y no se simula).</p>'
+    for num,t,c,bg,k,sk,intro in caps:
+        out+=f'<h2 style="color:{c};border-bottom:3px solid {c};margin:6mm 0 3mm">{num}. {E(t)}</h2>'
+        for n in sk:
+            i=info(n); ped=EX.get(n) or ('Quiero '+i['usar'].strip(' .').replace('Usar para','').strip() if i['usar'] else 'Pedido típico: '+i['base'])
+            en=entrega(n); m=modo(n)
+            resp=f'<b>[{m}]</b><br>'+'<br>'.join(f'• {E(e)}' for e in en) if en else f'<b>[{m}]</b><br>• {E(i["base"][:160])}'
+            if n in real: resp+=f'<pre style="background:#1e1e2e;color:#e6e6e6;padding:6px 8px;border-radius:6px;font-size:7.4pt;white-space:pre-wrap;margin:6px 0 0">{E(chr(10).join(real[n]["salida"].split(chr(10))[:9]))}</pre><small>Salida real de <code>{E(real[n]["cmd"].split()[1])}</code> sobre un ejemplo sintético</small>'
+            elif en: resp+='<br><small style="color:#666">Esqueleto según la sección «Salida» de la skill; lo que falte se marca [BRECHA].</small>'
+            else: resp+='<br><small style="color:#666">Resumen tomado de su descripción: esta skill no declara una sección «Salida»; la secuencia está en su ficha.</small>'
+            out+=f'<div style="break-inside:avoid;margin:0 0 4mm"><div style="font:bold 9.5pt Consolas,monospace;color:{c}">/{n}</div><div style="background:#E7F0FF;border-radius:12px 12px 12px 2px;padding:5px 9px;margin:2px 28mm 3px 0;font-size:9pt"><b>Tú:</b> «{E(ped[:230])}»</div><div style="background:#EAF7EC;border-radius:12px 12px 2px 12px;padding:5px 9px;margin:0 0 0 18mm;font-size:8.8pt"><b>Skill:</b><br>{resp}</div></div>'
+    return out+'</div>'
