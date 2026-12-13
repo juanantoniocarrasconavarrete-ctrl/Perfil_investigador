@@ -20,7 +20,7 @@ caps=[
 ('2','Analizar y auditar','#7B3FA0','#EBDDF5','balanza',['analisis-critico','analisis-semiotico-arei','evaluador-academico-metodologico-pro','revision-bloom-forense'],'Examinan textos, estudios y material docente con criterio explícito.'),
 ('3','Revisar trabajos y pruebas','#D9480F','#FFE3D3','lapiz',['revisor-academico-maestro','analizador-informes-practica','revisor-de-pruebas'],'Retroalimentan y califican trabajos de estudiantes anclados en evidencia.'),
 ('4','Escribir y dar formato','#2B8A3E','#DDF3E1','pluma',['estilo-redaccion','informes-profesionales','documentos-tecnicos'],'Redactan, pulen y reformatean documentos técnicos y profesionales.'),
-('5','Enseñar y crear casos','#C2255C','#FCE0EB','libro',['asistente-pedagogico','casito','colaboratito'],'Diseñan material docente, casos de estudio y programas colaborativos.'),
+('5','Enseñar y crear casos','#C2255C','#FCE0EB','libro',['asistente-pedagogico','casito','colaboratito','disenador-de-rubricas'],'Diseñan material docente, casos de estudio y programas colaborativos.'),
 ('6','Construir y optimizar','#1C5FBF','#DCE9FB','engranaje',['crea-prompt','bucle','pensador','proyecto-multidimensional','facilitador-de-conector','taller-de-skills'],'Crean prompts, herramientas, proyectos y conectores.'),
 ('7','Flujo de calidad TITO→TATA→TINA→TEO','#B7791F','#FFF1CC','cadena',['tito','tata','tina','teo'],'Cuatro eslabones que auditan, curan, reescriben y dictaminan un informe.'),
 ]
@@ -66,7 +66,7 @@ css='''@page{size:A4;margin:0}*{box-sizing:border-box}body{font-family:'Segoe UI
 .no{background:#fff3f3;border-left:4px solid #e03131;padding:4px 7px;margin-top:6px;border-radius:4px}.x{background:#fff9db;border-left:4px solid #f08c00;padding:4px 7px;margin-top:6px;border-radius:4px}'''
 page=f'''<!doctype html><html lang="es"><meta charset="utf-8"><style>{css}</style><body>
 <div class="cover"><div class="b" style="width:120mm;height:120mm;right:-30mm;top:-20mm"></div><div class="b" style="width:70mm;height:70mm;left:-15mm;bottom:20mm"></div>
-<div style="font-size:14pt;letter-spacing:4px">LIBRO DE LECTURA</div><h1>Mis Skills:<br>cómo trabajan<br>y cómo operan</h1><p>Guía ilustrada de las 29 skills del repositorio, organizada por capítulos, con su forma de trabajo y su forma de operar.</p></div>
+<div style="font-size:14pt;letter-spacing:4px">LIBRO DE LECTURA</div><h1>Mis Skills:<br>cómo trabajan<br>y cómo operan</h1><p>Guía ilustrada de las 30 skills del repositorio, organizada por capítulos, con su forma de trabajo y su forma de operar.</p></div>
 <div class="page"><h1 class="t">Contenido</h1><ul class="toc" style="padding:0">{toc}</ul><h1 class="t" style="margin-top:14mm">Reglas comunes</h1><ul class="rules">{''.join(f'<li>{r}</li>' for r in rules)}</ul>
 <p style="font-size:9.5pt;color:#555;margin-top:10mm">Fuente: descripciones y encabezados de cada SKILL.md (repo). «Forma de trabajo» lista la secuencia declarada en la skill; «Forma de operar» indica cuándo se usa, cuándo no y cómo se deriva. Las 6 skills restantes de la cuenta (corfo-agente-gestion-proyectos, corfo-calendario-programas, notebooklm, animation-studio, generador-vr-gamificado, analizador-casos-diabetes-adolescentes) no están en el repo y no se describen aquí.</p></div>
 {body}</body></html>'''

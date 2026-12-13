@@ -1,0 +1,22 @@
+{
+ "titulo": "Informe de análisis de costos de una microempresa (ejemplo sintético)",
+ "resultado_aprendizaje": "Analizar la estructura de costos de una microempresa y evaluar su punto de equilibrio",
+ "exigencia": null,
+ "niveles": [{"nombre": "Avanzado", "pct": 100}, {"nombre": "Competente", "pct": 75}, {"nombre": "Básico", "pct": 50}, {"nombre": "Inicial", "pct": 25}, {"nombre": "No logrado", "pct": 0}],
+ "criterios": [
+  {"id": "C1", "nombre": "Clasificación de costos", "ponderacion": 40, "evidencia": "Tabla de costos fijos y variables del informe",
+   "descriptores": {
+    "100": "Clasifica todos los costos en fijos y variables, justifica cada clasificación y cita la fuente de cada monto.",
+    "75": "Clasifica todos los costos en fijos y variables, pero justifica solo algunas clasificaciones o cita la fuente de solo algunos montos.",
+    "50": "Clasifica la mayoría de los costos en fijos y variables sin justificar ninguna clasificación ni citar fuentes.",
+    "25": "Clasifica menos de la mitad de los costos o mezcla costos fijos y variables sin criterio explícito.",
+    "0": "No presenta clasificación de costos."}},
+  {"id": "C2", "nombre": "Punto de equilibrio", "ponderacion": 60, "evidencia": "Cálculo del punto de equilibrio en unidades y en pesos",
+   "descriptores": {
+    "100": "Calcula el punto de equilibrio en unidades y en pesos con fórmula explícita, cálculo sin errores e interpretación de su significado para el negocio.",
+    "75": "Calcula el punto de equilibrio en unidades y en pesos con fórmula explícita y sin errores, pero sin interpretar su significado para el negocio.",
+    "50": "Calcula el punto de equilibrio solo en unidades o solo en pesos, o lo calcula con errores menores en los montos.",
+    "25": "Menciona el punto de equilibrio sin presentar el cálculo o con errores que invalidan el resultado.",
+    "0": "No presenta el punto de equilibrio."}}
+ ]
+}

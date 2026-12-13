@@ -44,6 +44,8 @@ T=[
 ("Audita el informe v2 de TINA y dictamina si se aprueba",'teo',['teo']),
 ("Revisa mis skills: hay descripciones vagas o solapadas y quiero mejorar su claridad pedagógica",'taller-de-skills',[]),
 ("Revisa si mis skills tienen conflictos entre sí y regenera el libro de skills",'taller-de-skills',[]),
+("Crea una rúbrica analítica con descriptores por nivel para este resultado de aprendizaje",'disenador-de-rubricas',[]),
+("Necesito rehacer la rúbrica de mi evaluación con criterios ponderados y niveles de logro",'disenador-de-rubricas',[]),
 ("Audita este borrador contra la rúbrica y lista las brechas con severidad",'tito',[]),
 ("Corrige el informe cerrando las brechas del reporte de TITO sin inventar datos",'tina',[]),
 ]

@@ -149,3 +149,6 @@ Ver `docs/skills/pruebas/`: estática (28 skills sin fallos), enrutamiento simul
 
 ## 7. taller-de-skills (13-12-2026)
 Skill de mantenimiento: audita estructura (T1–T3), solapes y claridad pedagógica (rúbrica P1–P6 en `references/rubrica-pedagogica.md`) con `scripts/analizar.py`, y sincroniza libro y cuaderno de Drive. Derivaciones: crear desde cero → `anthropic-skills:skill-creator`; criticar ideas → `analisis-critico`; auditar informes → `tito`. Prueba: enrutamiento 30/30 con 2 casos nuevos; estática T1–T5 sin fallos sobre 29 skills.
+
+## 8. disenador-de-rubricas (13-12-2026)
+Crea rúbricas analíticas (criterios observables, ponderaciones que suman 100, descriptores literales por nivel) y las exporta en el formato que lee TITO (`--rubrica`). Validador `scripts/validar_rubrica.py`. Derivaciones: calificar → `revisor-academico-maestro`; auditar informes → `tito`; material docente → `asistente-pedagogico`. Pruebas: `docs/skills/pruebas/rubricas.py` (11 casos: 1 positivo, 7 negativos, 1 aviso, 2 de integración con TITO) y enrutamiento 32/32.
