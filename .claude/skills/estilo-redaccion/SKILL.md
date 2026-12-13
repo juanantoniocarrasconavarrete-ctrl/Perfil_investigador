@@ -80,3 +80,6 @@ Si se entrega un fragmento de un documento más grande, mejora solo el fragmento
 - ¿El idioma original se conservó?
 - ¿El tono coincide con el del texto o con el indicado?
 - ¿El resultado puede usarse tal cual en el destino previsto?
+
+## Interacciones con otras skills
+- `documentos-tecnicos` deriva aquí los pedidos de tipo «pulir un texto existente»; este skill cubre ese caso, no `documentos-tecnicos`.

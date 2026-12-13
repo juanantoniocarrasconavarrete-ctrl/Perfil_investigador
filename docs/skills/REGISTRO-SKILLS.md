@@ -166,3 +166,8 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 - `verificador-de-referencias`: coherencia citas↔referencias, duplicados, años y DOI; declara [BRECHA] fija: no verifica existencia real de las fuentes.
 - Pruebas: `docs/skills/pruebas/revision_referencias.py` (19 casos); enrutamiento 42/42; cadena documentada en `docs/skills/CADENA-INVESTIGACION.md`.
 - El libro se rediseñó como cuaderno: por skill, ejemplo de pedido, qué entrega y diferencias; comparativa por capítulo; mapa de flujos y guía «¿Qué skill uso?».
+
+## 12. Reciprocidad de derivaciones
+
+- [HECHO] `analizar.py` detectaba 9 pares donde la skill de origen deriva a otra y la destino no la menciona. Se agregó a cada "Interacciones con otras skills" una línea de reciprocidad: revisor-academico-maestro (2), investigador-pro, colaboratito, tito (2), estilo-redaccion, evaluador-academico-metodologico-pro, detector-de-brechas, crea-prompt, analisis-critico (2).
+- [HECHO] Verificación: reciprocidad "ninguna"; estática T1–T5 sin fallos; enrutamiento 42/42.

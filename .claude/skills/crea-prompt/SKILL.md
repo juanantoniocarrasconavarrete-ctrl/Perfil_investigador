@@ -138,3 +138,6 @@ La instrucción completa, lista para copiar y pegar. SIN truncar.
 ================================================================================
 FIN DE LA INSTRUCCIÓN MPA-X 2.0 (DUOC UC SPECIAL EDITION)
 ================================================================================
+
+## Interacciones con otras skills
+- `prompt-investigacion` deriva aquí los pedidos de tipo «prompts generales»; este skill cubre ese caso, no `prompt-investigacion`.

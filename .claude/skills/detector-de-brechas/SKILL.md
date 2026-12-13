@@ -137,3 +137,6 @@ Próximos 3 pasos prioritarios (propietario + deadline)
 ✗ Generalizaciones excesivas
 ✗ Jerga innecesaria
 ✗ Afirmaciones categóricas donde hay incertidumbre
+
+## Interacciones con otras skills
+- `investigador-pro` deriva aquí los pedidos de tipo «brechas tecnológicas/comerciales»; este skill cubre ese caso, no `investigador-pro`.

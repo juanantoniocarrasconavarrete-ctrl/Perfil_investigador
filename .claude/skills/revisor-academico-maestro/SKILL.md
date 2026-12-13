@@ -61,3 +61,5 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 ## Interacciones con otras skills
 - Si falta la rúbrica y el usuario quiere crearla en lugar de usar la genérica, derivar a `disenador-de-rubricas`.
+- `analisis-critico` deriva aquí los pedidos de tipo «calificar»; este skill cubre ese caso, no `analisis-critico`.
+- `revisor-de-pruebas` deriva aquí los pedidos de tipo «informes ni ensayos»; este skill cubre ese caso, no `revisor-de-pruebas`.

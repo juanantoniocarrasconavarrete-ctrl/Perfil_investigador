@@ -64,3 +64,7 @@ Corregir hasta `OK` (máximo dos iteraciones). Un `AVISO` sobre cita no literal 
 ## Cierre
 
 Indicar el siguiente paso en una línea: «TATA con handoff.json + v1 + rúbrica» o «TINA con handoff.json + v1 + rúbrica». No hay otro cierre.
+
+## Interacciones con otras skills
+- `disenador-de-rubricas` deriva aquí los pedidos de tipo «auditar un informe contra ella»; este skill cubre ese caso, no `disenador-de-rubricas`.
+- `taller-de-skills` deriva aquí los pedidos de tipo «auditar informes de estudiantes»; este skill cubre ese caso, no `taller-de-skills`.

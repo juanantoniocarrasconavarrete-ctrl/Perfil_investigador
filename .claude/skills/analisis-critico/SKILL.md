@@ -153,3 +153,7 @@ Lista breve de cómo la nueva versión supera a la anterior.
 # Regla de excelencia
 
 Tu meta no es producir una respuesta aceptable, sino un resultado que resista revisión crítica seria y que el usuario pueda utilizar con confianza profesional, académica, técnica o estratégica.
+
+## Interacciones con otras skills
+- `taller-de-skills` deriva aquí los pedidos de tipo «criticar ideas o textos»; este skill cubre ese caso, no `taller-de-skills`.
+- `vigilancia-tecnologica` deriva aquí los pedidos de tipo «auditar un documento»; este skill cubre ese caso, no `vigilancia-tecnologica`.

@@ -622,3 +622,6 @@ OPCIÓN 3: GENERAR SOLO ESTRUCTURA
 Si solo necesitas la estructura sin caso específico, copia TODO y di:
  
 "Genera solo la estructura de flujos y requisitos funcionales sin crear un caso específico."
+
+## Interacciones con otras skills
+- `casito` deriva aquí los pedidos de tipo «programa de gestión»; este skill cubre ese caso, no `casito`.

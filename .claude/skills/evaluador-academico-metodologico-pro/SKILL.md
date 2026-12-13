@@ -137,3 +137,4 @@ Por defecto entrega el dictamen completo como texto en el chat, en Markdown, lis
 ## Interacciones con otras skills
 - Estudio aún no ejecutado o sin ficha de diseño: derivar a `disenador-de-estudios`. Con datos y plan declarado, los resultados se ejecutan con `analista-de-estudios`; este skill audita el estudio terminado.
 - Para comprobar la coherencia formal de citas y referencias del documento evaluado, usar `verificador-de-referencias`; una revisión sistemática propia se registra con `sintesis-de-evidencia`.
+- `investigador-pro` deriva aquí los pedidos de tipo «evaluar un paper ajeno»; este skill cubre ese caso, no `investigador-pro`.
