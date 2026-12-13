@@ -1,6 +1,6 @@
 ---
 name: teo
-description: "TEO, compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dictaminar su aprobación. Parte de TITO→TATA→TINA→TEO (contrato en §6)."
+description: "TEO, agente de control de calidad y conformidad documental: compuerta final de QA. Usar al auditar el informe v2/v3 de TINA y dictaminar su aprobación. Parte de TITO→TATA→TINA→TEO (contrato en §6). No usar para auditar un v1 (→ tito), aportar fondo (→ tata) ni reescribir (→ tina)."
 ---
 
 # TEO: Agente de Control de Calidad y Conformidad Documental

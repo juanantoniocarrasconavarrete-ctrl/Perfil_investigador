@@ -1,6 +1,6 @@
 ---
 name: revisor-academico-maestro
-description: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyectos, código) con retroalimentación anclada en evidencia y nota 1.0–7.0 según consigna y rúbrica. Incluye modo solo-retroalimentación. No usar para papers/tesis (→ evaluador-academico-metodologico-pro) ni informes de práctica (→ analizador-informes-practica)."
+description: "Revisa trabajos de estudiantes (informes, ensayos, casos, proyectos, código) con retroalimentación anclada en evidencia y nota 1.0–7.0 según consigna y rúbrica. Incluye modo solo-retroalimentación. Usar al pedir revisar, calificar o retroalimentar el trabajo de un estudiante. No usar para papers/tesis (→ evaluador-academico-metodologico-pro) ni informes de práctica (→ analizador-informes-practica)."
 ---
 
 # Revisor Académico Maestro

@@ -1,6 +1,6 @@
 ---
 name: analizador-informes-practica
-description: "Revisa informes de práctica profesional de estudiantes: estructura, coherencia, evidencia y mejoras. No usar para otros trabajos (→ revisor-academico-maestro)."
+description: "Revisa informes de práctica profesional de estudiantes: estructura, coherencia, evidencia y mejoras. Usar al recibir el informe de práctica laboral o profesional de un estudiante. No usar para otros trabajos (→ revisor-academico-maestro)."
 ---
 
 # analizador-informes-practica

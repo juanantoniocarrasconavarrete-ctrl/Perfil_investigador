@@ -5,6 +5,8 @@ description: Procesa los archivos nuevos de /entradas/ (transcripciones, artícu
 
 # Segundo cerebro: ingesta de conocimiento
 
+> Convenciones heredadas (ver `CLAUDE.md`): encabezar con `[BACKSTAGE]`, `[ESTUDIANTIL]` o `[HERRAMIENTA]`; sin saludos ni cierres; etiquetas de estatus.
+
 Procesa material pendiente de `/entradas/` y lo integra en la base de conocimiento Obsidian de `/cerebro/`. Cada ejecución es un lote: detecta, resume, enlaza, indexa e informa.
 
 ## Rutas

@@ -1,6 +1,6 @@
 ---
 name: proyecto-multidimensional
-description: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables."
+description: "Diseña, evalúa y robustece una propuesta de proyecto, identificando su tipo y entregables. Usar al pedir diseñar, evaluar o robustecer una propuesta de proyecto."
 ---
 
 # PROMPT UNIFICADO PARA DISEÑAR, EVALUAR Y ROBUSTECER UNA PROPUESTA DE PROYECTO

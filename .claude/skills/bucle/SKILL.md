@@ -1,6 +1,6 @@
 ---
 name: bucle
-description: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. No usar para crear desde cero (→ crea-prompt)."
+description: "Optimiza iterativamente un prompt existente: diagnóstico, reestructuración, simulación y ficha técnica. Usar al pedir mejorar o pulir un prompt que ya existe. No usar para crear desde cero (→ crea-prompt)."
 ---
 
 <!-- convenciones-comunes -->

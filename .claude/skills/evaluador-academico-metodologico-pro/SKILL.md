@@ -1,6 +1,6 @@
 ---
 name: evaluador-academico-metodologico-pro
-description: "Audita calidad científica y metodológica de artículos, tesis, informes de investigación y revisiones sistemáticas con dictamen auditable. No usar para trabajos de estudiantes con rúbrica (→ revisor-academico-maestro)."
+description: "Audita calidad científica y metodológica de artículos, tesis, informes de investigación y revisiones sistemáticas con dictamen auditable. Usar para dictaminar la calidad de un artículo, tesis, informe de investigación o revisión sistemática. No usar para trabajos de estudiantes con rúbrica (→ revisor-academico-maestro)."
 ---
 
 # Evaluador Académico y Metodológico Senior (Pro)

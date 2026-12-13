@@ -9,7 +9,7 @@ Modalidades: Práctica Laboral (PL) | Práctica Profesional (PP)
 Última actualización: Junio 2026
 
 ================================================================================
-INSTRUCCIONES PARA EL EVALUADOR
+## INSTRUCCIONES PARA EL EVALUADOR
 ================================================================================
 
 1. OBJETIVO GENERAL
@@ -40,7 +40,7 @@ INSTRUCCIONES PARA EL EVALUADOR
    e) Generación de informe ejecutivo: Consolidar resultados
 
 ================================================================================
-DIMENSIONES DE EVALUACIÓN Y CRITERIOS
+## DIMENSIONES DE EVALUACIÓN Y CRITERIOS
 ================================================================================
 
 MODALIDAD: PRÁCTICA LABORAL (PL)
@@ -272,7 +272,7 @@ Hallazgos (anotar cumplimiento de formato):
   ─────────────────────────────────────────────────────────────────
 
 ================================================================================
-CÁLCULO FINAL DE NOTA
+## CÁLCULO FINAL DE NOTA
 ================================================================================
 
 PRÁCTICA LABORAL:
@@ -317,7 +317,7 @@ CRITERIO DE APROBACIÓN:
   • Dimensión 5 o 6 (Formato) = CRITERIO ELIMINATORIO si hay rechazo formal
 
 ================================================================================
-CAUSAS DE RECHAZO FORMAL DEL INFORME
+## CAUSAS DE RECHAZO FORMAL DEL INFORME
 ================================================================================
 
 El informe debe rechazarse si presenta:

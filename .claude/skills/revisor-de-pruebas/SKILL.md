@@ -1,6 +1,6 @@
 ---
 name: revisor-de-pruebas
-description: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. No usar para informes ni ensayos."
+description: "Revisa pruebas y evaluaciones entregadas en HTML: puntaje, errores y retroalimentación por ítem. Usar al evaluar pruebas de estudiantes entregadas en HTML. No usar para informes ni ensayos (→ revisor-academico-maestro)."
 ---
 
 <!-- convenciones-comunes -->
@@ -11,7 +11,7 @@ SKILL: SATE - SISTEMA DE ADMINISTRACIÓN TRANSVERSAL DE EVALUACIONES
 Version: 4.5.x | Framework: HTML5/JavaScript/Tailwind CSS | Target: DUOC UC
 ═══════════════════════════════════════════════════════════════════════════════
 
-📋 DESCRIPCIÓN GENERAL DEL SKILL
+## 📋 DESCRIPCIÓN GENERAL DEL SKILL
 ─────────────────────────────────────────────────────────────────────────────
 
 Nombre del Skill: sate-evaluacion-docentes
@@ -30,7 +30,7 @@ Contexto de Uso: Después que el usuario mencione "evaluar estudiantes", "notas"
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-🏗️ ARQUITECTURA TÉCNICA DEL SISTEMA
+## 🏗️ ARQUITECTURA TÉCNICA DEL SISTEMA
 ─────────────────────────────────────────────────────────────────────────────
 
 STACK TECNOLÓGICO:
@@ -396,7 +396,7 @@ async function generarRetroalimentacion(estudianteId) {
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-📊 CASOS DE USO PEDAGÓGICOS AVANZADOS
+## 📊 CASOS DE USO PEDAGÓGICOS AVANZADOS
 ─────────────────────────────────────────────────────────────────────────────
 
 CASO 1: Evaluación Formativa Iterativa
