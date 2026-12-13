@@ -151,3 +151,6 @@ SciELO, Google Scholar, repositorios institucionales).
 Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícalo. Ante conflicto, prevalece este documento.
 
 - **informe de vigilancia científica alternativo (formato Perplexity)** → `references/modo-investigador-perplexityu.md`
+
+## Interacciones con otras skills
+- Si el usuario pasa de las brechas a planificar la investigación, derivar a `disenador-de-estudios` (diseño, muestra, amenazas y plan de análisis).

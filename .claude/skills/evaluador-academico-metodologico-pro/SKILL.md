@@ -133,3 +133,6 @@ Si el usuario pide comparar dos o más documentos, aplica el protocolo completo 
 ## Entrega del resultado
 
 Por defecto entrega el dictamen completo como texto en el chat, en Markdown, listo para copiar y pegar. Si el usuario pide explícitamente un documento descargable con formato institucional (Word/PDF), ofrece generarlo usando el skill correspondiente (`docx` o `pdf`) manteniendo íntegro el contenido y la estructura de este dictamen.
+
+## Interacciones con otras skills
+- Estudio aún no ejecutado o sin ficha de diseño: derivar a `disenador-de-estudios`. Con datos y plan declarado, los resultados se ejecutan con `analista-de-estudios`; este skill audita el estudio terminado.

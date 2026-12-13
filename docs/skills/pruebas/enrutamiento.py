@@ -48,6 +48,10 @@ T=[
 ("Necesito rehacer la rúbrica de mi evaluación con criterios ponderados y niveles de logro",'disenador-de-rubricas',[]),
 ("Diseña el estudio: grupo de control, muestra y amenazas a la validez para medir el impacto de mi programa",'disenador-de-estudios',[]),
 ("Necesito plan de análisis y variables confusoras para mi investigación cuasi-experimental",'disenador-de-estudios',[]),
+("Tengo los datos del seguimiento en un CSV: ejecuta el plan de análisis de mi estudio con el grupo de comparación",'analista-de-estudios',[]),
+("Calcula el efecto estimado con intervalo de confianza y revisa el balance de covariables y la atrición",'analista-de-estudios',[]),
+("Diseña un caso FICHTE-TECH con quiebre cognitivo, tres actos y tres pistas progresivas",'disenador-de-casos-ft',[]),
+("Necesito un caso de estudio multiactor con causalidad verificada y rúbrica de 100 puntos al 70%",'disenador-de-casos-ft',[]),
 ("Audita este borrador contra la rúbrica y lista las brechas con severidad",'tito',[]),
 ("Corrige el informe cerrando las brechas del reporte de TITO sin inventar datos",'tina',[]),
 ]

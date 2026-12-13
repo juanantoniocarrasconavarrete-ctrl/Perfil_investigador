@@ -20,3 +20,6 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 - **GEM de desarrollo de habilidades** → `references/modo-apoyador-pedagogico.md`
 - **asistente permanente de autoaprendizaje** → `references/modo-desarrollador-de-contenidos.md`
+
+## Interacciones con otras skills
+- Rúbricas analíticas por nivel: `disenador-de-rubricas`. Casos con quiebre cognitivo, 3 actos y 3 pistas: `disenador-de-casos-ft`.

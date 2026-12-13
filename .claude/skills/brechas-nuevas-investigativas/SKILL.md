@@ -200,3 +200,6 @@ text
 Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícalo. Ante conflicto, prevalece este documento.
 
 - **análisis SOTA estratégico (MNI-INSIGHT)** → `references/modo-brechas.md`
+
+## Interacciones con otras skills
+- La propuesta de investigación resultante se convierte en un estudio ejecutable con `disenador-de-estudios`; no diseñar muestra ni análisis aquí.

@@ -40,10 +40,15 @@ for d in sel:
     nousar=re.search(r'No usar para (.*?)(?:\.\s|\.$|$)',de); usar=re.search(r'Usar (?:para|al|cuando|ante|tras|antes de|sobre|en).*?(?=\. No usar|\.$|$)',de)
     inv.append(dict(skill=d,funcion=primera.strip().rstrip('.'),usar=usar.group(0) if usar else '',no_usar=nousar.group(1) if nousar else '',encabezados=len(re.findall(r'^#{2,3} ',corp,re.M)),palabras=len(de.split()),incumple=sorted({c for dd,c,e in ped[n0:]})))
     if len(de.split())>90: obs.append((d,'P6',f'descripción de {len(de.split())} palabras (>90)'))
+recip=[]
+for d in sel:
+    for x in re.findall(r'→ ([a-z0-9-]+)',sk[d][1]):
+        if x in sk and d not in sk[x][2] and d not in sk[x][1]: recip.append((d,x))
 print(f'Skills evaluadas: {len(sel)}')
 print('Estructura:', '\n'.join(fallos) if fallos else 'sin fallos (T1-T3)')
 print('\nClaridad pedagógica (incumplimientos):'); print('\n'.join(f'  {d} · {c} · {e}' for d,c,e in ped) or '  ninguno')
+print('\nDerivaciones sin reciprocidad (la skill destino no menciona a la de origen):'); print('\n'.join(f'  {a} → {b}' for a,b in recip) or '  ninguna')
 print('\nObservaciones (estilo):'); print('\n'.join(f'  {d} · {c} · {e}' for d,c,e in obs) or '  ninguna')
 if JSON:
-    json.dump(dict(evaluadas=len(sel),fallos=fallos,ped=ped,obs=obs,inventario=inv,solapes=solapes),open(JSON,'w',encoding='utf8'),ensure_ascii=False,indent=1)
+    json.dump(dict(evaluadas=len(sel),reciprocidad=recip,fallos=fallos,ped=ped,obs=obs,inventario=inv,solapes=solapes),open(JSON,'w',encoding='utf8'),ensure_ascii=False,indent=1)
 sys.exit(1 if fallos else 0)

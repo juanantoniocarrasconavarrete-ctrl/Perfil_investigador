@@ -3,26 +3,112 @@
  "pregunta": "¿Los estudiantes que participan en la vinculación temprana tienen mayor empleabilidad a 6 meses que quienes no participan?",
  "tipo_afirmacion": "causal",
  "hipotesis": [
-  {"id": "H1", "texto": "Los participantes tendrán mayor proporción de empleo a 6 meses que el grupo de comparación.", "variable_dependiente": "V2", "analisis": "A1"}
+  {
+   "id": "H1",
+   "texto": "Los participantes tendrán mayor proporción de empleo a 6 meses que el grupo de comparación.",
+   "variable_dependiente": "V2",
+   "analisis": "A1"
+  }
  ],
  "variables": [
-  {"id": "V1", "nombre": "Participación en vinculación temprana", "rol": "independiente", "operacionalizacion": "Inscripción registrada en el programa (sí/no)", "instrumento": "Registro del programa", "momento": "Semestre 1"},
-  {"id": "V2", "nombre": "Empleo a 6 meses", "rol": "dependiente", "operacionalizacion": "Contrato vigente a los 6 meses del egreso (sí/no)", "instrumento": "Encuesta de seguimiento", "momento": "6 meses post egreso"},
-  {"id": "V3", "nombre": "Experiencia laboral previa", "rol": "confusora", "operacionalizacion": "Años de experiencia declarados", "instrumento": "Encuesta de ingreso", "momento": "Semestre 1"}
+  {
+   "id": "V1",
+   "nombre": "Participación en vinculación temprana",
+   "rol": "independiente",
+   "operacionalizacion": "Inscripción registrada en el programa (sí/no)",
+   "instrumento": "Registro del programa",
+   "momento": "Semestre 1",
+   "columna": "participa"
+  },
+  {
+   "id": "V2",
+   "nombre": "Empleo a 6 meses",
+   "rol": "dependiente",
+   "operacionalizacion": "Contrato vigente a los 6 meses del egreso (sí/no)",
+   "instrumento": "Encuesta de seguimiento",
+   "momento": "6 meses post egreso",
+   "columna": "empleo6m"
+  },
+  {
+   "id": "V3",
+   "nombre": "Experiencia laboral previa",
+   "rol": "confusora",
+   "operacionalizacion": "Años de experiencia declarados",
+   "instrumento": "Encuesta de ingreso",
+   "momento": "Semestre 1",
+   "columna": "exp_previa"
+  }
  ],
- "diseno": {"tipo": "cuasi-experimental", "justificacion": "No es posible asignar al azar; se usa grupo de comparación no equivalente con medición de línea base."},
- "grupo_comparacion": {"existe": true, "descripcion": "Estudiantes de la misma carrera y sede que no participan", "emparejamiento": "Por carrera, sede y experiencia laboral previa"},
- "mediciones": [{"momento": "Semestre 1", "que": "Línea base (V3)"}, {"momento": "6 meses post egreso", "que": "V2"}],
- "muestra": {"n": null, "criterio_seleccion": "Estudiantes de último año con matrícula vigente", "metodo": "Emparejamiento por covariables", "atricion": "Seguimiento telefónico dos veces; se reporta tasa de pérdida por grupo"},
+ "diseno": {
+  "tipo": "cuasi-experimental",
+  "justificacion": "No es posible asignar al azar; se usa grupo de comparación no equivalente con medición de línea base."
+ },
+ "grupo_comparacion": {
+  "existe": true,
+  "descripcion": "Estudiantes de la misma carrera y sede que no participan",
+  "emparejamiento": "Por carrera, sede y experiencia laboral previa"
+ },
+ "mediciones": [
+  {
+   "momento": "Semestre 1",
+   "que": "Línea base (V3)"
+  },
+  {
+   "momento": "6 meses post egreso",
+   "que": "V2"
+  }
+ ],
+ "muestra": {
+  "n": null,
+  "criterio_seleccion": "Estudiantes de último año con matrícula vigente",
+  "metodo": "Emparejamiento por covariables",
+  "atricion": "Seguimiento telefónico dos veces; se reporta tasa de pérdida por grupo"
+ },
  "amenazas": [
-  {"tipo": "seleccion", "control": "Emparejamiento por carrera, sede y experiencia previa; se informan diferencias residuales en línea base"},
-  {"tipo": "historia", "control": "Ambos grupos se miden en la misma ventana temporal"},
-  {"tipo": "maduracion", "control": "Grupo de comparación con el mismo avance curricular"},
-  {"tipo": "atricion", "control": "Reporte de pérdida diferencial y análisis de sensibilidad"},
-  {"tipo": "instrumentacion", "control": "Mismo instrumento y protocolo para ambos grupos"},
-  {"tipo": "regresion_media", "no_aplica": "No se selecciona a los participantes por una puntuación extrema"}
+  {
+   "tipo": "seleccion",
+   "control": "Emparejamiento por carrera, sede y experiencia previa; se informan diferencias residuales en línea base"
+  },
+  {
+   "tipo": "historia",
+   "control": "Ambos grupos se miden en la misma ventana temporal"
+  },
+  {
+   "tipo": "maduracion",
+   "control": "Grupo de comparación con el mismo avance curricular"
+  },
+  {
+   "tipo": "atricion",
+   "control": "Reporte de pérdida diferencial y análisis de sensibilidad"
+  },
+  {
+   "tipo": "instrumentacion",
+   "control": "Mismo instrumento y protocolo para ambos grupos"
+  },
+  {
+   "tipo": "regresion_media",
+   "no_aplica": "No se selecciona a los participantes por una puntuación extrema"
+  }
  ],
- "plan_analisis": [{"id": "A1", "tecnica": "Comparación de proporciones ajustada por covariables (regresión logística)", "confusoras": ["V3"]}],
- "etica": {"consentimiento": "Consentimiento informado escrito", "datos": "Datos anonimizados y almacenados en repositorio institucional restringido"},
- "brechas_datos": ["Tamaño de muestra y potencia: requiere cohorte disponible y tasa de empleo esperada del grupo de comparación", "Validación del instrumento de seguimiento"]
+ "plan_analisis": [
+  {
+   "id": "A1",
+   "tecnica": "Comparación de proporciones ajustada por covariables (regresión logística)",
+   "confusoras": [
+    "V3"
+   ]
+  }
+ ],
+ "etica": {
+  "consentimiento": "Consentimiento informado escrito",
+  "datos": "Datos anonimizados y almacenados en repositorio institucional restringido"
+ },
+ "brechas_datos": [
+  "Tamaño de muestra y potencia: requiere cohorte disponible y tasa de empleo esperada del grupo de comparación",
+  "Validación del instrumento de seguimiento"
+ ],
+ "datos": {
+  "columna_grupo": "participa",
+  "valor_tratamiento": 1
+ }
 }

@@ -58,3 +58,6 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 - **solo retroalimentación (sin nota)** → `references/modo-retroalimentacion.md`
 - **plantilla consigna + rúbrica + trabajo** → `references/plantilla-rubrica.md`
+
+## Interacciones con otras skills
+- Si falta la rúbrica y el usuario quiere crearla en lugar de usar la genérica, derivar a `disenador-de-rubricas`.

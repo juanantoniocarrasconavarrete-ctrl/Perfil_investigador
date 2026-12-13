@@ -1,0 +1,33 @@
+{
+ "titulo": "El turno que nadie quiso cambiar (ejemplo sintético)",
+ "rap": "Evaluar el efecto de la organización del trabajo en el riesgo de lesiones musculoesqueléticas en una bodega",
+ "quiebre_cognitivo": {"creencia_previa": "Las lesiones de espalda se evitan capacitando al trabajador en técnica de levantamiento.", "evidencia_contraria": "En el caso, el área capacitada sube su tasa de lesiones al aumentar el ritmo de despacho sin cambiar la carga ni los descansos."},
+ "actores": [
+  {"nombre": "Jefa de bodega", "interes": "Cumplir el plan de despacho sin multas del cliente"},
+  {"nombre": "Prevencionista", "interes": "Reducir lesiones y cumplir la normativa de manejo manual de cargas"},
+  {"nombre": "Operarios de turno noche", "interes": "Mantener su ingreso y evitar la fatiga"}
+ ],
+ "actos": [
+  {"id": "A1", "titulo": "Planteamiento", "situacion": "La bodega sube el despacho 20 % tras un nuevo contrato y el comité reporta más licencias."},
+  {"id": "A2", "titulo": "Complicación", "situacion": "La capacitación se cumple al 100 % pero las licencias no bajan; los operarios dicen que no alcanzan a pausar."},
+  {"id": "A3", "titulo": "Decisión", "situacion": "La gerencia debe decidir entre extender la capacitación o rediseñar turnos y cargas."}
+ ],
+ "pistas": [
+  {"nivel": 1, "acto": "A1", "texto": "Compara las fechas de la subida de despacho con las de las licencias."},
+  {"nivel": 2, "acto": "A2", "texto": "Revisa qué cambió en el área entre el antes y el después, además de la capacitación."},
+  {"nivel": 3, "acto": "A3", "texto": "Relaciona la carga acumulada por hora con los descansos disponibles."}
+ ],
+ "cadena_causal": [
+  {"causa": "Aumento del despacho", "efecto": "Mayor carga manual acumulada por hora", "verificacion": "dato_del_caso: registros de despacho del enunciado"},
+  {"causa": "Mayor carga acumulada con descansos constantes", "efecto": "Mayor riesgo de lesión musculoesquelética", "por_verificar": true}
+ ],
+ "normativa": [
+  {"norma": "Ley 20.949 (manejo manual de cargas)", "aplicacion": "Límites y obligaciones del empleador en el manejo manual de cargas", "verificada": false}
+ ],
+ "rubrica": {"puntos": 100, "exigencia": 70, "criterios": [
+  {"nombre": "Identifica el quiebre cognitivo", "puntos": 30},
+  {"nombre": "Analiza la cadena causal con evidencia", "puntos": 40},
+  {"nombre": "Decide considerando a todos los actores y la normativa", "puntos": 30}
+ ]},
+ "brechas_datos": ["Verificar con fuente el eslabón de carga acumulada y riesgo", "Verificar el texto vigente de la norma citada"]
+}

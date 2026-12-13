@@ -1,6 +1,6 @@
 ---
 name: casito
-description: "Redacta un informe-caso educativo moderno y atractivo sobre un tema dado. Usar cuando el entregable sea un documento. No usar para el programa de gestión (→ colaboratito)."
+description: "Redacta un informe-caso educativo moderno y atractivo sobre un tema dado. Usar cuando el entregable sea un documento. No usar para el programa de gestión (→ colaboratito) ni para casos con quiebre cognitivo, 3 actos y 3 pistas (→ disenador-de-casos-ft)."
 ---
 
 <!-- convenciones-comunes -->

@@ -1,6 +1,6 @@
 ---
 name: colaboratito
-description: "Crea un programa funcional de casos de estudio colaborativos por grupos secuenciales con validación automática y reportes. Usar cuando el entregable sea una herramienta."
+description: "Crea un programa funcional de casos de estudio colaborativos por grupos secuenciales con validación automática y reportes. Usar cuando el entregable sea una herramienta. No usar para un caso FICHTE-TECH individual (→ disenador-de-casos-ft)."
 ---
 
 <!-- convenciones-comunes -->
