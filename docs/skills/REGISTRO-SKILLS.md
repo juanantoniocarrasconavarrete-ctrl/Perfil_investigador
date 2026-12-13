@@ -233,3 +233,8 @@ Informe recibido (docx) sobre el cuaderno v5 (39 skills). Se contrastó cada hal
 - [INTERPRETACIÓN] El mensaje «como se puede solucionar, aplica solución» se leyó como cerrar la [BRECHA] pendiente del informe v5: validadores sin construir. Se construyó el de evaluador-academico-metodologico-pro.
 - [HECHO] `scripts/validar_dictamen.py` + ejemplo sintético. Verifica extractos literales (≤25 palabras), «No Aplica» con motivo, observación en Medio/Bajo, señales de integridad solo como hipótesis, ≤3 recomendaciones, y deriva el dictamen con la regla de la skill; el dictamen declarado que difiere del derivado exige `desviacion_justificada`. Pruebas `pruebas/dictamen.py` 16/16.
 - [BRECHA] La regla de la skill se solapa (Aceptable cubre todo caso sin «Bajo»; Menores es un subconjunto) y no cubre «Bajo» en rigor/integridad sin invalidez irreparable ni define «dimensiones críticas»: el script lo declara y propone el dictamen más severo, el evaluador decide. Corregir la redacción de la regla es decisión del usuario. Sin validador aún: tata y teo. No probado con un manuscrito real.
+
+## 25. Prueba con un informe de gestión real
+- [HECHO] Corrida de `validar_mapa.py`, `validar_dictamen.py` y `verificar_refs.py` sobre un informe de control de gestión real (47 págs.) más casos negativos; detalle agregado en `docs/skills/pruebas/PRUEBA-INFORME-GESTION.md` (sin datos ni nombres reales en el repo).
+- [HECHO] Defecto hallado y corregido en `verificador-de-referencias` (encabezado «Bibliografía», PDFs, autores corporativos, referencias partidas); 3 pruebas nuevas, 26 de la suite pasan.
+- [BRECHA] Sin rúbrica del informe no se corrió TITO→TEO.

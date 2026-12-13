@@ -12,7 +12,7 @@ Encabezar con `[HERRAMIENTA]`. Comprueba coherencia formal; no certifica que una
 
 ## Arranque (una sola respuesta, sin entrevistas)
 
-1. Insumo: el texto con su sección «Referencias» (Markdown o texto plano, estilo APA 7).
+1. Insumo: el texto con su sección «Referencias», «Bibliografía» o «Fuentes» (Markdown, texto plano o texto extraído de un PDF; estilo APA 7; autores personales o corporativos; referencias partidas en varias líneas).
 2. Con shell: `python3 -I .claude/skills/verificador-de-referencias/scripts/verificar_refs.py texto.md`.
 
 ## Secuencia

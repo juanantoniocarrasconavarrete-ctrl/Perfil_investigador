@@ -32,5 +32,8 @@ ref('referencia sin cita (aviso, no error)',lambda t:t+'\nOcho, D. (2018). Otro 
 ref('referencia duplicada',lambda t:t+'\nUno, A. (2020). Vinculación temprana y empleabilidad. *Revista Ficticia*, 1(1), 1-9.',1,'duplicada')
 ref('año futuro',lambda t:t.replace('(2022). Cohortes','(2031). Cohortes').replace('2022;','2031;'),1,'año fuera de rango')
 ref('DOI mal formado',lambda t:t.replace('10.1234/ejemplo.2019','10.12/x'),1,'DOI mal formado')
+ref('encabezado «Bibliografía» numerado (informes en PDF)',lambda t:t.replace('## Referencias','9 Bibliografía'),0,'Citas distintas: 3')
+ref('autor corporativo sin coma y referencia partida en dos líneas',lambda t:t.replace('Según Uno (2020)','Según (Corporación Ficticia, 2024)')+'\nCorporación Ficticia. (2024). Memoria anual de ejemplo.\nhttps://ejemplo.invalid/memoria.pdf',0,'Referencias: 4')
+ref('anexos tras la bibliografía no se leen como referencias',lambda t:t.replace('## Referencias','9 Bibliografía')+'\n10 Anexos\nTabla de cifras sin formato de referencia',0,'OK')
 ref('sin sección Referencias',lambda t:t.split('## Referencias')[0],1,'sin sección')
 print('\nRESULTADO:','todas pasan' if not fails else 'fallan: '+', '.join(fails)); raise SystemExit(1 if fails else 0)
