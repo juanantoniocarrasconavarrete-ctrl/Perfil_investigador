@@ -56,6 +56,10 @@ El dictamen no es una impresión libre: se deriva de los niveles obtenidos en la
 - **No Concluyente:** la información disponible (extracto, borrador) es insuficiente para evaluar dimensiones críticas — no es un juicio negativo sobre el estudio completo.
 - **Metodológicamente Inválido:** "Bajo" en Rigor Metodológico y/o en Integridad y Ética que compromete de forma irreparable la validez interna del estudio.
 
+## Validación del dictamen (script)
+
+Volcar la matriz a `dictamen.json` (formato en `references/ejemplo-dictamen.json`) y correr `python3 -I .claude/skills/evaluador-academico-metodologico-pro/scripts/validar_dictamen.py dictamen.json --texto manuscrito.md --md dictamen.md`. Verifica extractos literales (≤25 palabras), «No Aplica» con motivo, observación en Medio/Bajo, señales de integridad solo como hipótesis, y deriva el dictamen con la regla de esta skill; declara las combinaciones que la regla no cubre o solapa. No detiene la evaluación.
+
 ## Estructura de salida requerida
 
 Entrega siempre el reporte en este orden exacto:

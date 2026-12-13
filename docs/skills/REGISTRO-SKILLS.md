@@ -228,3 +228,8 @@ Informe recibido (docx) sobre el cuaderno v5 (39 skills). Se contrastó cada hal
 - [HECHO] Pruebas `pruebas/bloom.py` 13/13.
 - [INTERPRETACIÓN] El léxico de verbos es el del SKILL.md (5 verbos por nivel); verbos como «calcular» quedan fuera y exigen nivel fijado por el revisor, marcado como juicio no verificado. Ampliar el léxico es decisión del usuario.
 - [BRECHA] No se probó con un documento docente real. Siguen sin validador: evaluador-academico-metodologico-pro, tata y teo.
+
+## 24. validar_dictamen.py (evaluador-academico-metodologico-pro)
+- [INTERPRETACIÓN] El mensaje «como se puede solucionar, aplica solución» se leyó como cerrar la [BRECHA] pendiente del informe v5: validadores sin construir. Se construyó el de evaluador-academico-metodologico-pro.
+- [HECHO] `scripts/validar_dictamen.py` + ejemplo sintético. Verifica extractos literales (≤25 palabras), «No Aplica» con motivo, observación en Medio/Bajo, señales de integridad solo como hipótesis, ≤3 recomendaciones, y deriva el dictamen con la regla de la skill; el dictamen declarado que difiere del derivado exige `desviacion_justificada`. Pruebas `pruebas/dictamen.py` 16/16.
+- [BRECHA] La regla de la skill se solapa (Aceptable cubre todo caso sin «Bajo»; Menores es un subconjunto) y no cubre «Bajo» en rigor/integridad sin invalidez irreparable ni define «dimensiones críticas»: el script lo declara y propone el dictamen más severo, el evaluador decide. Corregir la redacción de la regla es decisión del usuario. Sin validador aún: tata y teo. No probado con un manuscrito real.

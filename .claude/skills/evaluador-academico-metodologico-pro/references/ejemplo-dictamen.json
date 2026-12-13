@@ -1,0 +1,9 @@
+{"documento":"Efecto de una guía de estudio (sintético)","dictamen":"Requiere revisiones mayores","confianza":"Medio",
+"dimensiones":[
+{"id":"encuadre","nivel":"Medio","hallazgos":[{"seccion":"Introducción","extracto":"Se propone que una guía de estudio mejora el rendimiento en cálculo de costos"}],"observacion":"Hipótesis planteada pero sin pregunta ni variables definidas"},
+{"id":"rigor","nivel":"Medio","hallazgos":[{"seccion":"Método","extracto":"asignados por conveniencia. No hubo grupo de control"}],"observacion":"Sin control ni aleatorización: limita la inferencia causal, pero el diseño es descriptivo-válido"},
+{"id":"evidencia","nivel":"Bajo","hallazgos":[{"seccion":"Resultados","extracto":"No se informa dispersión ni prueba estadística"}],"observacion":"Diferencia de promedios sin dispersión ni contraste"},
+{"id":"discusion","nivel":"Bajo","hallazgos":[{"seccion":"Discusión","extracto":"Los resultados demuestran que la guía causa la mejora del rendimiento"}],"observacion":"Afirmación causal no sostenida por el diseño (sin control)"},
+{"id":"integridad","nivel":"No Aplica","motivo_no_aplica":"Documento sin datos sensibles ni señales verificables en el extracto"}],
+"senales_integridad":[],
+"recomendaciones":[{"dimension":"discusion","texto":"Reemplazar «causa» por una asociación y declarar la ausencia de control"},{"dimension":"evidencia","texto":"Informar desviación estándar y una prueba pareada"}]}
