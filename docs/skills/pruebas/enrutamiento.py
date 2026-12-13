@@ -61,6 +61,8 @@ T=[
 ("Crea una ficha científica visual y atractiva con gancho de misión espacial a partir de estos artículos para mis clases",'asistente-cientifico',[]),
 ("Hazme contenido de divulgación científica moderno con gráfico y preguntas de quiebre sobre este tema",'asistente-cientifico',[]),
 ("Procesa los archivos nuevos de entradas y actualiza el índice de mi segundo cerebro",'segundo-cerebro',[]),
+("Reconstruye cómo se armó este informe: su estructura, la lógica de sus argumentos y qué intención probable hay detrás",'ingenieria-inversa-documental',[]),
+("Quiero entender la estructura mental detrás de este documento y qué omite",'ingenieria-inversa-documental',[]),
 ("Mapea mi manuscrito de revisión sistemática a la lista de verificación PRISMA 2020 y arma el diagrama de flujo",'asistente-prisma',[]),
 ("Revisa que mi reporte de revisión sistemática cumpla todos los ítems PRISMA",'asistente-prisma',[]),
 ("Revisa que todas las citas del texto tengan su referencia y que no haya referencias duplicadas ni DOI mal escritos",'verificador-de-referencias',[]),

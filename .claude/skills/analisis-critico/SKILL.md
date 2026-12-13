@@ -157,3 +157,4 @@ Tu meta no es producir una respuesta aceptable, sino un resultado que resista re
 ## Interacciones con otras skills
 - `taller-de-skills` deriva aquí los pedidos de tipo «criticar ideas o textos»; este skill cubre ese caso, no `taller-de-skills`.
 - `vigilancia-tecnologica` deriva aquí los pedidos de tipo «auditar un documento»; este skill cubre ese caso, no `vigilancia-tecnologica`.
+- `ingenieria-inversa-documental` deriva aquí los pedidos de tipo «criticar y mejorar una idea»; este skill cubre ese caso, no `ingenieria-inversa-documental`.

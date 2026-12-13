@@ -1,0 +1,16 @@
+{"documento":"Informe de factibilidad: renovar la iluminación de la bodega (texto sintético)",
+ "contexto":{"encargo":"La gerencia solicitó evaluar una renovación de luminarias (según §1 del documento)","expectativas":[{"id":"E1","que":"Costo de la inversión y periodo de recuperación","fuente":"estructura estándar de un informe de factibilidad (criterio declarado del analista)"}]},
+ "esqueleto":[
+  {"id":"S1","seccion":"1. Antecedentes","funcion":"contextualizar","extracto":"La bodega opera en tres turnos y su consumo eléctrico ha crecido."},
+  {"id":"S2","seccion":"2. Propuesta","funcion":"proponer","extracto":"reemplazar las luminarias actuales por tecnología LED con sensores de presencia en pasillos"},
+  {"id":"S3","seccion":"3. Beneficios","funcion":"persuadir","extracto":"El ahorro esperado justifica la inversión."},
+  {"id":"S4","seccion":"4. Conclusión","funcion":"concluir","extracto":"Se recomienda aprobar la renovación completa durante el próximo trimestre."}],
+ "tesis":{"texto":"Conviene aprobar la renovación completa de la iluminación","extracto":"Se recomienda aprobar la renovación completa durante el próximo trimestre."},
+ "argumentos":[
+  {"id":"A1","afirmacion":"El consumo crece, hay un problema","extracto":"su consumo eléctrico ha crecido","evidencia":"ninguna cifra"},
+  {"id":"A2","afirmacion":"El ahorro justifica la inversión","extracto":"El ahorro esperado justifica la inversión.","evidencia":"ninguna cifra"},
+  {"id":"A3","afirmacion":"Otras empresas lo lograron","extracto":"Otras empresas del rubro han logrado resultados positivos con esta medida.","evidencia":"sin fuente citada"}],
+ "omisiones":[{"que":"Costo de la inversión y periodo de recuperación","expectativa_id":"E1","indicio_de_ausencia":"§3 afirma que el ahorro justifica la inversión sin entregar monto"}],
+ "audiencia":{"hipotesis":"Una gerencia que debe decidir","indicios":["La gerencia solicitó evaluar una renovación de luminarias.","Se recomienda aprobar la renovación completa durante el próximo trimestre."]},
+ "intenciones":[
+  {"id":"I1","estatus":"hipotesis","hipotesis":"El documento está armado para obtener una aprobación, más que para comparar alternativas","indicios":[{"extracto":"Se recomienda aprobar la renovación completa durante el próximo trimestre.","seccion":"4. Conclusión"},{"extracto":"El ahorro esperado justifica la inversión.","seccion":"3. Beneficios"}],"alternativa":"Es un informe preliminar por falta de datos, no una búsqueda de aprobación","confianza":"media"}]}

@@ -202,3 +202,8 @@ Diseña el estudio antes de ejecutarlo (pregunta, hipótesis, variables, diseño
 - [HECHO] `visuales.py`: un mapa por colección (7), con flechas de derivación internas y chips de derivaciones hacia otras colecciones; capítulo «Ejemplos de uso y respuesta» con pedido y forma de respuesta de las 39 skills. Libro de 70 páginas.
 - [HECHO] Respuesta real solo donde hay script (10 skills); donde la skill declara «Salida», el esqueleto de esa sección; en las 26 sin sección «Salida», el resumen de su descripción, rotulado como tal. Nada de contenido simulado como si fuera salida real.
 - [BRECHA] Las skills sin script no tienen una respuesta de muestra real; se podrían registrar corridas reales con un documento sintético.
+
+## 20. ingenieria-inversa-documental
+- [HECHO] Respuesta a «¿es posible?»: sí, con límites. Del texto se reconstruye el diseño del documento (esqueleto, tesis, argumentos, inclusiones y omisiones, audiencia); las intenciones solo como hipótesis con ≥2 citas literales y una alternativa; no se infiere autoría, uso de IA ni motivos personales.
+- [HECHO] Nueva skill (40): `validar_mapa.py` verifica que cada extracto aparezca literal en el documento (impide citas inventadas), exige expectativa con fuente para cada omisión, confianza alta solo con ≥3 indicios en ≥2 secciones, y no detiene el trabajo. Pruebas `ingenieria_inversa.py` 12/12; enrutamiento 53/53. Reciprocidad con analisis-semiotico-arei, analisis-critico y revisor-academico-maestro.
+- [BRECHA] Se interpretó «análisis inversores» como «análisis inverso» (ingeniería inversa del documento).

@@ -28,6 +28,8 @@ E=[
  head(run(R+'asistente-de-vinculacion/scripts/validar_vinculacion.py',R+'asistente-de-vinculacion/references/ejemplo-vinculacion.json','--md',d+'/v.md')+'\n---- vinculacion.md ----\n'+open(d+'/v.md',encoding='utf8').read(),22)),
 ('asistente-cientifico','Valida una ficha científica (fuentes, ficción separada de los datos, gráfico con fuente) y la exporta como tarjeta HTML','python3 validar_ficha.py ficha.json --html ficha.html',
  head(run(R+'asistente-cientifico/scripts/validar_ficha.py',R+'asistente-cientifico/references/ejemplo-ficha.json','--html',d+'/f.html'))),
+('ingenieria-inversa-documental','Reconstruye esqueleto, argumentos, omisiones e intenciones (como hipótesis) con extractos verificados contra el texto','python3 validar_mapa.py mapa.json --texto documento.md --md mapa.md',
+ head(run(R+'ingenieria-inversa-documental/scripts/validar_mapa.py',R+'ingenieria-inversa-documental/references/ejemplo-mapa.json','--texto',R+'ingenieria-inversa-documental/references/ejemplo-documento.md','--md',d+'/m.md')+'\n---- mapa.md ----\n'+open(d+'/m.md',encoding='utf8').read(),24)),
 ('gestor-de-proyectos','Arma el tablero de un proyecto en curso (finanzas, plan, riesgos, ideas) y sugiere la skill para cada hallazgo; no detiene el trabajo','python3 tablero_proyecto.py proyecto.json',
  head(run(R+'gestor-de-proyectos/scripts/tablero_proyecto.py',R+'gestor-de-proyectos/references/ejemplo-proyecto.json'),30)),
 ('tito','Valida el traspaso de TITO: cada brecha cita un descriptor literal de la rúbrica','python3 validar_handoff.py handoff.json --v1 v1.md',

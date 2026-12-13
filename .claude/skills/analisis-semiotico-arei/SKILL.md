@@ -85,3 +85,7 @@ Cada flecha requiere cita textual que justifique la transformación.
 2. **No inferir sin evidencia textual.**
 3. Lenguaje: "**sugiere**", "**indica**" (no "prueba").
 4. Diferenciar: lo que el texto *dice* ≠ lo que el texto *estructura*.
+
+## Interacciones con otras skills
+
+- `ingenieria-inversa-documental` deriva aquí los pedidos de tipo «auditar supuestos y falacias de un discurso»; este skill cubre ese caso, no `ingenieria-inversa-documental`.

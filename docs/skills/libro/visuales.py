@@ -48,7 +48,7 @@ def ecosistema(caps):
 def arbol(caps):
     metas=[('Investigar un tema',['investigador-pro','sintesis-de-evidencia','asistente-prisma','brechas-nuevas-investigativas'],'#0E7C86'),
      ('Diseñar y analizar\nun estudio',['disenador-de-estudios','analista-de-estudios','verificador-de-referencias'],'#0E7C86'),
-     ('Revisar un trabajo\no informe',['tito → tata → tina → teo','revisor-academico-maestro','analizador-informes-practica','revisor-de-pruebas'],'#D9480F'),
+     ('Revisar un trabajo\no informe',['tito → tata → tina → teo','ingenieria-inversa-documental','revisor-academico-maestro','analizador-informes-practica','revisor-de-pruebas'],'#D9480F'),
      ('Escribir o dar formato',['documentos-tecnicos','informes-profesionales','estilo-redaccion'],'#2B8A3E'),
      ('Enseñar o crear casos',['asistente-pedagogico','disenador-de-rubricas','disenador-de-casos-ft','casito','asistente-de-vinculacion','asistente-cientifico'],'#7B3FA0'),
      ('Gestionar un proyecto',['gestor-de-proyectos','proyecto-multidimensional','vigilancia-tecnologica'],'#C2255C'),
@@ -109,7 +109,7 @@ def flujo_docencia_proyecto():
 def paginas(caps):
     return ''.join([
      page('Anatomía de una ficha','Todas las fichas siguen el mismo orden. Aprenderlo una vez te permite leer cualquier skill.',anatomia()),
-     page('Ecosistema: las 39 skills en un vistazo','Cada color es un capítulo; dentro de cada recuadro están sus skills.',ecosistema(caps),'#7B3FA0'),
+     page('Ecosistema: las 40 skills en un vistazo','Cada color es un capítulo; dentro de cada recuadro están sus skills.',ecosistema(caps),'#7B3FA0'),
      page('Árbol de decisión: ¿qué skill uso?','Parte por lo que necesitas hacer y sigue la línea hasta la skill.',arbol(caps),'#D9480F'),
      page('Flujo de calidad con artefactos','Qué documento entra y sale de cada eslabón, y qué pasa si TEO rechaza.',flujo_calidad(),'#B7791F'),
      page('Flujo de investigación con artefactos','De la pregunta al informe: cada paso deja un archivo validable.',flujo_investigacion(),'#0E7C86'),
