@@ -52,6 +52,10 @@ T=[
 ("Calcula el efecto estimado con intervalo de confianza y revisa el balance de covariables y la atrición",'analista-de-estudios',[]),
 ("Diseña un caso FICHTE-TECH con quiebre cognitivo, tres actos y tres pistas progresivas",'disenador-de-casos-ft',[]),
 ("Necesito un caso de estudio multiactor con causalidad verificada y rúbrica de 100 puntos al 70%",'disenador-de-casos-ft',[]),
+("Planifica una revisión sistemática con protocolo, criterios de inclusión y exclusión y flujo de selección de estudios",'sintesis-de-evidencia',[]),
+("Registra el riesgo de sesgo de cada estudio incluido y sintetiza la certeza de la evidencia",'sintesis-de-evidencia',[]),
+("Revisa que todas las citas del texto tengan su referencia y que no haya referencias duplicadas ni DOI mal escritos",'verificador-de-referencias',[]),
+("Antes de entregar mi artículo, comprueba la consistencia entre citas y lista de referencias",'verificador-de-referencias',[]),
 ("Audita este borrador contra la rúbrica y lista las brechas con severidad",'tito',[]),
 ("Corrige el informe cerrando las brechas del reporte de TITO sin inventar datos",'tina',[]),
 ]

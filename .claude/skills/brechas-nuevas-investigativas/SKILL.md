@@ -203,3 +203,4 @@ Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícal
 
 ## Interacciones con otras skills
 - La propuesta de investigación resultante se convierte en un estudio ejecutable con `disenador-de-estudios`; no diseñar muestra ni análisis aquí.
+- Si la brecha exige sintetizar evidencia publicada de forma sistemática, usar `sintesis-de-evidencia`; antes de entregar, `verificador-de-referencias`.

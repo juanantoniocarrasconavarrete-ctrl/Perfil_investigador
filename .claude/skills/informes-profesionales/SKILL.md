@@ -115,3 +115,6 @@ Usa esta tabla:
 Si el pedido coincide con uno de estos modos, lee el archivo indicado y aplícalo. Ante conflicto, prevalece este documento.
 
 - **perfil DUOC (norma Bibliotecas Duoc UC)** → `references/modo-formato-de-informes-duoc.md`
+
+## Interacciones con otras skills
+- Al cerrar un informe con referencias, comprobar su coherencia con `verificador-de-referencias`.

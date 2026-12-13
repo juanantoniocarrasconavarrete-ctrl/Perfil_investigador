@@ -1,0 +1,13 @@
+{
+ "titulo": "Efectividad de la vinculación temprana en la empleabilidad (ejemplo sintético, estudios ficticios)",
+ "pregunta": "¿La vinculación temprana con la industria mejora la empleabilidad de estudiantes técnico-profesionales?",
+ "protocolo_fecha": "2026-01-10",
+ "criterios": {"inclusion": ["Estudiantes de educación técnico-profesional", "Medición de empleo posterior al egreso"], "exclusion": ["Población distinta", "Sin medición de empleo", "Sin grupo de comparación"]},
+ "fuentes": [{"nombre": "Base A (ficticia)", "fecha_busqueda": "2026-01-15", "cadena": "(vinculación OR prácticas) AND empleabilidad"}, {"nombre": "Base B (ficticia)", "fecha_busqueda": "2026-01-16", "cadena": "work-based learning AND employment outcomes"}],
+ "flujo": {"identificados": 120, "duplicados": 20, "cribados": 100, "excluidos_cribado": 80, "evaluados_texto_completo": 20, "excluidos_texto_completo": [{"motivo": "Población distinta", "n": 6}, {"motivo": "Sin medición de empleo", "n": 5}, {"motivo": "Sin grupo de comparación", "n": 7}], "incluidos": 2},
+ "estudios_incluidos": [
+  {"id": "E1", "referencia": "Autor Uno (2020)", "diseno": "cuasi-experimental", "n_muestra": 300, "hallazgo_principal": "Mayor empleo a 6 meses en participantes", "riesgo_sesgo": {"nivel": "moderado", "razon": "Emparejamiento solo por carrera"}},
+  {"id": "E2", "referencia": "Autor Dos (2022)", "diseno": "cohorte", "n_muestra": 150, "hallazgo_principal": "Diferencia no significativa", "riesgo_sesgo": {"nivel": "alto", "razon": "Pérdida de seguimiento superior en el grupo de comparación"}}],
+ "sintesis": {"tipo": "narrativa", "conclusion": "Los dos estudios incluidos muestran resultados no concordantes; no se puede afirmar un efecto.", "certeza": "muy baja", "limitaciones": ["Pocos estudios", "Heterogeneidad de diseños"]},
+ "brechas_datos": ["Búsqueda en literatura gris no realizada"]
+}

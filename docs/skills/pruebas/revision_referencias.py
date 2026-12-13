@@ -1,0 +1,36 @@
+"""Pruebas de sintesis-de-evidencia y verificador-de-referencias. Uso: python3 -I revision_referencias.py"""
+import json,subprocess,tempfile,copy
+R='/home/user/Perfil_investigador/.claude/skills/'; d=tempfile.mkdtemp(); fails=[]
+VR=R+'sintesis-de-evidencia/scripts/validar_revision.py'; VF=R+'verificador-de-referencias/scripts/verificar_refs.py'
+base=json.load(open(R+'sintesis-de-evidencia/references/ejemplo-revision.json',encoding='utf8'))
+txt=open(R+'verificador-de-referencias/references/ejemplo-texto.md',encoding='utf8').read()
+def rev(n,mod,rc,tx=None):
+    r=copy.deepcopy(base); mod(r); json.dump(r,open(d+'/r.json','w',encoding='utf8'),ensure_ascii=False)
+    p=subprocess.run(['python3','-I',VR,d+'/r.json'],capture_output=True,text=True); ok=p.returncode==rc and (tx is None or tx in p.stdout)
+    print(('OK   ' if ok else 'FALLA'),'revisión:',n)
+    if not ok: fails.append(n); print(p.stdout)
+def ref(n,mod,rc,tx=None):
+    open(d+'/t.md','w',encoding='utf8').write(mod(txt))
+    p=subprocess.run(['python3','-I',VF,d+'/t.md'],capture_output=True,text=True); ok=p.returncode==rc and (tx is None or tx in p.stdout)
+    print(('OK   ' if ok else 'FALLA'),'referencias:',n)
+    if not ok: fails.append(n); print(p.stdout)
+rev('positivo',lambda r:None,0)
+rev('conteo duplicados no cuadra',lambda r:r['flujo'].update(duplicados=15),1,'cribados')
+rev('conteo texto completo no cuadra',lambda r:r['flujo'].update(incluidos=3),1,'incluidos')
+rev('motivo de exclusión fuera del protocolo',lambda r:r['flujo']['excluidos_texto_completo'][0].update(motivo='No me gustó'),1,'no figura')
+rev('una sola fuente',lambda r:r.update(fuentes=r['fuentes'][:1]),1,'≥2 fuentes')
+rev('búsqueda antes del protocolo',lambda r:r.update(protocolo_fecha='2026-02-01'),1,'anterior a la fecha del protocolo')
+rev('estudio sin riesgo de sesgo',lambda r:r['estudios_incluidos'][0].pop('riesgo_sesgo'),1,'riesgo_sesgo')
+rev('sesgo sin razón',lambda r:r['estudios_incluidos'][0]['riesgo_sesgo'].pop('razon'),1,'sin razón')
+rev('certeza alta con mayoría de sesgo alto',lambda r:(r['estudios_incluidos'][0]['riesgo_sesgo'].update(nivel='alto'),r['sintesis'].update(certeza='alta')),1,'incompatible')
+rev('cero incluidos con certeza distinta de no evaluable',lambda r:(r['flujo'].update(incluidos=0,excluidos_texto_completo=[{'motivo':'Población distinta','n':20}]),r.update(estudios_incluidos=[])),1,'no evaluable')
+rev('cero incluidos, certeza no evaluable: válido',lambda r:(r['flujo'].update(incluidos=0,excluidos_texto_completo=[{'motivo':'Población distinta','n':20}]),r.update(estudios_incluidos=[]),r['sintesis'].update(certeza='no evaluable')),0)
+rev('sin limitaciones',lambda r:r['sintesis'].pop('limitaciones'),1,'limitaciones')
+ref('positivo',lambda t:t,0,'[BRECHA]')
+ref('cita sin referencia',lambda t:t.replace('Según Uno (2020)','Según Siete (2021)'),1,'cita sin referencia')
+ref('referencia sin cita (aviso, no error)',lambda t:t+'\nOcho, D. (2018). Otro estudio. *Revista Ficticia*, 2(1), 5-9.',0,'referencia sin cita')
+ref('referencia duplicada',lambda t:t+'\nUno, A. (2020). Vinculación temprana y empleabilidad. *Revista Ficticia*, 1(1), 1-9.',1,'duplicada')
+ref('año futuro',lambda t:t.replace('(2022). Cohortes','(2031). Cohortes').replace('2022;','2031;'),1,'año fuera de rango')
+ref('DOI mal formado',lambda t:t.replace('10.1234/ejemplo.2019','10.12/x'),1,'DOI mal formado')
+ref('sin sección Referencias',lambda t:t.split('## Referencias')[0],1,'sin sección')
+print('\nRESULTADO:','todas pasan' if not fails else 'fallan: '+', '.join(fails)); raise SystemExit(1 if fails else 0)
