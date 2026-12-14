@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="drive-url" content="https://drive.google.com/drive/folders/1nYebfm5ln8Qc2-gvaL6dw9UZlrK4y8B6">
+<title>Formularios · plantillas de instrucciones</title>
+<style>
+:root{--ink:#1A1A1A;--gold:#FFB800;--bg:#EEEEEE;--card:#fff;--mut:#5b5b5b;--err:#b3261e;--ok:#1b6e3a;--warn:#8a5a00;--line:#d6d6d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.15rem;letter-spacing:.02em}
+header h1 span{color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:18px;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:sticky;top:12px;align-self:start}}
+.card{background:var(--card);border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{margin:0 0 4px;font-size:1.1rem}
+.purpose{margin:0 0 14px;color:var(--mut)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--ink);color:var(--gold)}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:600;margin-bottom:2px}
+.req{color:var(--err)}
+.help{font-size:.82rem;color:var(--mut);margin:0 0 4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #8a8a8a;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.msg{font-size:.82rem;margin:3px 0 0}
+.msg.e{color:var(--err)}.msg.w{color:var(--warn)}.msg.c{color:var(--mut)}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:6px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--gold);border-color:var(--gold)}
+button:hover{filter:brightness(.95)}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#fafafa;border:1px solid var(--line);border-radius:6px;padding:12px;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:60vh;overflow:auto;margin:8px 0}
+.status{padding:6px 12px;border-radius:6px;font-weight:600;font-size:.9rem}
+.status.ok{background:#dff3e6;color:var(--ok)}.status.no{background:#fde7e5;color:var(--err)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+textarea.json{min-height:260px;font:.82rem/1.45 ui-monospace,Menlo,Consolas,monospace}
+.note{font-size:.82rem;color:var(--mut)}
+a.lnk{font-size:.85rem;color:var(--ink);font-weight:600}
+header a#drive{color:var(--gold);font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+ul.chk{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+@media print{header,.row,details,.fld-col{display:none}main{display:block}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>■</span> Formularios · plantillas de instrucciones</h1>
+  <a id="drive" href="#" target="_blank" rel="noopener noreferrer" hidden>Carpeta en Drive ↗</a>
+  <label style="display:flex;gap:8px;align-items:center;color:#fff">Formulario
+    <select id="sel" style="width:auto;min-width:240px"></select></label>
+</header>
+<main>
+  <section class="card fld-col" aria-label="Formulario">
+    <h2 id="fname"></h2>
+    <p class="purpose" id="fpurpose"></p>
+    <div id="fields"></div>
+    <div class="row">
+      <button class="pri" id="bcheck">Validar</button>
+      <button id="bex" title="Rellena con datos de demostración; reemplácelos antes de usar">Rellenar con ejemplo</button>
+      <button id="bsave">Guardar datos</button>
+      <button id="bload">Cargar datos</button>
+      <button id="bclear">Limpiar</button>
+      <input type="file" id="fload" accept=".json" hidden>
+    </div>
+    <details id="ed">
+      <summary>Diseñar o editar este formulario (JSON)</summary>
+      <p class="note">Cada campo debe cambiar la instrucción final. Máximo recomendado: 12 campos. Los marcadores de la plantilla son <code>{{id}}</code> y, para lista numerada, <code>{{id|lineas}}</code>.</p>
+      <textarea id="json" class="json" spellcheck="false" aria-label="Definición del formulario en JSON"></textarea>
+      <div id="edmsg" aria-live="polite"></div>
+      <div class="row">
+        <button class="pri" id="bapply">Aplicar</button>
+        <button id="bnew">Nuevo desde plantilla vacía</button>
+        <button id="bexp1">Exportar este formulario (HTML)</button>
+        <button id="bexpall">Exportar toda la biblioteca (HTML)</button>
+        <button id="bdel">Quitar formulario propio</button>
+      </div>
+    </details>
+  </section>
+  <section class="card sticky" aria-label="Instrucción compilada">
+    <h2>Instrucción compilada</h2>
+    <div id="status" class="status" role="status"></div>
+    <ul class="chk" id="pend"></ul>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:400"><input type="checkbox" id="hdr" checked style="width:auto"> Incluir encabezado de trazabilidad</label>
+    <pre id="out" aria-live="polite"></pre>
+    <div class="row">
+      <button class="pri" id="bcopy">Copiar</button>
+      <button id="btxt">Descargar .txt</button>
+      <button id="bprint">Imprimir</button>
+    </div>
+    <p class="note">No incluya nombres, RUT ni correos de estudiantes: use códigos de caso. Esta página funciona sin conexión y no envía datos a ningún servidor.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="defs">[{"id": "F-02", "name": "Creación de contenidos", "purpose": "Planificar y redactar material didáctico o divulgativo.", "mode": "[ESTUDIANTIL]", "version": "1.0.0", "fields": [{"id": "tema", "label": "Tema", "type": "texto", "req": true, "maxWords": 15, "example": "Elasticidad precio de la demanda"}, {"id": "objetivo", "label": "Qué debe lograr el lector", "type": "texto", "long": true, "req": true, "verb": true, "example": "Calcular e interpretar la elasticidad precio con datos de su propio negocio"}, {"id": "audiencia", "label": "Audiencia", "type": "texto", "req": true, "maxWords": 25, "help": "Nivel previo, oficio, contexto.", "example": "Técnicos con experiencia en terreno y sin formación previa en economía"}, {"id": "formato", "label": "Formato", "type": "opción", "req": true, "options": ["Guía", "Clase", "Infografía", "Guion", "Ficha"]}, {"id": "extension", "label": "Extensión", "type": "texto", "req": true, "example": "1200 palabras", "help": "Con unidad: palabras, diapositivas, minutos."}, {"id": "tono", "label": "Tono", "type": "opción", "options": ["Cercano", "Técnico", "Formal"], "default": "Cercano"}, {"id": "conceptos", "label": "Conceptos que deben ir", "type": "lista", "req": true, "minItems": 3, "maxItems": 7, "example": "Demanda\nPrecio\nElasticidad"}, {"id": "excluir", "label": "Qué dejar fuera", "type": "lista", "help": "Poda explícita (opcional).", "example": "Cálculo diferencial"}, {"id": "ejemplos", "label": "Casos o datos locales", "type": "lista", "help": "Realidad chilena. No inventar cifras.", "example": "Almacén de barrio en San Bernardo"}], "template": "Crea un/a {{formato}} sobre {{tema}} de {{extension}}, dirigido a: {{audiencia}}. Al terminar, el lector debe poder: {{objetivo}}.\nTono: {{tono}}. Incluye obligatoriamente: {{conceptos}}.\nDeja fuera: {{excluir}}.\nUsa ejemplos del contexto chileno: {{ejemplos}}. No inventes cifras ni citas; donde falte un dato, usa [COMPLETAR DATO: …].\nEstructura: apertura que plantea un problema, núcleo conceptual que desarrolla sólo esos conceptos, aplicación con un ejemplo, cierre con una pregunta de verificación."}]</script>
+<script>
+(function(){
+'use strict';
+var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var $=function(s){return document.querySelector(s)};
+var TYPES=['texto','opción','lista','número','sí/no','fecha','archivo','link'];
+var PII=[[/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/,'RUT'],[/[\w.+-]+@[\w-]+\.[\w.-]+/,'correo']];
+var base=[];try{base=JSON.parse($('#defs').textContent)}catch(e){}
+var custom=[];try{custom=JSON.parse(localStorage.getItem('frm:custom')||'[]')}catch(e){}
+var defs=[],cur=null,vals={},touched={},showAll=false;
+
+function merge(){
+  var m={};base.forEach(function(d){m[d.id]=d});
+  custom.forEach(function(d){d.custom=true;m[d.id]=d});
+  defs=Object.keys(m).map(function(k){return m[k]});
+}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+
+function words(s){s=String(s||'').trim();return s?s.split(/\s+/).length:0}
+function parseList(s){return String(s||'').split(/\r?\n/).map(function(x){return x.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,'').trim()}).filter(Boolean)}
+function isEmpty(f,v){return f.type==='lista'?parseList(v).length===0:!String(v==null?'':v).trim()}
+function isReq(f){return !!f.req||!!(f.reqIf&&f.reqIf.in&&f.reqIf.in.indexOf(vals[f.reqIf.id])>-1)}
+function vis(f){return !f.showIf||vals[f.showIf.id]===f.showIf.equals}
+function fieldById(id){return cur.fields.filter(function(f){return f.id===id})[0]}
+
+function validate(){
+  var R={err:{},warn:{},missing:[],defaults:[],unspec:[],bad:0};
+  cur.fields.forEach(function(f){
+    if(!vis(f))return;
+    var v=vals[f.id],E=[],W=[],empty=isEmpty(f,v);
+    if(empty){
+      if(isReq(f)){R.missing.push(f.id);E.push('Campo obligatorio')}
+      else if(f['default']!=null&&f['default']!=='')R.defaults.push(f.id);
+      else R.unspec.push(f.id);
+    }else{
+      var s=String(v);
+      if(f.type==='texto'||f.type==='archivo'){
+        if(f.maxWords&&words(s)>f.maxWords)E.push('Máximo '+f.maxWords+' palabras (tiene '+words(s)+')');
+        if(f.pattern&&!new RegExp(f.pattern).test(s.trim()))E.push(f.patternMsg||'Formato no válido');
+        if(f.question&&!/\?\s*$/.test(s.trim()))E.push('Debe formularse como pregunta (termina en ?)');
+        if(f.verb&&!/^[a-záéíóúñ]+[aeií]r$/i.test(s.trim().split(/\s+/)[0]||''))W.push('Conviene empezar con un verbo en infinitivo (p. ej. "Analizar")');
+      }
+      if(f.type==='link'){
+        if(!/^https:\/\/[^\s\/]+\.[^\s]+$/i.test(s.trim()))E.push('Debe ser un enlace que empiece con https://');
+        else if(!/^https:\/\/(drive|docs)\.google\.com\//i.test(s.trim()))W.push('No parece un enlace de Google Drive');
+      }
+      if(f.type==='lista'){
+        var it=parseList(s);
+        if(f.minItems&&it.length<f.minItems)E.push('Mínimo '+f.minItems+' ítems (tiene '+it.length+')');
+        if(f.maxItems&&it.length>f.maxItems)E.push('Máximo '+f.maxItems+' ítems (tiene '+it.length+')');
+        if(f.matchCount){var mc=Number(String(vals[f.matchCount]||'').replace(',','.'));if(isFinite(mc)&&mc>0&&it.length!==mc)E.push('Hay '+it.length+' ítems y se declararon '+mc+' en «'+(fieldById(f.matchCount)||{}).label+'»')}
+        if(f.sumTo!=null){
+          var tot=0,ok=true;
+          it.forEach(function(x){var m=x.match(/(-?\d+(?:[.,]\d+)?)\s*%?\s*$/);if(m)tot+=parseFloat(m[1].replace(',','.'));else ok=false});
+          if(!ok)E.push('Cada ítem debe terminar en su peso, p. ej. "Criterio: 30"');
+          else if(Math.abs(tot-f.sumTo)>1e-9)E.push('Los pesos suman '+tot+' y deben sumar '+f.sumTo);
+        }
+      }
+      if(f.type==='número'){
+        var n=Number(String(v).replace(',','.'));
+        if(!isFinite(n))E.push('Debe ser un número');
+        else{
+          if(f.integer&&!Number.isInteger(n))E.push('Debe ser un número entero');
+          if(f.min!=null&&n<f.min)E.push('Mínimo '+f.min);if(f.max!=null&&n>f.max)E.push('Máximo '+f.max);
+          if(f.sumWith){var o=fieldById(f.sumWith.id),ov=Number(String(vals[f.sumWith.id]||'').replace(',','.'));
+            if(o&&String(vals[o.id]||'').trim()&&isFinite(ov)&&Math.abs(n+ov-f.sumWith.total)>1e-9)E.push('Junto con «'+o.label+'» suma '+(n+ov)+' y debe sumar '+f.sumWith.total)}
+        }
+      }
+      if(f.type==='opción'&&(f.options||[]).indexOf(s)<0)E.push('Elija una opción de la lista');
+      if(f.type!=='opción'&&f.type!=='número'&&f.type!=='link'){PII.forEach(function(p){if(p[0].test(s))W.push('Posible dato personal ('+p[1]+'): use un código de caso')})}
+    }
+    if(E.length){R.err[f.id]=E;R.bad++}
+    if(W.length)R.warn[f.id]=W;
+  });
+  return R;
+}
+
+function render1(f,v,mode){
+  if(isEmpty(f,v)){
+    if(f['default']!=null&&f['default']!==''){v=f['default']}
+    else return null;
+  }
+  if(f.type==='lista'){
+    var it=parseList(v);
+    return mode==='lineas'?'\n'+it.map(function(x,i){return (i+1)+'. '+x}).join('\n'):it.join('; ');
+  }
+  if(f.type==='sí/no')return /^s/i.test(String(v))?'Sí':'No';
+  if(f.type==='archivo')return '«'+String(v).trim()+'» (adjunto)';
+  return String(v).trim();
+}
+
+function compile(R){
+  var lines=cur.template.split('\n'),out=[];
+  var re=/\{\{\s*([\w-]+)\s*(?:\|\s*(\w+))?\s*\}\}/g;
+  lines.forEach(function(line){
+    var found=[],m;re.lastIndex=0;
+    while((m=re.exec(line)))found.push(m[1]);
+    var allOptEmpty=found.length>0;
+    found.forEach(function(id){
+      var f=fieldById(id);
+      if(!f||!vis(f))return;
+      var r=render1(f,vals[id],'');
+      if(r!==null||isReq(f))allOptEmpty=false;
+    });
+    if(found.length&&allOptEmpty){return}
+    out.push(line.replace(re,function(all,id,mod){
+      var f=fieldById(id);
+      if(!f)return all;
+      if(!vis(f))return '(no aplica)';
+      var r=render1(f,vals[id],mod);
+      if(r===null){
+        if(isReq(f))return '[COMPLETAR DATO: '+f.label+' | '+(f.help||'completar en el formulario')+' | '+(f.unit||'—')+' | autor del trabajo]';
+        return '(sin especificar)';
+      }
+      return r;
+    }));
+  });
+  var body=out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  var pend=R.bad;
+  var ready=pend===0;
+  var lab=function(ids){return ids.map(function(i){return fieldById(i).label}).join(', ')||'ninguno'};
+  var head='# Formulario '+cur.id+' v'+(cur.version||'1.0.0')+' · '+cur.name+'\n'+
+    '# Valores por defecto: '+lab(R.defaults)+' · Sin especificar: '+lab(R.unspec)+'\n'+
+    '# Estado: '+(ready?'LISTO':'BORRADOR NO EJECUTABLE ('+pend+' pendiente(s))')+'\n---\n';
+  return {text:(($('#hdr').checked)?head:'')+body,ready:ready,pend:pend};
+}
+
+function mk(tag,attrs,kids){
+  var e=document.createElement(tag);
+  Object.keys(attrs||{}).forEach(function(k){
+    if(k==='text')e.textContent=attrs[k];
+    else if(k==='class')e.className=attrs[k];
+    else e.setAttribute(k,attrs[k]);
+  });
+  (kids||[]).forEach(function(c){e.appendChild(c)});
+  return e;
+}
+
+function buildFields(){
+  var box=$('#fields');box.textContent='';
+  cur.fields.forEach(function(f){
+    var wrap=mk('div',{class:'field','data-f':f.id});
+    var lab=mk('label',{'for':'i-'+f.id});
+    lab.appendChild(document.createTextNode(f.label+' '));
+    var star=mk('span',{class:'req','data-star':f.id,text:isReq(f)?'*':''});
+    lab.appendChild(star);wrap.appendChild(lab);
+    var h=[];
+    if(f.help)h.push(f.help);
+    if(f.example&&f.type!=='opción')h.push('Ejemplo: '+String(f.example).replace(/\n/g,' / '));
+    if(f.type==='lista')h.push('Un ítem por línea.');
+    if(f['default']!=null&&f['default']!=='')h.push('Por defecto: '+String(f['default']).replace(/\n/g,', '));
+    if(h.length)wrap.appendChild(mk('p',{class:'help',id:'h-'+f.id,text:h.join(' · ')}));
+    var inp;
+    if(f.type==='opción'||f.type==='sí/no'){
+      inp=mk('select',{id:'i-'+f.id});
+      inp.appendChild(mk('option',{value:'',text:'— elige —'}));
+      (f.type==='sí/no'?['Sí','No']:(f.options||[])).forEach(function(o){inp.appendChild(mk('option',{value:o,text:o}))});
+    }else if(f.type==='lista'||(f.type==='texto'&&f.long)){
+      inp=mk('textarea',{id:'i-'+f.id,rows:f.type==='lista'?4:3});
+    }else if(f.type==='número'){
+      inp=mk('input',{id:'i-'+f.id,type:'number',step:'any'});
+      if(f.min!=null)inp.min=f.min;if(f.max!=null)inp.max=f.max;
+    }else if(f.type==='fecha'){inp=mk('input',{id:'i-'+f.id,type:'date'})}
+    else if(f.type==='link'){inp=mk('input',{id:'i-'+f.id,type:'url',placeholder:'https://drive.google.com/…'})}
+    else inp=mk('input',{id:'i-'+f.id,type:'text'});
+    if(f.help)inp.setAttribute('aria-describedby','h-'+f.id);
+    if(f.placeholder||f.example&&(f.type==='archivo'||f.type==='número'))inp.placeholder=f.placeholder||String(f.example);
+    inp.value=vals[f.id]==null?'':vals[f.id];
+    inp.addEventListener('input',function(){vals[f.id]=inp.value;touched[f.id]=true;persist();update()});
+    inp.addEventListener('change',function(){vals[f.id]=inp.value;touched[f.id]=true;persist();update()});
+    wrap.appendChild(inp);
+    if(f.type==='link'){var an=mk('a',{class:'lnk','data-l':f.id,target:'_blank',rel:'noopener noreferrer',text:'Abrir enlace ↗'});an.hidden=true;wrap.appendChild(an)}
+    wrap.appendChild(mk('div',{class:'msg c','data-c':f.id}));
+    wrap.appendChild(mk('div',{class:'msg','data-m':f.id,'aria-live':'polite'}));
+    box.appendChild(wrap);
+  });
+}
+
+function update(){
+  var R=validate();
+  cur.fields.forEach(function(f){
+    var w=document.querySelector('[data-f="'+f.id+'"]');if(!w)return;
+    var show=vis(f);w.hidden=!show;
+    var st=document.querySelector('[data-star="'+f.id+'"]');if(st)st.textContent=isReq(f)?'*':'';
+    var msg=document.querySelector('[data-m="'+f.id+'"]');msg.textContent='';
+    var cn=document.querySelector('[data-c="'+f.id+'"]');
+    cn.textContent=(f.maxWords&&(f.type==='texto'))?words(vals[f.id])+' / '+f.maxWords+' palabras':(f.type==='lista'&&!isEmpty(f,vals[f.id])?parseList(vals[f.id]).length+' ítem(s)':'');
+    var an=document.querySelector('[data-l="'+f.id+'"]');
+    if(an){var lv=String(vals[f.id]||'').trim(),okl=/^https:\/\/[^\s\/]+\.[^\s]+$/i.test(lv);an.hidden=!okl;if(okl)an.href=lv}
+    var show2=showAll||touched[f.id];
+    var errs=(show2&&R.err[f.id])||[];
+    w.classList.toggle('bad',errs.length>0);
+    errs.forEach(function(t){msg.appendChild(mk('div',{class:'msg e',text:'⚠ '+t}))});
+    (R.warn[f.id]||[]).forEach(function(t){msg.appendChild(mk('div',{class:'msg w',text:'● '+t}))});
+  });
+  var C=compile(R);
+  $('#out').textContent=C.text;
+  var s=$('#status');
+  s.className='status '+(C.ready?'ok':'no');
+  s.textContent=C.ready?'✔ Lista para usar':'✖ Borrador no ejecutable: '+C.pend+' pendiente(s)';
+  var ul=$('#pend');ul.textContent='';
+  if(!C.ready){
+    cur.fields.forEach(function(f){
+      if(R.missing.indexOf(f.id)>-1)ul.appendChild(mk('li',{text:'Falta: '+f.label}));
+      else if(R.err[f.id])ul.appendChild(mk('li',{text:f.label+': '+R.err[f.id][0]}));
+    });
+  }
+  return C;
+}
+
+function persist(){if(cur)store('frm:v:'+cur.id,vals)}
+
+function select(id){
+  cur=defs.filter(function(d){return d.id===id})[0]||defs[0];
+  if(!cur)return;
+  vals=load('frm:v:'+cur.id,{});touched={};showAll=false;
+  $('#sel').value=cur.id;
+  $('#fname').textContent=cur.id+' · '+cur.name;
+  $('#fpurpose').textContent=(cur.purpose||'')+(cur.mode?'  '+cur.mode:'');
+  $('#json').value=JSON.stringify(cur,null,2);
+  $('#edmsg').textContent='';
+  document.title=cur.id+' · '+cur.name;
+  buildFields();update();
+}
+
+function fillSel(){
+  var s=$('#sel');s.textContent='';
+  defs.forEach(function(d){s.appendChild(mk('option',{value:d.id,text:d.id+' · '+d.name+(d.custom?' (propio)':'')}))});
+  s.disabled=defs.length<2;
+}
+
+function exampleFor(f){
+  if(f['default']!=null&&f['default']!==''&&f.example==null)return String(f['default']);
+  if(f.example!=null)return Array.isArray(f.example)?f.example.join('\n'):String(f.example);
+  if(f.type==='opción'&&f.options&&f.options.length)return f.options[0];
+  if(f.type==='sí/no')return 'Sí';
+  return '';
+}
+
+function checkDef(d){
+  var E=[],W=[];
+  if(!d||typeof d!=='object')return {E:['Debe ser un objeto JSON'],W:W};
+  if(!/^[\w-]+$/.test(d.id||''))E.push('"id" obligatorio (letras, números, guion)');
+  if(!d.name)E.push('"name" obligatorio');
+  if(typeof d.template!=='string'||!d.template.trim())E.push('"template" obligatorio');
+  if(!Array.isArray(d.fields)||!d.fields.length)E.push('"fields" debe tener al menos un campo');
+  if(E.length)return {E:E,W:W};
+  var ids={};
+  d.fields.forEach(function(f,i){
+    var p='Campo '+(i+1)+': ';
+    if(!/^[a-z][a-z0-9_]*$/.test(f.id||''))E.push(p+'"id" en minúsculas, sin espacios (a-z, 0-9, _)');
+    else if(ids[f.id])E.push(p+'id repetido "'+f.id+'"');
+    ids[f.id]=1;
+    if(!f.label)E.push(p+'"label" obligatorio');
+    if(TYPES.indexOf(f.type)<0)E.push(p+'"type" debe ser uno de: '+TYPES.join(', '));
+    if(f.type==='opción'&&(!Array.isArray(f.options)||!f.options.length))E.push(p+'las opciones van en "options"');
+    if(f.sumTo!=null&&f.type!=='lista')E.push(p+'"sumTo" sólo aplica a listas');
+    if(f.pattern){try{new RegExp(f.pattern)}catch(e){E.push(p+'"pattern" no es una expresión válida')}}
+  });
+  var used={},re=/\{\{\s*([\w-]+)\s*(?:\|\s*\w+)?\s*\}\}/g,m;
+  while((m=re.exec(d.template))){used[m[1]]=1;if(!ids[m[1]])E.push('La plantilla usa {{'+m[1]+'}} y no existe ese campo')}
+  d.fields.forEach(function(f){if(!used[f.id])W.push('El campo "'+f.id+'" no aparece en la plantilla: no cambia la instrucción (conviene quitarlo)')});
+  if(d.fields.length>12)W.push('Más de 12 campos: conviene dividir en dos formularios');
+  return {E:E,W:W};
+}
+
+function showEd(r,okText){
+  var b=$('#edmsg');b.textContent='';
+  r.E.forEach(function(t){b.appendChild(mk('div',{class:'msg e',text:'⚠ '+t}))});
+  r.W.forEach(function(t){b.appendChild(mk('div',{class:'msg w',text:'● '+t}))});
+  if(!r.E.length&&okText)b.appendChild(mk('div',{class:'msg c',text:okText}));
+}
+
+function download(name,text,type){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function html(list){
+  var j=JSON.stringify(list).replace(/</g,'\\u003c');
+  return SRC.replace(/(<script type="application\/json" id="defs">)[\s\S]*?(<\/script>)/,function(m,a,b){return a+j+b});
+}
+function clean(d){var c=JSON.parse(JSON.stringify(d));delete c.custom;return c}
+
+$('#sel').addEventListener('change',function(){select(this.value)});
+$('#hdr').addEventListener('change',function(){if(cur)update()});
+$('#bcheck').addEventListener('click',function(){showAll=true;var C=update();toast(C.ready?'Todo en orden':'Hay campos por corregir')});
+$('#bex').addEventListener('click',function(){cur.fields.forEach(function(f){if(vis(f))vals[f.id]=exampleFor(f)});persist();buildFields();showAll=false;update();toast('Datos de demostración: reemplácelos')});
+$('#bclear').addEventListener('click',function(){vals={};touched={};showAll=false;persist();buildFields();update()});
+$('#bsave').addEventListener('click',function(){download(cur.id+'-datos.json',JSON.stringify({formulario:cur.id,version:cur.version||'1.0.0',valores:vals},null,2),'application/json')});
+$('#bload').addEventListener('click',function(){$('#fload').click()});
+$('#fload').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var o=JSON.parse(rd.result);
+      if(o.formulario&&o.formulario!==cur.id){
+        if(defs.some(function(d){return d.id===o.formulario}))select(o.formulario);
+        else{toast('Ese archivo es de otro formulario: '+o.formulario);return}
+      }
+      vals=o.valores||{};persist();buildFields();update();toast('Datos cargados');
+    }catch(e){toast('Archivo no válido')}
+  };
+  rd.readAsText(f);this.value='';
+});
+$('#bcopy').addEventListener('click',function(){
+  var t=$('#out').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copiado')},fb)}else fb();
+  function fb(){var r=document.createRange();r.selectNodeContents($('#out'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('Copiado')}catch(e){toast('Seleccione y copie con Ctrl+C')}}
+});
+$('#btxt').addEventListener('click',function(){download(cur.id+'-instruccion.txt',$('#out').textContent)});
+$('#bprint').addEventListener('click',function(){window.print()});
+$('#bapply').addEventListener('click',function(){
+  var d;try{d=JSON.parse($('#json').value)}catch(e){showEd({E:['JSON no válido: '+e.message],W:[]});return}
+  var r=checkDef(d);showEd(r);
+  if(r.E.length)return;
+  custom=custom.filter(function(x){return x.id!==d.id});custom.push(d);store('frm:custom',custom.map(clean));
+  merge();fillSel();select(d.id);
+  showEd(r,'Formulario guardado en este navegador.');
+});
+$('#bnew').addEventListener('click',function(){
+  var n={id:'F-NN',name:'Nuevo formulario',purpose:'Una frase sobre qué instrucción genera.',mode:'[HERRAMIENTA]',version:'1.0.0',
+    fields:[{id:'tema',label:'Tema',type:'texto',req:true,example:'Tema de ejemplo',maxWords:15},{id:'objetivo',label:'Objetivo',type:'texto',req:true,verb:true,example:'Analizar el tema con datos locales'}],
+    template:'Desarrolla el tema: {{tema}}.\nObjetivo: {{objetivo}}.\nNo inventes datos; usa [COMPLETAR DATO: …] donde falte información.'};
+  $('#json').value=JSON.stringify(n,null,2);$('#ed').open=true;
+  showEd({E:[],W:[]},'Edite el JSON y pulse Aplicar.');
+});
+$('#bexp1').addEventListener('click',function(){
+  var d;try{d=JSON.parse($('#json').value)}catch(e){showEd({E:['JSON no válido: '+e.message],W:[]});return}
+  var r=checkDef(d);showEd(r);if(r.E.length)return;
+  download((d.id||'formulario')+'.html',html([clean(d)]),'text/html');
+});
+$('#bexpall').addEventListener('click',function(){download('formularios-biblioteca.html',html(defs.map(clean)),'text/html')});
+$('#bdel').addEventListener('click',function(){
+  if(!cur.custom){toast('Sólo se quitan formularios propios');return}
+  custom=custom.filter(function(x){return x.id!==cur.id});store('frm:custom',custom);
+  merge();fillSel();select((defs[0]||{}).id);toast('Formulario propio quitado');
+});
+
+(function(){var m=document.querySelector('meta[name="drive-url"]'),u=m&&m.getAttribute('content');if(u&&/^https:\/\//.test(u)){var a=$('#drive');a.href=u;a.hidden=false}})();
+merge();
+if(!defs.length){base=[];custom=[]}
+fillSel();
+if(defs.length)select(defs[0].id);
+else{$('#fname').textContent='Sin formularios';$('#fpurpose').textContent='Abra «Diseñar o editar» y pulse «Nuevo desde plantilla vacía».';$('#ed').open=true;$('#out').textContent='';$('#status').textContent=''}
+})();
+</script>
+</body>
+</html>

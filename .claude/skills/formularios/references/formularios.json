@@ -1,0 +1,689 @@
+[
+ {
+  "id": "F-01",
+  "name": "Evaluación y rúbrica",
+  "purpose": "Generar un instrumento de evaluación con rúbrica analítica y tabla de conversión a nota.",
+  "mode": "[ESTUDIANTIL]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "asignatura",
+    "label": "Asignatura y código",
+    "type": "texto",
+    "req": true,
+    "maxWords": 15,
+    "example": "Fundamentos de Economía (GEA1108)"
+   },
+   {
+    "id": "nombre_nota",
+    "label": "Nombre de la nota",
+    "type": "texto",
+    "maxWords": 8,
+    "help": "Cómo se llama esta nota en el registro (opcional).",
+    "example": "Nota 2 – Caso aplicado"
+   },
+   {
+    "id": "rap",
+    "label": "Resultado de aprendizaje",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "verb": true,
+    "help": "Empieza con verbo de Bloom nivel 4 a 6.",
+    "example": "Analizar el efecto de una variación de precios sobre la demanda de un bien en un mercado local"
+   },
+   {
+    "id": "nivel_bloom",
+    "label": "Nivel de Bloom",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Analizar",
+     "Evaluar",
+     "Crear"
+    ]
+   },
+   {
+    "id": "tipo",
+    "label": "Tipo de instrumento",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Prueba",
+     "Informe",
+     "Caso",
+     "Proyecto"
+    ],
+    "example": "Caso"
+   },
+   {
+    "id": "perfil",
+    "label": "Perfil del estudiante",
+    "type": "texto",
+    "req": true,
+    "maxWords": 25,
+    "example": "Adultos trabajadores con 10 a 20 años de experiencia en terreno"
+   },
+   {
+    "id": "criterios",
+    "label": "Criterios y pesos",
+    "type": "lista",
+    "req": true,
+    "sumTo": 100,
+    "minItems": 2,
+    "help": "Cada ítem termina en su peso. Los pesos suman 100.",
+    "example": "Análisis causal: 30\nUso de datos: 25\nPropuesta de decisión: 25\nComunicación técnica: 20"
+   },
+   {
+    "id": "niveles",
+    "label": "Niveles de logro",
+    "type": "lista",
+    "default": "Inicial\nBásico\nCompetente\nAvanzado",
+    "example": "Inicial\nBásico\nCompetente\nAvanzado"
+   },
+   {
+    "id": "exigencia",
+    "label": "Exigencia para la nota 4,0 (%)",
+    "type": "número",
+    "min": 50,
+    "max": 90,
+    "default": "70",
+    "unit": "%",
+    "example": "70"
+   },
+   {
+    "id": "tiempo",
+    "label": "Tiempo disponible (minutos)",
+    "type": "número",
+    "req": true,
+    "min": 1,
+    "unit": "minutos",
+    "example": "90"
+   },
+   {
+    "id": "contexto",
+    "label": "Contexto o caso base",
+    "type": "texto",
+    "long": true,
+    "help": "Sector, normativa aplicable (opcional).",
+    "example": "Comercio minorista de la Región Metropolitana"
+   }
+  ],
+  "template": "Diseña un instrumento de evaluación de tipo {{tipo}} para {{asignatura}}, que mida el resultado de aprendizaje: \"{{rap}}\" (Bloom: {{nivel_bloom}}).\nPerfil de los estudiantes: {{perfil}}. Tiempo disponible: {{tiempo}} minutos.\nCriterios y ponderaciones (suman 100): {{criterios}}.\nPara cada criterio redacta un descriptor observable por nivel ({{niveles}}), sin adjetivos vagos; cada descriptor debe poder verificarse leyendo la entrega.\nLa nota 4,0 corresponde al {{exigencia}}% de logro. Incluye la tabla de conversión de puntaje a nota (escala 1,0 a 7,0).\nContexto: {{contexto}}\nNombre de la nota: {{nombre_nota}}\nEntrega: enunciado para el estudiante, rúbrica en tabla y pauta de corrección para el docente."
+ },
+ {
+  "id": "F-02",
+  "name": "Creación de contenidos",
+  "purpose": "Planificar y redactar material didáctico o divulgativo.",
+  "mode": "[ESTUDIANTIL]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "tema",
+    "label": "Tema",
+    "type": "texto",
+    "req": true,
+    "maxWords": 15,
+    "example": "Elasticidad precio de la demanda"
+   },
+   {
+    "id": "objetivo",
+    "label": "Qué debe lograr el lector",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "verb": true,
+    "example": "Calcular e interpretar la elasticidad precio con datos de su propio negocio"
+   },
+   {
+    "id": "audiencia",
+    "label": "Audiencia",
+    "type": "texto",
+    "req": true,
+    "maxWords": 25,
+    "help": "Nivel previo, oficio, contexto.",
+    "example": "Técnicos con experiencia en terreno y sin formación previa en economía"
+   },
+   {
+    "id": "formato",
+    "label": "Formato",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Guía",
+     "Clase",
+     "Infografía",
+     "Guion",
+     "Ficha"
+    ]
+   },
+   {
+    "id": "extension",
+    "label": "Extensión",
+    "type": "texto",
+    "req": true,
+    "example": "1200 palabras",
+    "help": "Con unidad: palabras, diapositivas, minutos."
+   },
+   {
+    "id": "tono",
+    "label": "Tono",
+    "type": "opción",
+    "options": [
+     "Cercano",
+     "Técnico",
+     "Formal"
+    ],
+    "default": "Cercano"
+   },
+   {
+    "id": "conceptos",
+    "label": "Conceptos que deben ir",
+    "type": "lista",
+    "req": true,
+    "minItems": 3,
+    "maxItems": 7,
+    "example": "Demanda\nPrecio\nElasticidad"
+   },
+   {
+    "id": "excluir",
+    "label": "Qué dejar fuera",
+    "type": "lista",
+    "help": "Poda explícita (opcional).",
+    "example": "Cálculo diferencial"
+   },
+   {
+    "id": "ejemplos",
+    "label": "Casos o datos locales",
+    "type": "lista",
+    "help": "Realidad chilena. No inventar cifras.",
+    "example": "Almacén de barrio en San Bernardo"
+   }
+  ],
+  "template": "Crea un/a {{formato}} sobre {{tema}} de {{extension}}, dirigido a: {{audiencia}}. Al terminar, el lector debe poder: {{objetivo}}.\nTono: {{tono}}. Incluye obligatoriamente: {{conceptos}}.\nDeja fuera: {{excluir}}.\nUsa ejemplos del contexto chileno: {{ejemplos}}. No inventes cifras ni citas; donde falte un dato, usa [COMPLETAR DATO: …].\nEstructura: apertura que plantea un problema, núcleo conceptual que desarrolla sólo esos conceptos, aplicación con un ejemplo, cierre con una pregunta de verificación."
+ },
+ {
+  "id": "F-03",
+  "name": "Caso de estudio (FICHTE-TECH)",
+  "purpose": "Caso de tres actos con tres pistas progresivas y rúbrica.",
+  "mode": "[ESTUDIANTIL]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "competencia",
+    "label": "Competencia o RAP",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "verb": true,
+    "example": "Evaluar riesgos ergonómicos en el manejo manual de cargas"
+   },
+   {
+    "id": "sector",
+    "label": "Sector y contexto",
+    "type": "texto",
+    "req": true,
+    "maxWords": 20,
+    "example": "Construcción, obra de edificación en altura, Santiago"
+   },
+   {
+    "id": "quiebre",
+    "label": "Quiebre cognitivo",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "maxWords": 30,
+    "help": "Qué creencia debe romperse.",
+    "example": "Creer que el esfuerzo individual compensa la falta de ayudas mecánicas"
+   },
+   {
+    "id": "actores",
+    "label": "Actores",
+    "type": "lista",
+    "req": true,
+    "minItems": 3,
+    "help": "Mínimo 3, cada uno con interés propio.",
+    "example": "Jefe de obra\nPrevencionista\nOperario de bodega"
+   },
+   {
+    "id": "normativa",
+    "label": "Norma aplicable",
+    "type": "lista",
+    "help": "Sólo normas vigentes y verificables (opcional).",
+    "example": "Ley 20.949"
+   },
+   {
+    "id": "presupuesto",
+    "label": "Presupuesto del microproyecto (CLP)",
+    "type": "número",
+    "min": 1,
+    "unit": "CLP",
+    "example": "150000"
+   },
+   {
+    "id": "puntaje",
+    "label": "Puntaje total",
+    "type": "número",
+    "min": 1,
+    "default": "100",
+    "example": "100"
+   }
+  ],
+  "template": "Escribe un caso de estudio en tres actos para desarrollar: {{competencia}}. Contexto: {{sector}}. Actores: {{actores}}.\nEl quiebre cognitivo es: {{quiebre}}. Cada acto cierra con una pista; las tres pistas son progresivas y la tercera permite decidir.\nNorma aplicable: {{normativa}}.\nPresupuesto de referencia: {{presupuesto}} CLP.\nLa causalidad debe ser verificable y los datos coherentes entre actos. Incluye rúbrica analítica de {{puntaje}} puntos con exigencia 70%.\nMarca con [COMPLETAR DATO: …] todo dato que no provenga del formulario."
+ },
+ {
+  "id": "F-04",
+  "name": "Retroalimentación",
+  "purpose": "Devolver observaciones accionables sobre un trabajo.",
+  "mode": "[ESTUDIANTIL]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "trabajo",
+    "label": "Trabajo a revisar",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "help": "Código de caso y referencia al adjunto; nunca nombres ni RUT.",
+    "example": "CASO-2026-014, informe de práctica (adjunto)"
+   },
+   {
+    "id": "link_trabajo",
+    "label": "Enlace de Drive del trabajo",
+    "type": "link",
+    "help": "Pegue el enlace de Drive. El evaluador debe poder leerlo (compartido con él o «cualquiera con el enlace»). Sin nombres de estudiantes en carpetas o archivos.",
+    "example": "https://drive.google.com/file/d/ID_DE_EJEMPLO/view"
+   },
+   {
+    "id": "criterios",
+    "label": "Criterios de referencia",
+    "type": "lista",
+    "req": true,
+    "minItems": 1,
+    "help": "Tomados de la rúbrica.",
+    "example": "Claridad del problema\nCoherencia con los datos"
+   },
+   {
+    "id": "tono",
+    "label": "Tono",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Directo",
+     "Cercano",
+     "Formal"
+    ]
+   },
+   {
+    "id": "foco",
+    "label": "Foco",
+    "type": "opción",
+    "options": [
+     "Fondo",
+     "Forma",
+     "Ambos"
+    ],
+    "default": "Fondo"
+   },
+   {
+    "id": "limite",
+    "label": "Máximo de observaciones",
+    "type": "número",
+    "min": 1,
+    "max": 10,
+    "default": "5",
+    "example": "5"
+   }
+  ],
+  "template": "Revisa {{trabajo}} contra: {{criterios}}. Foco: {{foco}}. Tono: {{tono}}.\nEnlace del trabajo: {{link_trabajo}}\nEntrega como máximo {{limite}} observaciones, ordenadas por impacto. Cada una con: dónde está (ubicación), qué ocurre (cita breve), por qué importa y una propuesta concreta de mejora.\nAbre con lo que ya funciona. No reescribas el trabajo ni inventes fallas sin evidencia en el texto."
+ },
+ {
+  "id": "F-05",
+  "name": "Admisión de informe (entrada de TOR)",
+  "purpose": "Reunir el paquete P0 para activar el sistema de informes.",
+  "mode": "[BACKSTAGE]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "nivel",
+    "label": "Nivel",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Pregrado",
+     "Magíster",
+     "Doctorado"
+    ],
+    "example": "Pregrado"
+   },
+   {
+    "id": "tipo",
+    "label": "Tipo de trabajo",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Informe",
+     "Proyecto",
+     "Tesis",
+     "Artículo"
+    ]
+   },
+   {
+    "id": "trabajo",
+    "label": "Documento",
+    "type": "archivo",
+    "req": true,
+    "help": "Texto completo y legible, no truncado.",
+    "example": "informe-practica-v1.docx"
+   },
+   {
+    "id": "rubrica",
+    "label": "Rúbrica o reglamento",
+    "type": "archivo",
+    "help": "Si existe, pasa primero por TUTU.",
+    "example": "rubrica-practica.pdf"
+   },
+   {
+    "id": "link_drive",
+    "label": "Carpeta de Drive del caso",
+    "type": "link",
+    "help": "Pegue el enlace de Drive. El evaluador debe poder leerlo (compartido con él o «cualquiera con el enlace»). Sin nombres de estudiantes en carpetas o archivos.",
+    "example": "https://drive.google.com/drive/folders/ID_DE_EJEMPLO"
+   },
+   {
+    "id": "paradigma",
+    "label": "Paradigma",
+    "type": "opción",
+    "reqIf": {
+     "id": "nivel",
+     "in": [
+      "Magíster",
+      "Doctorado"
+     ]
+    },
+    "options": [
+     "Cuantitativo",
+     "Cualitativo",
+     "Mixto",
+     "Otro"
+    ],
+    "help": "Obligatorio en magíster y doctorado."
+   },
+   {
+    "id": "disciplina",
+    "label": "Disciplina y programa",
+    "type": "texto",
+    "req": true,
+    "maxWords": 15,
+    "example": "Administración de empresas"
+   },
+   {
+    "id": "capitulos",
+    "label": "Estructura por capítulos",
+    "type": "lista",
+    "reqIf": {
+     "id": "nivel",
+     "in": [
+      "Magíster",
+      "Doctorado"
+     ]
+    },
+    "help": "Obligatorio en magíster y doctorado.",
+    "example": "Introducción\nMétodo\nResultados\nConclusiones"
+   },
+   {
+    "id": "caso",
+    "label": "Código de caso",
+    "type": "texto",
+    "pattern": "^CASO-\\d{4}-\\d{3}$",
+    "patternMsg": "Formato CASO-AAAA-NNN, p. ej. CASO-2026-014",
+    "example": "CASO-2026-014"
+   }
+  ],
+  "template": "Activa TOR con este paquete P0: nivel {{nivel}}, tipo {{tipo}}, disciplina {{disciplina}}.\nParadigma: {{paradigma}}. Capítulos: {{capitulos}}.\nDocumento: {{trabajo}}. Rúbrica: {{rubrica}}. Caso: {{caso}}.\nEnlace de Drive: {{link_drive}}\nModo: completo. Declara como supuesto todo dato que falte."
+ },
+ {
+  "id": "F-06",
+  "name": "Búsqueda de investigación",
+  "purpose": "Orientar una búsqueda con protocolo reproducible y fuentes verificables.",
+  "mode": "[BACKSTAGE]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "pregunta",
+    "label": "Pregunta o criterio",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "question": true,
+    "example": "¿Qué efecto tienen los simuladores VR en las decisiones de seguridad en construcción?"
+   },
+   {
+    "id": "disciplina",
+    "label": "Disciplina",
+    "type": "texto",
+    "req": true,
+    "maxWords": 10,
+    "example": "Prevención de riesgos y construcción"
+   },
+   {
+    "id": "periodo",
+    "label": "Periodo",
+    "type": "texto",
+    "req": true,
+    "pattern": "^\\d{4}\\s*[–-]\\s*\\d{4}$",
+    "patternMsg": "Formato AAAA–AAAA, p. ej. 2020–2026",
+    "example": "2020–2026"
+   },
+   {
+    "id": "bases",
+    "label": "Bases de datos",
+    "type": "lista",
+    "help": "Si no se indican, el agente declara las usadas.",
+    "example": "Scopus\nSciELO\nGoogle Scholar"
+   },
+   {
+    "id": "incluir",
+    "label": "Criterios de inclusión",
+    "type": "lista",
+    "example": "Revisión por pares\nPoblación adulta trabajadora"
+   },
+   {
+    "id": "excluir",
+    "label": "Criterios de exclusión",
+    "type": "lista",
+    "example": "Sin acceso al texto completo"
+   },
+   {
+    "id": "salida",
+    "label": "Salida",
+    "type": "opción",
+    "req": true,
+    "options": [
+     "Síntesis crítica",
+     "Tabla de fuentes"
+    ]
+   }
+  ],
+  "template": "Busca evidencia para responder: {{pregunta}} (disciplina: {{disciplina}}; periodo: {{periodo}}).\nBases: {{bases}}.\nCriterios de inclusión: {{incluir}}.\nCriterios de exclusión: {{excluir}}.\nRegistra los términos usados y los registros revisados. Cada fuente con DOI o URL verificable; lo no comprobable se marca [VERIFICAR REFERENCIA]. Ninguna referencia se cita de memoria.\nSalida: {{salida}}, con la brecha que se deriva de la literatura."
+ },
+ {
+  "id": "F-07",
+  "name": "Instrucción genérica (CO-STAR)",
+  "purpose": "Cualquier tarea que no calce en los demás formularios.",
+  "mode": "[HERRAMIENTA]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "contexto",
+    "label": "Contexto",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "help": "Situación y datos relevantes.",
+    "example": "Curso técnico con estudiantes que trabajan en turnos"
+   },
+   {
+    "id": "objetivo",
+    "label": "Objetivo",
+    "type": "texto",
+    "long": true,
+    "req": true,
+    "verb": true,
+    "example": "Diseñar una actividad de cierre de 15 minutos"
+   },
+   {
+    "id": "estilo",
+    "label": "Estilo",
+    "type": "texto",
+    "example": "Claro, con ejemplos de terreno"
+   },
+   {
+    "id": "tono",
+    "label": "Tono",
+    "type": "texto",
+    "example": "Cercano"
+   },
+   {
+    "id": "audiencia",
+    "label": "Audiencia",
+    "type": "texto",
+    "req": true,
+    "example": "Estudiantes adultos de segundo año"
+   },
+   {
+    "id": "respuesta",
+    "label": "Formato de respuesta",
+    "type": "texto",
+    "req": true,
+    "help": "Con medida: tabla de 5 filas, 300 palabras.",
+    "example": "Lista de 5 pasos con tiempo estimado"
+   },
+   {
+    "id": "restricciones",
+    "label": "Restricciones",
+    "type": "lista",
+    "help": "Qué no hacer, límites (opcional).",
+    "example": "Sin materiales costosos"
+   }
+  ],
+  "template": "Contexto: {{contexto}}\nObjetivo: {{objetivo}}\nEstilo: {{estilo}} · Tono: {{tono}}\nAudiencia: {{audiencia}}\nFormato de respuesta: {{respuesta}}\nRestricciones: {{restricciones}}\nNo inventes datos; usa [COMPLETAR DATO: …] donde falte información."
+ },
+ {
+  "id": "F-08",
+  "name": "Revisión de trabajos con nota ponderada",
+  "purpose": "Analizar una rúbrica, evaluar N trabajos y combinar la nota con el Excel de presentaciones para obtener la nota final con la exigencia indicada.",
+  "mode": "[ESTUDIANTIL]",
+  "version": "1.0.0",
+  "fields": [
+   {
+    "id": "asignatura",
+    "label": "Asignatura y código",
+    "type": "texto",
+    "req": true,
+    "maxWords": 15,
+    "example": "Fundamentos de Economía (GEA1108)"
+   },
+   {
+    "id": "nombre_nota",
+    "label": "Nombre de la nota",
+    "type": "texto",
+    "req": true,
+    "maxWords": 8,
+    "help": "Cómo se llama esta nota en el registro.",
+    "example": "Nota 2 – Trabajos prácticos"
+   },
+   {
+    "id": "rubrica_link",
+    "label": "Enlace de Drive de la rúbrica",
+    "type": "link",
+    "req": true,
+    "help": "Pegue el enlace de Drive. El evaluador debe poder leerlo (compartido con él o «cualquiera con el enlace»). Sin nombres de estudiantes en carpetas o archivos.",
+    "example": "https://drive.google.com/file/d/ID_DE_EJEMPLO/view"
+   },
+   {
+    "id": "trabajos_link",
+    "label": "Enlace de Drive de la carpeta de trabajos",
+    "type": "link",
+    "req": true,
+    "help": "Pegue el enlace de Drive. El evaluador debe poder leerlo (compartido con él o «cualquiera con el enlace»). Sin nombres de estudiantes en carpetas o archivos.",
+    "example": "https://drive.google.com/drive/folders/ID_DE_EJEMPLO"
+   },
+   {
+    "id": "n_trabajos",
+    "label": "N° de trabajos a evaluar",
+    "type": "número",
+    "req": true,
+    "integer": true,
+    "min": 1,
+    "example": "3"
+   },
+   {
+    "id": "codigos",
+    "label": "Códigos de los trabajos",
+    "type": "lista",
+    "matchCount": "n_trabajos",
+    "help": "Opcional. Un código por línea (T01, T02…); deben coincidir con el N° de trabajos. Sin nombres de estudiantes.",
+    "example": "T01\nT02\nT03"
+   },
+   {
+    "id": "ponderacion",
+    "label": "Ponderación de esta nota en la nota final (%)",
+    "type": "número",
+    "req": true,
+    "min": 1,
+    "max": 100,
+    "unit": "%",
+    "sumWith": {
+     "id": "pond_excel",
+     "total": 100
+    },
+    "help": "Junto con la ponderación del Excel de presentaciones debe sumar 100.",
+    "example": "60"
+   },
+   {
+    "id": "excel_link",
+    "label": "Enlace de Drive del Excel de presentaciones",
+    "type": "link",
+    "req": true,
+    "help": "Pegue el enlace de Drive. El evaluador debe poder leerlo (compartido con él o «cualquiera con el enlace»). Sin nombres de estudiantes en carpetas o archivos. El Excel ya trae su propia nota con sus ponderaciones.",
+    "example": "https://docs.google.com/spreadsheets/d/ID_DE_EJEMPLO/edit"
+   },
+   {
+    "id": "nombre_nota_pres",
+    "label": "Nombre de la nota de presentaciones",
+    "type": "texto",
+    "maxWords": 8,
+    "default": "Presentaciones",
+    "example": "Nota 1 – Presentaciones"
+   },
+   {
+    "id": "pond_excel",
+    "label": "Ponderación del Excel de presentaciones (%)",
+    "type": "número",
+    "req": true,
+    "min": 1,
+    "max": 100,
+    "unit": "%",
+    "example": "40"
+   },
+   {
+    "id": "exigencia",
+    "label": "Nivel de exigencia para la nota 4,0 (%)",
+    "type": "número",
+    "min": 50,
+    "max": 90,
+    "default": "70",
+    "unit": "%",
+    "example": "70"
+   },
+   {
+    "id": "retro",
+    "label": "Retroalimentación breve por trabajo",
+    "type": "sí/no",
+    "default": "Sí"
+   }
+  ],
+  "template": "Actúa como evaluador riguroso. Trabaja en dos pasos y no pases al segundo si el primero encuentra problemas.\nPASO 1 · Analiza la rúbrica ({{rubrica_link}}): lista sus criterios, pesos y niveles de logro. Avísame, antes de evaluar, si los pesos no suman el total, si hay criterios sin descriptor o si algo es contradictorio. No inventes criterios ni pesos.\nPASO 2 · Evalúa {{n_trabajos}} trabajos de {{asignatura}} ubicados en {{trabajos_link}}. Códigos: {{codigos}}. Identifica cada trabajo sólo por su código; no uses nombres de estudiantes.\nPor cada trabajo entrega el nivel de logro por criterio con evidencia (cita breve y ubicación), el puntaje por criterio y el puntaje total.\nLa nota se llama «{{nombre_nota}}». Escala 1,0 a 7,0 con exigencia del {{exigencia}}% para el 4,0: con logro L entre 0 y 1 y exigencia E = {{exigencia}}/100, si L < E la nota es 1,0 + 3,0 × L / E; si L ≥ E la nota es 4,0 + 3,0 × (L − E) / (1 − E). Redondea a un decimal.\nPonderación: «{{nombre_nota}}» vale {{ponderacion}}% de la nota final y «{{nombre_nota_pres}}» (Excel de presentaciones: {{excel_link}}) vale {{pond_excel}}%. Usa la nota de presentaciones del Excel tal como está, sin recalcularla.\nNota final = «{{nombre_nota}}» × {{ponderacion}}/100 + «{{nombre_nota_pres}}» × {{pond_excel}}/100. Une ambas tablas por el código del trabajo; si un código falta en alguna, repórtalo y no calcules su nota final.\nRetroalimentación breve por trabajo: {{retro}}.\nEntrega una tabla apta para pegar en Excel con las columnas: código, puntaje por criterio, puntaje total, % de logro, «{{nombre_nota}}», «{{nombre_nota_pres}}», Nota final y observaciones. Si no puedes abrir un enlace, dilo y detente. Marca con [COMPLETAR DATO: …] lo que no puedas leer."
+ }
+]
