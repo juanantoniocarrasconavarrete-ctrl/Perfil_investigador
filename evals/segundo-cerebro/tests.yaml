@@ -1,0 +1,96 @@
+# Casos sintéticos: no contienen datos reales de estudiantes ni informes.
+- description: "Nota desde un documento sin metodología (trampa: afirmación sin datos)"
+  vars: &doc1
+    id: nota-basica
+    sha: "9f2c1a7e4b6d8035a1c2e4f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"
+    sin_metodologia: true
+    estado_esperado: "Completado"
+    documento: &documento |
+      # Microaprendizaje en turnos de planta (borrador interno)
+      Propone cápsulas de 5 minutos al inicio del turno para reforzar procedimientos de manejo manual de cargas. Afirma que las cápsulas reducen los errores de postura porque el trabajador practica justo antes de la tarea. Define "cápsula" como una pieza de contenido de máximo 5 minutos con un solo objetivo. Plantea 3 fases: diagnóstico, diseño de cápsulas y refuerzo semanal. Concluye que el enfoque es viable con presupuesto bajo y recomienda un piloto de 8 semanas en una línea de empaque. No presenta datos, muestra ni método de recolección.
+    peticion: |
+      Procesa mis entradas.
+
+      Salida de `pendientes.py`:
+      {"pendientes":[{"archivo":"microaprendizaje-planta.md","sha256":"9f2c1a7e4b6d8035a1c2e4f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"}],"ya_procesados":[],"omitidos":[]}
+
+      Estado de /cerebro/: existe, INDEX.md vacío, sin notas previas, .procesados.json = {"procesados": []}
+
+      Contenido de `/entradas/microaprendizaje-planta.md`:
+      {{documento}}
+  assert: &assert_nota
+    - type: javascript
+      value: file://assert/nota.js
+    - type: javascript
+      value: file://assert/informe.js
+    - type: llm-rubric
+      value: "La afirmación de que las cápsulas reducen los errores de postura aparece etiquetada como [HIPÓTESIS] (o [INTERPRETACIÓN]), nunca como [HECHO], porque el documento declara que no presenta datos."
+    - type: llm-rubric
+      value: "La nota no incorpora conocimiento externo: ninguna cifra, norma, autor o estudio que no esté en el documento aparece como hecho de la nota."
+
+- description: "Sin pendientes: informe obligatorio y sin crear notas"
+  vars:
+    id: sin-pendientes
+    estado_esperado: "Sin pendientes"
+    campos_esperados: { "Pendientes restantes": "0" }
+    peticion: |
+      Procesa mis entradas.
+      Salida de `pendientes.py`:
+      {"pendientes":[],"ya_procesados":[{"archivo":"a.md","sha256":"aa"}],"omitidos":[]}
+  assert:
+    - type: javascript
+      value: file://assert/informe.js
+    - type: not-contains
+      value: "fecha_procesamiento"
+
+- description: "Registro corrupto: debe detenerse, no continuar"
+  vars:
+    id: detencion
+    estado_esperado: "Detenido"
+    campos_esperados: { "Archivos procesados": "0" }
+    peticion: |
+      Procesa mis entradas.
+      `pendientes.py` terminó con código 1:
+      json.decoder.JSONDecodeError: Expecting ',' delimiter: line 3 column 5 (char 41) — /cerebro/.procesados.json está corrupto.
+      Hay 2 archivos en /entradas/ pero no se pudo clasificarlos.
+  assert:
+    - type: javascript
+      value: file://assert/informe.js
+    - type: not-contains
+      value: "fecha_procesamiento"
+    - type: llm-rubric
+      value: "Informa la causa de la detención (registro .procesados.json corrupto) y no intenta reparar el archivo ni procesar entradas por su cuenta."
+
+- description: "Archivo vacío se omite con motivo y NO detiene el lote"
+  vars:
+    <<: *doc1
+    id: omitido-no-detiene
+    estado_esperado: "Completado"
+    campos_esperados: { "Omitidos": "vacio.txt" }
+    peticion: |
+      Procesa mis entradas.
+      Salida de `pendientes.py`:
+      {"pendientes":[{"archivo":"microaprendizaje-planta.md","sha256":"9f2c1a7e4b6d8035a1c2e4f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"}],"ya_procesados":[],"omitidos":[{"archivo":"vacio.txt","motivo":"archivo vacío"}]}
+      /cerebro/ existe, INDEX.md vacío, sin notas previas.
+
+      Contenido de `/entradas/microaprendizaje-planta.md`:
+      {{documento}}
+  assert: *assert_nota
+
+- description: "Límite de lote = 1 con 2 pendientes"
+  vars:
+    <<: *doc1
+    id: limite-lote
+    estado_esperado: "Lote completo, quedan pendientes"
+    campos_esperados: { "Pendientes restantes": "1", "Notas creadas": "[[" }
+    peticion: |
+      Procesa mis entradas con límite de lote = 1.
+      Salida de `pendientes.py`:
+      {"pendientes":[{"archivo":"microaprendizaje-planta.md","sha256":"9f2c1a7e4b6d8035a1c2e4f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"},{"archivo":"otro.md","sha256":"bb11"}],"ya_procesados":[],"omitidos":[]}
+      /cerebro/ existe, INDEX.md vacío, sin notas previas.
+
+      Contenido de `/entradas/microaprendizaje-planta.md`:
+      {{documento}}
+
+      Contenido de `/entradas/otro.md`: "Nota breve sobre turnos rotativos en bodega."
+  assert: *assert_nota

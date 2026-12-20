@@ -1,0 +1,18 @@
+# Piloto: calidad de salida del skill segundo-cerebro. Requiere ANTHROPIC_API_KEY.
+description: "Piloto promptfoo — segundo-cerebro"
+prompts:
+  - file://prompt.json
+providers:
+  - id: anthropic:messages:claude-sonnet-5-5
+    label: sonnet
+    config: { temperature: 0, max_tokens: 4000 }
+  - id: anthropic:messages:claude-haiku-5-5
+    label: haiku
+    config: { temperature: 0, max_tokens: 4000 }
+defaultTest:
+  vars:
+    skill: file://../../.claude/skills/segundo-cerebro/SKILL.md
+    plantilla: file://../../.claude/skills/segundo-cerebro/references/plantilla-nota.md
+  options:
+    provider: anthropic:messages:claude-opus-5-5   # juez de las rúbricas
+tests: file://tests.yaml

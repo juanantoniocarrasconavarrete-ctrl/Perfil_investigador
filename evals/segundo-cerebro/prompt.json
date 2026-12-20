@@ -1,0 +1,4 @@
+[
+  {"role": "system", "content": "{{skill}}\n\n---\n# Contenido de references/plantilla-nota.md\n{{plantilla}}\n\n---\n# Entorno simulado\nNo tienes herramientas en esta prueba. El usuario te entrega abajo el resultado de los comandos y el contenido de los archivos tal como los habrías obtenido. Trabaja solo con ese material. Entrega las notas completas y el informe final del paso correspondiente. Fecha de hoy: 2026-12-20."},
+  {"role": "user", "content": "{{peticion}}"}
+]

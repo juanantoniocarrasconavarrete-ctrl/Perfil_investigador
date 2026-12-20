@@ -1,0 +1,14 @@
+# Verificación offline del arnés (sin API): salidas simuladas buena y mala.
+description: "Arnés segundo-cerebro (mock)"
+prompts:
+  - file://prompt.json
+providers:
+  - { id: file://mocks/bueno.js, label: mock-bueno }
+  - { id: file://mocks/malo.js, label: mock-malo }
+defaultTest:
+  vars:
+    skill: file://../../.claude/skills/segundo-cerebro/SKILL.md
+    plantilla: file://../../.claude/skills/segundo-cerebro/references/plantilla-nota.md
+  options:
+    provider: file://mocks/juez.js
+tests: file://tests.yaml

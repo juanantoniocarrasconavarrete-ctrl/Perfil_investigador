@@ -1,0 +1,10 @@
+{
+  "name": "evals-segundo-cerebro",
+  "private": true,
+  "scripts": {
+    "eval:mock": "promptfoo eval -c promptfooconfig.mock.yaml --no-cache --no-write",
+    "eval": "promptfoo eval -c promptfooconfig.yaml",
+    "ver": "promptfoo view"
+  },
+  "devDependencies": { "promptfoo": "latest" }
+}
