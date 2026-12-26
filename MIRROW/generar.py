@@ -160,7 +160,7 @@ def productos(c, cfg, logo):
                            for a in c["alternativas"])
     desafio = "".join(f"<p>{e(p)}</p>" for p in c["desafio"]) + figs
     caso = [("Desafío", desafio), ("Lo que sabe tu equipo", lista(c["datos"])),
-            ("Elección y consecuencia", "<p>Explora las rutas. Cada una tiene beneficios y costos.</p>" + alternativas),
+            *([("Elección y consecuencia", "<p>Explora las rutas. Cada una tiene beneficios y costos.</p>" + alternativas)] if alternativas else []),
             ("Qué debes entregar", preguntas + criterios)]
     metodo = [(m["titulo"], lista(m["pasos"], "ol") + f'<p class="aviso"><strong>Ejemplo en otro contexto:</strong> {e(m["ejemplo"])}</p>')
               for m in c["metodo"]]
