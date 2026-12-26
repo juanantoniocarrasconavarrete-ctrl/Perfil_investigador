@@ -1,4 +1,4 @@
-# Generador de casos pedagógicos (formato Duoc UC)
+# MIRROW · Generador de casos pedagógicos (formato Duoc UC)
 
 Un caso es un archivo JSON. De él salen seis HTML autocontenidos:
 
