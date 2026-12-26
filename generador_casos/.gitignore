@@ -1,0 +1,6 @@
+salida/
+casos/*
+!casos/.gitkeep
+config.json
+plantillas/logo.jpg
+__pycache__/

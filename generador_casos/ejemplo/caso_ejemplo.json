@@ -1,0 +1,72 @@
+{
+  "id": "DEMO-3C-01",
+  "titulo": "El horno que no alcanza",
+  "asignatura": "Asignatura de demostración",
+  "forma": "Escenario ramificado 3C",
+  "minutos": 60,
+  "modalidad": "Grupos de 3 a 4",
+  "exigencia": 70,
+  "objetivo": "Evaluar alternativas para cumplir un pedido que supera la capacidad actual, justificando la decisión y la forma de comprobarla.",
+  "tema": "toma de decisiones ante una restricción de capacidad",
+  "contexto": "panadería ficticia de barrio, creada solo para demostrar el generador",
+  "desafio": [
+    "Panadería La Espiga (ficticia) recibe de un colegio un pedido diario que debe entregarse antes de las 8:00, a partir del próximo mes.",
+    "El horno ya trabaja completo entre las 5:00 y las 7:30 atendiendo a la clientela del barrio."
+  ],
+  "datos": [
+    "Hay un solo horno y dos panaderos con ocho años en el local.",
+    "La masa de la mayor venta puede prefermentarse la noche anterior; nunca se ha probado a escala.",
+    "El colegio pide una respuesta en dos semanas."
+  ],
+  "figuras": [
+    { "tipo": "flujo", "titulo": "Proceso de la mañana", "items": [["Amasado", "desde las 4:00"], ["Horneado", "un solo horno"], ["Venta", "clientela del barrio"]] },
+    { "tipo": "linea", "titulo": "Plazo para responder", "items": [["Hoy", "llega el pedido"], ["Día 14", "respuesta"], ["Mes 1", "primera entrega"]] }
+  ],
+  "alternativas": [
+    { "titulo": "A. Adelantar el turno", "accion": "Empezar a las 2:00.", "consecuencia": "Se gana horno disponible. Los panaderos cambian su horario de descanso." },
+    { "titulo": "B. Prefermentar en la noche", "accion": "Preparar masa la tarde anterior.", "consecuencia": "Se ordena la mañana. Requiere espacio frío y ajustar la receta sin haberlo probado." },
+    { "titulo": "C. Rechazar el pedido", "accion": "Mantener la operación actual.", "consecuencia": "No hay riesgo operativo nuevo. Se pierde un cliente institucional." }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cuál es la restricción principal y qué evidencia la demuestra?",
+      "criterio": "Diagnóstico",
+      "puntos": 30,
+      "descriptor": "Identifica la restricción y la sustenta con datos del caso.",
+      "basico": "Nombra la restricción con un dato.",
+      "avanzado": "Relaciona restricción, horario y personas, y señala lo que falta saber.",
+      "solucion": [{ "p": "La restricción es el horno en la franja de 5:00 a 7:30, que ya está ocupado por completo." }]
+    },
+    {
+      "pregunta": "Compara las tres alternativas con los mismos criterios y elige una.",
+      "criterio": "Evaluación y decisión",
+      "puntos": 45,
+      "descriptor": "Usa criterios explícitos, reconoce sacrificios y justifica.",
+      "basico": "Compara con dos criterios y elige.",
+      "avanzado": "Pondera criterios y muestra qué cambiaría la decisión.",
+      "solucion": [{ "tabla": { "cabeza": ["Ruta", "Juicio"], "filas": [["A", "Funciona, pero traslada el costo a las personas."], ["B", "Preferible si la prueba de la masa resulta bien."], ["C", "Solo si las pruebas anteriores fracasan."]] } }]
+    },
+    {
+      "pregunta": "Diseña una prueba para comprobar el supuesto más riesgoso antes de responder.",
+      "criterio": "Plan de validación",
+      "puntos": 25,
+      "descriptor": "Propone acción, responsable, plazo e indicador de decisión.",
+      "basico": "Define una prueba con responsable y plazo.",
+      "avanzado": "Agrega umbral y regla para seguir o cambiar.",
+      "solucion": [{ "lista": ["Prefermentar un tercio de la masa durante cinco días y comparar volumen y sabor.", "Seguir solo si cuatro de cinco hornadas son aceptadas por ambos panaderos."] }]
+    }
+  ],
+  "metodo": [
+    { "titulo": "Paso 1. Encontrar la restricción", "pasos": ["Ordena el proceso.", "Marca dónde se acumula el trabajo."], "ejemplo": "En un taller, los autos esperan el único elevador." },
+    { "titulo": "Paso 2. Comparar y decidir", "pasos": ["Define criterios antes de juzgar.", "Aplica los mismos a todas las rutas."], "ejemplo": "Para elegir proveedor se usan plazo, calidad y respaldo." },
+    { "titulo": "Paso 3. Probar antes de comprometer", "pasos": ["Elige el supuesto más riesgoso.", "Define el resultado que te haría cambiar."], "ejemplo": "Probar un turno nuevo una semana antes de firmarlo." }
+  ],
+  "facilitacion": [
+    [10, "Lectura", "¿Dónde se atasca el proceso?"],
+    [30, "Trabajo en grupo", "¿Quién paga el costo de cada ruta?"],
+    [20, "Plenario", "¿Qué habría que probar primero?"]
+  ],
+  "errores": ["Elegir sin criterios.", "Suponer que la prefermentación funcionará.", "Ignorar el efecto en los horarios."],
+  "conclusion_docente": "La ruta B es preferible solo si la prueba de prefermentación cumple el umbral; en caso contrario se evalúa la ruta A.",
+  "referencias": ["Caso ficticio de elaboración propia; no utiliza fuentes externas."]
+}
